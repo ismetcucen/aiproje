@@ -1,16 +1,15 @@
 // ÖZEL HAMDULLAH EMİNPAŞA OKULLARI (ÖHEP)
-// 19 - 23 Ekim Öğlen Beslenme Menüsü
+// 26 - 30 Ekim Öğlen Beslenme Menüsü
 
 export const WEEKLY_MENU = {
   1: {
     dayName: 'Pazartesi',
     calorie: '~710 kcal',
     items: [
-      'Tarhana Çorbası',
-      'Etli Nohut',
+      'Kremalı Havuç Çorbası',
+      'Zeytinyağlı Taze Fasulye',
       'Pirinç Pilavı',
-      'Yoğurt',
-      'Çoban Salata'
+      'Mevsim Salatası'
     ]
   },
   2: {
@@ -18,40 +17,34 @@ export const WEEKLY_MENU = {
     calorie: '~720 kcal',
     items: [
       'Domates Çorbası',
-      'Mantı (Yoğurtlu, Soslu)',
-      'Salata (Havuç, Turp)',
-      'Meyve'
+      'Kıymalı Fırın Dolması',
+      'Erişte',
+      'Süzme Yoğurt (dereotlu)',
+      'Taze Meyve'
     ]
   },
   3: {
     dayName: 'Çarşamba',
-    calorie: '~690 kcal',
+    calorie: null,
     items: [
-      'Mercimek Çorbası',
-      'Kıymalı Patates Oturtma',
-      'Kuru Cacık',
-      'Tulumba Tatlısı'
+      'Öğle yemeği servisi bulunmamaktadır.'
     ]
   },
   4: {
     dayName: 'Perşembe',
-    calorie: '~730 kcal',
+    calorie: null,
     items: [
-      'Arpa Şehriye Çorbası',
-      'Balık / Kök Sebze',
-      'Akdeniz Salatası',
-      'Helva'
+      '29 EKİM CUMHURİYET BAYRAMI'
     ]
   },
   5: {
     dayName: 'Cuma',
-    calorie: '~660 kcal',
+    calorie: '~680 kcal',
     items: [
-      'Mantar Çorbası',
-      'Baget Haşlama',
-      'Pirinç Pilavı',
-      'Mevsim Salatası',
-      'Meyve'
+      'Ezogelin Çorbası',
+      'Rosto Köfte & Patates Püresi',
+      'Ayran',
+      'Akdeniz Salatası'
     ]
   }
 }

@@ -443,7 +443,7 @@ export default function DigitalBoardViewer() {
 
   const activeBg = validBackgrounds.length > 0
     ? validBackgrounds[currentSlideIndex % validBackgrounds.length]
-    : '/ohep-campus.jpg?v=4'
+    : '/ohep-campus.jpg?v=5'
 
   return (
     <div 
@@ -828,12 +828,35 @@ export default function DigitalBoardViewer() {
                 </div>
 
                 <ul className="flex-1 flex flex-col justify-around gap-1.5 sm:gap-2 relative z-10 my-1">
-                  {todaysLunch.items.map((item, idx) => (
-                    <li key={idx} className="flex items-center gap-2 text-xs sm:text-sm lg:text-base font-semibold text-slate-100 bg-white/5 hover:bg-white/10 transition-colors p-2 lg:p-2.5 px-3 rounded-xl border border-white/5 shadow-sm">
-                      <span className="flex-shrink-0 w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-gradient-to-tr from-orange-400 to-amber-500 flex items-center justify-center text-white text-[10px] lg:text-xs font-bold shadow-md">✓</span>
-                      <span className="truncate">{item}</span>
-                    </li>
-                  ))}
+                  {todaysLunch.items.map((item, idx) => {
+                    const isHoliday = item.toUpperCase().includes('CUMHURİYET') || item.toUpperCase().includes('BAYRAM')
+                    const isNoService = item.toLowerCase().includes('bulunmamaktadır')
+
+                    if (isHoliday) {
+                      return (
+                        <li key={idx} className="flex flex-col items-center justify-center text-center p-4 rounded-2xl bg-red-600/25 border border-red-500/40 text-red-100 shadow-lg my-auto">
+                          <span className="text-3xl mb-1">🇹🇷</span>
+                          <span className="text-sm sm:text-base font-black text-white">{item}</span>
+                          <span className="text-[11px] text-red-200 mt-1 font-medium">Resmi Tatil</span>
+                        </li>
+                      )
+                    }
+
+                    if (isNoService) {
+                      return (
+                        <li key={idx} className="flex items-center justify-center p-4 rounded-xl bg-white/5 border border-white/10 text-slate-300 italic text-xs sm:text-sm text-center my-auto">
+                          <span>ℹ️ {item}</span>
+                        </li>
+                      )
+                    }
+
+                    return (
+                      <li key={idx} className="flex items-center gap-2 text-xs sm:text-sm lg:text-base font-semibold text-slate-100 bg-white/5 hover:bg-white/10 transition-colors p-2 lg:p-2.5 px-3 rounded-xl border border-white/5 shadow-sm">
+                        <span className="flex-shrink-0 w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-gradient-to-tr from-orange-400 to-amber-500 flex items-center justify-center text-white text-[10px] lg:text-xs font-bold shadow-md">✓</span>
+                        <span className="truncate">{item}</span>
+                      </li>
+                    )
+                  })}
                   {todaysLunch.items.length === 0 && (
                     <p className="text-slate-400 italic bg-white/5 p-3 rounded-xl text-center text-xs">Günün menüsü henüz girilmedi.</p>
                   )}
