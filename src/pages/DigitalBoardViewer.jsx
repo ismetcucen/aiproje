@@ -544,7 +544,7 @@ export default function DigitalBoardViewer() {
           </div>
           
           <div className="relative z-10 w-full max-w-6xl p-8 text-center animate-[slideUp_0.8s_ease-out]">
-            <h2 className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500 drop-shadow-2xl mb-4 tracking-tight">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-yellow-300 drop-shadow-[0_0_25px_rgba(253,224,71,0.7)] mb-4 tracking-tight">
               🏆 HAFTANIN YILDIZLARI 🏆
             </h2>
             <p className="text-2xl text-slate-300 mb-16 tracking-widest  font-light">ÖHEP AI STUDİO GURUR TABLOSU</p>
@@ -880,10 +880,10 @@ export default function DigitalBoardViewer() {
             <span className="text-[9px] sm:text-[10px] font-mono tracking-[0.25em] text-cyan-300 uppercase">AKILLI KAMPÜS SİSTEMİ v2.5</span>
           </div>
           <div className="flex flex-col items-center text-center">
-            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-indigo-200 drop-shadow-[0_0_20px_rgba(6,182,212,0.4)]">
+            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black tracking-[0.2em] text-white drop-shadow-[0_0_25px_rgba(6,182,212,0.8)]">
               CEV ÖHEP OKULLARI
             </h1>
-            <p className="text-[9px] sm:text-xs md:text-sm font-semibold text-cyan-200/70 tracking-[0.35em] mt-0.5 uppercase">DİJİTAL BİLGİ VE YÖNETİM EKRANI</p>
+            <p className="text-[9px] sm:text-xs md:text-sm font-semibold text-cyan-200/80 tracking-[0.35em] mt-0.5 uppercase">DİJİTAL BİLGİ VE YÖNETİM EKRANI</p>
           </div>
         </header>
 
@@ -892,7 +892,7 @@ export default function DigitalBoardViewer() {
           
           {/* LEFT: Smart Cafeteria HUD (25% Width) */}
           <div className="col-span-12 md:col-span-3 lg:col-span-3 xl:col-span-3 flex flex-col min-h-0">
-            <div className="bg-slate-950/75 backdrop-blur-xl rounded-2xl lg:rounded-3xl p-2.5 sm:p-3.5 border border-amber-500/30 shadow-[0_0_25px_rgba(245,158,11,0.12)] relative overflow-hidden flex-1 flex flex-col justify-between">
+            <div className="bg-slate-950/90 backdrop-blur-xl rounded-2xl lg:rounded-3xl p-2.5 sm:p-3.5 border border-amber-500/30 shadow-[0_0_25px_rgba(245,158,11,0.12)] relative overflow-hidden flex-1 flex flex-col justify-between">
               {/* Köşe HUD Aksanları */}
               <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-amber-400/70 pointer-events-none"></div>
               <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-amber-400/70 pointer-events-none"></div>
@@ -974,7 +974,7 @@ export default function DigitalBoardViewer() {
           {/* MIDDLE: Weather & Cyber Mission Clock (50% Width) */}
           <div className="col-span-12 md:col-span-6 lg:col-span-6 xl:col-span-6 flex flex-col gap-2 sm:gap-2.5 min-h-0 justify-between">
             {/* Cyber Hava Durumu İstasyonu */}
-            <div className="bg-slate-950/70 backdrop-blur-xl rounded-2xl p-2 sm:p-2.5 px-3 sm:px-4 border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)] flex items-center justify-between shrink-0 relative overflow-hidden">
+            <div className="bg-slate-950/90 backdrop-blur-xl rounded-2xl p-2 sm:p-2.5 px-3 sm:px-4 border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)] flex items-center justify-between shrink-0 relative overflow-hidden">
               <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-cyan-400 to-blue-500"></div>
               <div className="pl-2">
                 <div className="flex items-center gap-2">
@@ -997,7 +997,7 @@ export default function DigitalBoardViewer() {
             </div>
             
             {/* CYBER MISSION CLOCK (Ekranın Merkez Odak Noktası) */}
-            <div className="bg-slate-950/80 backdrop-blur-2xl rounded-2xl lg:rounded-3xl p-3 sm:p-5 lg:p-6 border border-cyan-500/40 shadow-[0_0_40px_rgba(6,182,212,0.2)] flex-1 flex flex-col items-center justify-center relative overflow-hidden group">
+            <div className="bg-slate-950/95 backdrop-blur-2xl rounded-2xl lg:rounded-3xl p-3 sm:p-5 lg:p-6 border border-cyan-500/40 shadow-[0_0_40px_rgba(6,182,212,0.2)] flex-1 flex flex-col items-center justify-center relative overflow-hidden group">
               {/* Köşe HUD Aksanları */}
               <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-cyan-400/80 pointer-events-none"></div>
               <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-cyan-400/80 pointer-events-none"></div>
@@ -1005,33 +1005,33 @@ export default function DigitalBoardViewer() {
               <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-cyan-400/80 pointer-events-none"></div>
 
               {/* Ortam Parlaması */}
-              <div className="absolute w-72 h-72 sm:w-[26rem] sm:h-[26rem] bg-cyan-500/15 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
+              <div className="absolute w-72 h-72 sm:w-[26rem] sm:h-[26rem] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
 
               {/* Dev Saat */}
               <div 
-                className="relative z-10 flex items-baseline justify-center font-black tabular-nums tracking-tighter leading-none text-white drop-shadow-[0_0_35px_rgba(6,182,212,0.6)] whitespace-nowrap"
-                style={{ fontSize: 'clamp(5rem, 11.5vw, 14rem)' }}
+                className="relative z-10 flex items-baseline justify-center font-black tabular-nums tracking-tighter leading-none text-white whitespace-nowrap"
+                style={{ fontSize: 'clamp(4.2rem, 9.2vw, 11rem)' }}
               >
-                <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-cyan-200">
+                <span className="text-white drop-shadow-[0_0_35px_rgba(6,182,212,0.9)]">
                   {time.getHours().toString().padStart(2, '0')}
                 </span>
-                <span className="text-cyan-400 mx-1 sm:mx-2 animate-pulse drop-shadow-[0_0_15px_#06b6d4]">:</span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-cyan-200">
+                <span className="text-cyan-400 mx-1 sm:mx-1.5 animate-pulse drop-shadow-[0_0_20px_#06b6d4]">:</span>
+                <span className="text-white drop-shadow-[0_0_35px_rgba(6,182,212,0.9)]">
                   {time.getMinutes().toString().padStart(2, '0')}
                 </span>
-                <div className="flex flex-col ml-2 sm:ml-4">
+                <div className="flex flex-col ml-2 sm:ml-3">
                   <span 
-                    className="text-cyan-300 font-mono font-bold drop-shadow-[0_0_10px_#06b6d4] opacity-90 leading-none"
-                    style={{ fontSize: 'clamp(1.8rem, 3.8vw, 4.5rem)' }}
+                    className="text-cyan-300 font-mono font-black drop-shadow-[0_0_15px_#06b6d4] opacity-95 leading-none"
+                    style={{ fontSize: 'clamp(1.6rem, 3.2vw, 3.8rem)' }}
                   >
                     {time.getSeconds().toString().padStart(2, '0')}
                   </span>
-                  <span className="text-[9px] font-mono tracking-widest text-cyan-400/70 text-right mt-0.5">SN</span>
+                  <span className="text-[9px] font-mono tracking-widest text-cyan-400/80 text-right mt-0.5">SN</span>
                 </div>
               </div>
 
               {/* Siber Tarih Kapsülü */}
-              <div className="relative z-10 mt-3 sm:mt-4 lg:mt-5 px-4 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-400/40 shadow-[0_0_20px_rgba(6,182,212,0.25)] flex items-center gap-2">
+              <div className="relative z-10 mt-3 sm:mt-4 lg:mt-5 px-4 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-400/40 shadow-[0_0_20px_rgba(6,182,212,0.25)] flex items-center gap-2">
                 <span className="text-cyan-400 text-xs sm:text-sm">⚡</span>
                 <span className="text-xs sm:text-sm md:text-base font-black text-cyan-100 tracking-[0.25em] uppercase font-mono">
                   {time.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
@@ -1051,7 +1051,7 @@ export default function DigitalBoardViewer() {
 
           {/* RIGHT: Exam Mission Countdown HUD (25% Width) */}
           <div className="col-span-12 md:col-span-3 lg:col-span-3 xl:col-span-3 flex flex-col min-h-0">
-            <div className="bg-slate-950/75 backdrop-blur-xl rounded-2xl lg:rounded-3xl p-2.5 sm:p-3.5 border border-fuchsia-500/30 shadow-[0_0_25px_rgba(217,70,239,0.12)] flex-1 flex flex-col justify-between relative overflow-hidden">
+            <div className="bg-slate-950/90 backdrop-blur-xl rounded-2xl lg:rounded-3xl p-2.5 sm:p-3.5 border border-fuchsia-500/30 shadow-[0_0_25px_rgba(217,70,239,0.12)] flex-1 flex flex-col justify-between relative overflow-hidden">
               {/* Köşe HUD Aksanları */}
               <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-fuchsia-400/70 pointer-events-none"></div>
               <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-fuchsia-400/70 pointer-events-none"></div>
