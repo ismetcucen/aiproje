@@ -27,32 +27,32 @@ export default function LiveMarquee() {
   const displayAnnouncements = announcements.length > 0 ? announcements : [{ id: 'empty', message: 'Şu an aktif bir duyuru bulunmamaktadır.' }];
 
   return (
-    <div className="w-full bg-slate-900/95 backdrop-blur-xl border-b border-white/10 text-slate-200 overflow-hidden shadow-2xl flex items-center relative z-50 h-12">
-      {/* Sol Sabit Kısım (Haber Bülteni Tarzı) */}
-      <div className="flex-shrink-0 h-full bg-gradient-to-r from-red-600 to-red-700 flex items-center px-4 relative z-10 shadow-[5px_0_15px_rgba(0,0,0,0.5)]">
-        <div className="flex items-center gap-2">
-          <span className="relative flex h-3 w-3">
+    <div className="w-full bg-slate-950/95 backdrop-blur-xl border-t border-cyan-500/20 text-slate-200 overflow-hidden shadow-2xl flex items-center relative z-50 h-9 sm:h-10">
+      {/* Sol Sabit Kısım (Cyber Haber Bülteni Tarzı) */}
+      <div className="flex-shrink-0 h-full bg-gradient-to-r from-red-600 via-rose-600 to-red-700 flex items-center px-3 sm:px-4 relative z-10 shadow-[5px_0_15px_rgba(239,68,68,0.4)]">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <span className="relative flex h-2 sm:h-2.5 w-2 sm:w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+            <span className="relative inline-flex rounded-full h-2 sm:h-2.5 w-2 sm:w-2.5 bg-white"></span>
           </span>
-          <span className="font-black text-white text-xs md:text-sm  tracking-widest">
-            ÖHEP BİLİŞİM DUYURU
+          <span className="font-black text-white text-[10px] sm:text-xs tracking-widest font-mono uppercase">
+            ÖHEP DUYURU AKIŞI
           </span>
         </div>
-        {/* Sağa doğru üçgen kesimi (CSS üçgen hilesi) */}
-        <div className="absolute top-0 -right-4 w-0 h-0 border-y-[24px] border-y-transparent border-l-[16px] border-l-red-700"></div>
+        {/* Sağa doğru teknolojik kesim */}
+        <div className="absolute top-0 -right-3 w-0 h-0 border-y-[18px] sm:border-y-[20px] border-y-transparent border-l-[12px] border-l-red-700"></div>
       </div>
 
       {/* Kayan Yazı Alanı */}
-      <div className="flex-1 overflow-hidden whitespace-nowrap relative ml-6">
+      <div className="flex-1 overflow-hidden whitespace-nowrap relative ml-4 sm:ml-5">
         <div className="inline-block animate-[marquee_25s_linear_infinite] hover:pause pl-4">
           {displayAnnouncements.map((a, i) => (
             <span key={a.id} className="inline-flex items-center">
-              <span className="text-sm md:text-base font-medium text-slate-100 tracking-wide">
+              <span className="text-xs sm:text-sm font-semibold text-slate-100 tracking-wider">
                 {a.message}
               </span>
               {i !== displayAnnouncements.length - 1 && (
-                <span className="mx-12 text-red-500 font-black text-lg">•</span>
+                <span className="mx-8 sm:mx-10 text-cyan-400 font-mono font-bold text-xs">⚡ //</span>
               )}
             </span>
           ))}

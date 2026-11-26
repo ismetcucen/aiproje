@@ -392,18 +392,48 @@ export default function DigitalBoardViewer() {
   
   const renderCountdown = (targetDate) => {
     const cd = getCountdown(targetDate)
-    if (!cd) return <span className="text-sm lg:text-base text-slate-500">-</span>
-    if (cd.expired) return <span className="text-base lg:text-xl font-black text-green-400 animate-pulse">GELDİ!</span>
+    if (!cd) return <span className="text-sm font-mono text-slate-500">-</span>
+    if (cd.expired) return <span className="text-sm lg:text-base font-black text-emerald-400 font-mono animate-pulse">BAŞLADI!</span>
     
     return (
-      <div className="flex items-baseline gap-1 lg:gap-1.5">
-        <div className="flex flex-col items-center justify-center min-w-[2rem]"><span className="text-base sm:text-lg lg:text-xl font-black text-white">{cd.d}</span><span className="text-[9px] text-slate-400">GÜN</span></div>
-        <span className="text-sm lg:text-base text-slate-600">:</span>
-        <div className="flex flex-col items-center justify-center min-w-[2rem]"><span className="text-base sm:text-lg lg:text-xl font-black text-white">{cd.h}</span><span className="text-[9px] text-slate-400">SAAT</span></div>
-        <span className="text-sm lg:text-base text-slate-600">:</span>
-        <div className="flex flex-col items-center justify-center min-w-[2rem]"><span className="text-base sm:text-lg lg:text-xl font-black text-white">{cd.m}</span><span className="text-[9px] text-slate-400">DK</span></div>
+      <div className="flex items-center gap-1 sm:gap-1.5 font-mono">
+        <div className="flex flex-col items-center justify-center bg-slate-950/80 px-2 py-0.5 sm:py-1 rounded-lg border border-white/10 min-w-[2.2rem] sm:min-w-[2.6rem] shadow-inner">
+          <span className="text-sm sm:text-base lg:text-lg font-black text-white tabular-nums leading-none tracking-tight">{cd.d}</span>
+          <span className="text-[8px] font-bold text-slate-400 mt-0.5 tracking-wider">GÜN</span>
+        </div>
+        <span className="text-xs sm:text-sm font-bold text-cyan-400/60 animate-pulse">:</span>
+        <div className="flex flex-col items-center justify-center bg-slate-950/80 px-2 py-0.5 sm:py-1 rounded-lg border border-white/10 min-w-[2.2rem] sm:min-w-[2.6rem] shadow-inner">
+          <span className="text-sm sm:text-base lg:text-lg font-black text-white tabular-nums leading-none tracking-tight">{cd.h}</span>
+          <span className="text-[8px] font-bold text-slate-400 mt-0.5 tracking-wider">SAAT</span>
+        </div>
+        <span className="text-xs sm:text-sm font-bold text-cyan-400/60 animate-pulse">:</span>
+        <div className="flex flex-col items-center justify-center bg-slate-950/80 px-2 py-0.5 sm:py-1 rounded-lg border border-white/10 min-w-[2.2rem] sm:min-w-[2.6rem] shadow-inner">
+          <span className="text-sm sm:text-base lg:text-lg font-black text-white tabular-nums leading-none tracking-tight">{cd.m}</span>
+          <span className="text-[8px] font-bold text-slate-400 mt-0.5 tracking-wider">DK</span>
+        </div>
       </div>
     )
+  }
+
+  // Akıllı Menü Kurs Türü Belirleme
+  const getCourseMeta = (item, index) => {
+    const lower = item.toLowerCase();
+    if (lower.includes('çorba') || index === 0) {
+      return { tag: 'ÇORBA', color: 'from-amber-400 to-orange-500', border: 'border-amber-400/30', badge: 'bg-amber-400/15 text-amber-300' };
+    }
+    if (lower.includes('köfte') || lower.includes('tavuk') || lower.includes('baget') || lower.includes('kebab') || lower.includes('et') || lower.includes('dolma') || lower.includes('fasulye') || lower.includes('nohut') || index === 1) {
+      return { tag: 'ANA YEMEK', color: 'from-cyan-400 to-blue-500', border: 'border-cyan-400/30', badge: 'bg-cyan-400/15 text-cyan-300' };
+    }
+    if (lower.includes('pilav') || lower.includes('makarna') || lower.includes('erişte') || lower.includes('bulgur') || index === 2) {
+      return { tag: 'GARNİTÜR', color: 'from-emerald-400 to-teal-500', border: 'border-emerald-400/30', badge: 'bg-emerald-400/15 text-emerald-300' };
+    }
+    if (lower.includes('yoğurt') || lower.includes('cacık') || lower.includes('ayran') || lower.includes('tatlı') || lower.includes('meyve') || lower.includes('muhallebi') || lower.includes('şekerpare')) {
+      return { tag: 'TAMAMLAYICI', color: 'from-indigo-400 to-purple-500', border: 'border-indigo-400/30', badge: 'bg-indigo-400/15 text-indigo-300' };
+    }
+    if (lower.includes('salata')) {
+      return { tag: 'SALATA', color: 'from-lime-400 to-emerald-500', border: 'border-lime-400/30', badge: 'bg-lime-400/15 text-lime-300' };
+    }
+    return { tag: 'LEZZET', color: 'from-slate-400 to-slate-200', border: 'border-white/20', badge: 'bg-white/10 text-slate-200' };
   }
 
   // Achievement Wall Logic
@@ -471,7 +501,7 @@ export default function DigitalBoardViewer() {
 
   const activeBg = validBackgrounds.length > 0
     ? validBackgrounds[currentSlideIndex % validBackgrounds.length]
-    : '/ohep-campus.jpg?v=6'
+    : '/ohep-campus.jpg?v=7'
 
   return (
     <div 
@@ -487,8 +517,18 @@ export default function DigitalBoardViewer() {
         WebkitUserSelect: isKioskLocked ? 'none' : 'auto'
       }}
     >
-      {/* Overlay for readability */}
-      <div className="absolute inset-0 bg-slate-900/55 backdrop-blur-[2px] z-0"></div>
+      {/* Cyber-Atmosphere Overlays: Deep Obsidian Gradient + Tech Blueprint Grid + Cyber Vignette */}
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-900/90 to-slate-950/95 z-0"></div>
+      <div 
+        className="absolute inset-0 opacity-20 pointer-events-none z-0"
+        style={{
+          backgroundImage: 'radial-gradient(circle, rgba(6, 182, 212, 0.4) 1px, transparent 1px)',
+          backgroundSize: '24px 24px'
+        }}
+      ></div>
+      {/* Ambient Cyber Neon Orbs */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[300px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+      <div className="absolute bottom-10 right-1/4 w-[500px] h-[300px] bg-purple-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
 
       
       {/* BAŞARI DUVARI OVERLAY */}
@@ -584,18 +624,27 @@ export default function DigitalBoardViewer() {
         </div>
       )}
 
-      {/* Top Right Control Bar: Kiosk, Refresh & Fullscreen */}
+      {/* Top Right Control Bar: Cyber Glass Buttons */}
       <div 
         onClick={(e) => e.stopPropagation()} 
-        className="absolute top-2.5 right-3 z-50 flex items-center gap-1.5 sm:gap-2"
+        className="absolute top-2 right-2 sm:right-3 z-50 flex items-center gap-1.5 sm:gap-2"
       >
         <button 
           onClick={() => window.location.reload()}
-          title="Panoyu Yenile (En son verileri çeker)"
-          className="bg-black/40 hover:bg-black/65 active:scale-95 text-white/90 hover:text-white px-2 sm:px-2.5 py-1.5 rounded-xl border border-white/20 backdrop-blur-md transition-all text-xs font-bold shadow-lg flex items-center gap-1"
+          title="Panoyu Yenile"
+          className="bg-slate-950/80 hover:bg-slate-900 active:scale-95 text-cyan-300 hover:text-white px-2 sm:px-2.5 py-1.5 rounded-xl border border-cyan-500/30 backdrop-blur-md transition-all text-xs font-bold shadow-lg flex items-center gap-1 hover:border-cyan-400"
         >
           <span className="text-sm">🔄</span>
           <span className="hidden sm:inline">Yenile</span>
+        </button>
+
+        <button 
+          onClick={toggleFullscreen}
+          title={isFullscreen ? "Tam Ekrandan Çık" : "Tam Ekran Yap (F11 - Çubukları Gizler)"}
+          className="bg-cyan-600/80 hover:bg-cyan-500 active:scale-95 text-white px-2.5 sm:px-3 py-1.5 rounded-xl border border-cyan-400/50 backdrop-blur-md transition-all flex items-center gap-1.5 text-xs font-bold shadow-[0_0_15px_rgba(6,182,212,0.4)] animate-pulse"
+        >
+          <span className="text-sm">{isFullscreen ? '✕' : '⛶'}</span>
+          <span className="hidden sm:inline">{isFullscreen ? 'Pencere' : 'Tam Ekran'}</span>
         </button>
 
         {isKioskLocked ? (
@@ -605,43 +654,32 @@ export default function DigitalBoardViewer() {
               setPinError('')
               setShowPinModal(true)
             }}
-            title="Kiosk Modu Kilitli (Kilidi açmak için tıklayın)"
-            className="bg-red-600/85 hover:bg-red-500 active:scale-95 text-white px-2.5 sm:px-3 py-1.5 rounded-xl border border-red-400/40 backdrop-blur-md transition-all flex items-center gap-1.5 text-xs font-bold shadow-lg"
+            title="Kiosk Modu Kilitli"
+            className="bg-red-600/85 hover:bg-red-500 active:scale-95 text-white px-2.5 py-1.5 rounded-xl border border-red-400/40 text-xs font-bold shadow-lg flex items-center gap-1"
           >
-            <span className="text-sm">🔒</span>
-            <span className="hidden sm:inline">Kiosk Kilitli</span>
+            <span>🔒</span>
+            <span className="hidden sm:inline">Kilitli</span>
           </button>
         ) : (
           <>
             <button 
               onClick={handleLockKiosk}
-              title="Kiosk Kilidini Aç (Sağ tık, klavye ve pencereyi kilitler)"
-              className="bg-emerald-600/85 hover:bg-emerald-500 active:scale-95 text-white px-2.5 sm:px-3 py-1.5 rounded-xl border border-emerald-400/40 backdrop-blur-md transition-all flex items-center gap-1.5 text-xs font-bold shadow-lg"
+              title="Kiosk Kilitle"
+              className="bg-emerald-600/80 hover:bg-emerald-500 active:scale-95 text-white px-2.5 py-1.5 rounded-xl border border-emerald-400/40 text-xs font-bold shadow-lg flex items-center gap-1"
             >
-              <span className="text-sm">🔓</span>
-              <span className="hidden sm:inline">Kiosk Kilitle</span>
+              <span>🔓</span>
+              <span className="hidden sm:inline">Kilitle</span>
             </button>
-
             <button 
               onClick={() => {
                 setShowChangePin(!showChangePin)
                 setPinError('')
                 setPinSuccessMsg('')
               }}
-              title="Kilit PIN Kodunu Değiştir"
-              className="bg-black/40 hover:bg-black/65 active:scale-95 text-white/90 px-2 sm:px-2.5 py-1.5 rounded-xl border border-white/20 backdrop-blur-md transition-all text-xs font-bold shadow-lg flex items-center gap-1"
+              title="PIN Değiştir"
+              className="bg-slate-900/80 hover:bg-slate-800 text-slate-300 px-2 py-1.5 rounded-xl border border-white/20 text-xs font-bold shadow-lg flex items-center gap-1"
             >
               <span>⚙️</span>
-              <span className="hidden sm:inline">PIN</span>
-            </button>
-
-            <button 
-              onClick={toggleFullscreen}
-              title={isFullscreen ? "Tam Ekrandan Çık" : "Tam Ekran Yap (F11)"}
-              className="bg-black/40 hover:bg-black/65 active:scale-95 text-white/90 hover:text-white px-2.5 py-1.5 rounded-xl border border-white/20 backdrop-blur-md transition-all flex items-center gap-1.5 text-xs font-bold shadow-lg"
-            >
-              <span className="text-sm">{isFullscreen ? '✕' : '⛶'}</span>
-              <span className="hidden sm:inline">{isFullscreen ? 'Pencere' : 'Tam Ekran'}</span>
             </button>
           </>
         )}
@@ -827,70 +865,89 @@ export default function DigitalBoardViewer() {
       )}
 
       {/* Main Content Area */}
-      <div className="relative z-10 flex-1 min-h-0 flex flex-col px-3 sm:px-6 py-2 sm:py-3 box-border overflow-hidden w-full justify-between">
+      <div className="relative z-10 flex-1 min-h-0 flex flex-col px-2.5 sm:px-5 py-1.5 sm:py-2.5 box-border overflow-hidden w-full justify-between">
         
-        {/* Header: Logo / School Name & Title */}
-        <header className="flex flex-col justify-center items-center mb-1 lg:mb-2 shrink-0 w-full relative">
+        {/* Header HUD: Futuristic Command Center Title */}
+        <header className="flex flex-col justify-center items-center mb-1 shrink-0 w-full relative">
+          <div className="flex items-center gap-2 mb-0.5">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+            </span>
+            <span className="text-[9px] sm:text-[10px] font-mono tracking-[0.25em] text-cyan-300 uppercase">AKILLI KAMPÜS SİSTEMİ v2.5</span>
+          </div>
           <div className="flex flex-col items-center text-center">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400 drop-shadow-2xl">
+            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-indigo-200 drop-shadow-[0_0_20px_rgba(6,182,212,0.4)]">
               CEV ÖHEP OKULLARI
             </h1>
-            <p className="text-xs sm:text-sm md:text-base lg:text-lg font-light text-slate-300 tracking-[0.35em] mt-0.5">DİJİTAL BİLGİ EKRANI</p>
+            <p className="text-[9px] sm:text-xs md:text-sm font-semibold text-cyan-200/70 tracking-[0.35em] mt-0.5 uppercase">DİJİTAL BİLGİ VE YÖNETİM EKRANI</p>
           </div>
         </header>
 
-        {/* 3-Column Layout: 3 (Yemek) - 6 (Dev Saat) - 3 (Sınavlar) */}
-        <div className="flex-1 grid grid-cols-12 gap-3 sm:gap-4 lg:gap-6 min-h-0 items-stretch">
+        {/* 3-Column Layout: 3 (Smart Cafeteria) - 6 (Cyber Clock) - 3 (Mission Countdowns) */}
+        <div className="flex-1 grid grid-cols-12 gap-2.5 sm:gap-3.5 lg:gap-5 min-h-0 items-stretch">
           
-          {/* LEFT: Yemek Menüsü (25% Width) */}
+          {/* LEFT: Smart Cafeteria HUD (25% Width) */}
           <div className="col-span-12 md:col-span-3 lg:col-span-3 xl:col-span-3 flex flex-col min-h-0">
-            {/* Günün Menüsü */}
-            <div className="bg-slate-900/40 backdrop-blur-md rounded-2xl lg:rounded-3xl p-3 sm:p-4 lg:p-5 border border-white/10 shadow-2xl relative overflow-hidden flex-1 flex flex-col justify-between">
-              <div className="absolute -right-8 -bottom-8 text-8xl opacity-10 pointer-events-none">🍲</div>
+            <div className="bg-slate-950/75 backdrop-blur-xl rounded-2xl lg:rounded-3xl p-2.5 sm:p-3.5 border border-amber-500/30 shadow-[0_0_25px_rgba(245,158,11,0.12)] relative overflow-hidden flex-1 flex flex-col justify-between">
+              {/* Köşe HUD Aksanları */}
+              <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-amber-400/70 pointer-events-none"></div>
+              <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-amber-400/70 pointer-events-none"></div>
+
               <div className="flex-1 flex flex-col">
-                <div className="flex items-center justify-between gap-2 mb-2.5 lg:mb-4 relative z-10">
-                  <h2 className="text-sm sm:text-base lg:text-lg font-bold tracking-wider text-orange-300 flex items-center gap-1.5">
-                    <span>🍽️</span> GÜNÜN YEMEĞİ
-                  </h2>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[10px] lg:text-xs font-bold px-2 py-0.5 rounded-full bg-orange-400/20 text-orange-200 border border-orange-400/30">
+                {/* Menü Başlığı */}
+                <div className="flex items-center justify-between gap-1 mb-2 sm:mb-2.5 pb-1.5 border-b border-amber-500/20 relative z-10">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-sm sm:text-base text-amber-400">🍽️</span>
+                    <h2 className="text-xs sm:text-sm font-black tracking-wider text-amber-200 uppercase">GÜNÜN MENÜSÜ</h2>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 border border-amber-400/40">
                       {todaysLunch.dayName}
                     </span>
                     {todaysLunch.calorie && (
-                      <span className="text-[10px] lg:text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                         {todaysLunch.calorie}
                       </span>
                     )}
                   </div>
                 </div>
 
-                <ul className="flex-1 flex flex-col justify-around gap-1.5 sm:gap-2 relative z-10 my-1">
+                {/* Yemek Listesi */}
+                <ul className="flex-1 flex flex-col justify-around gap-1 sm:gap-1.5 relative z-10 my-0.5">
                   {todaysLunch.items.map((item, idx) => {
                     const isHoliday = item.toUpperCase().includes('CUMHURİYET') || item.toUpperCase().includes('BAYRAM')
                     const isNoService = item.toLowerCase().includes('bulunmamaktadır')
 
                     if (isHoliday) {
                       return (
-                        <li key={idx} className="flex flex-col items-center justify-center text-center p-4 rounded-2xl bg-red-600/25 border border-red-500/40 text-red-100 shadow-lg my-auto">
-                          <span className="text-3xl mb-1">🇹🇷</span>
-                          <span className="text-sm sm:text-base font-black text-white">{item}</span>
-                          <span className="text-[11px] text-red-200 mt-1 font-medium">Resmi Tatil</span>
+                        <li key={idx} className="flex flex-col items-center justify-center text-center p-3 rounded-xl bg-red-950/70 border border-red-500/50 text-red-100 shadow-[0_0_20px_rgba(239,68,68,0.3)] my-auto">
+                          <span className="text-2xl mb-1 animate-bounce">🇹🇷</span>
+                          <span className="text-xs sm:text-sm font-black text-white">{item}</span>
+                          <span className="text-[9px] text-red-200 mt-0.5 font-mono uppercase tracking-wider">RESMİ TATİL</span>
                         </li>
                       )
                     }
 
                     if (isNoService) {
                       return (
-                        <li key={idx} className="flex items-center justify-center p-4 rounded-xl bg-white/5 border border-white/10 text-slate-300 italic text-xs sm:text-sm text-center my-auto">
+                        <li key={idx} className="flex items-center justify-center p-3 rounded-xl bg-slate-900/60 border border-white/10 text-slate-300 italic text-xs text-center my-auto">
                           <span>ℹ️ {item}</span>
                         </li>
                       )
                     }
 
+                    const meta = getCourseMeta(item, idx)
+
                     return (
-                      <li key={idx} className="flex items-center gap-2 text-xs sm:text-sm lg:text-base font-semibold text-slate-100 bg-white/5 hover:bg-white/10 transition-colors p-2 lg:p-2.5 px-3 rounded-xl border border-white/5 shadow-sm">
-                        <span className="flex-shrink-0 w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-gradient-to-tr from-orange-400 to-amber-500 flex items-center justify-center text-white text-[10px] lg:text-xs font-bold shadow-md">✓</span>
-                        <span className="truncate">{item}</span>
+                      <li key={idx} className="group flex items-center justify-between p-1.5 sm:p-2 px-2.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/80 border border-white/10 hover:border-amber-400/40 transition-all shadow-sm">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className={`w-1 h-5 rounded-full bg-gradient-to-b ${meta.color} shrink-0`}></div>
+                          <span className="text-xs sm:text-sm font-bold text-white tracking-wide truncate">{item}</span>
+                        </div>
+                        <span className={`text-[8px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 rounded ${meta.badge} border ${meta.border} shrink-0 ml-1.5`}>
+                          {meta.tag}
+                        </span>
                       </li>
                     )
                   })}
@@ -899,110 +956,167 @@ export default function DigitalBoardViewer() {
                   )}
                 </ul>
               </div>
-              <p className="text-[9px] lg:text-[10px] text-slate-400/70 tracking-wide mt-2 text-right">Hamdullah Emin Paşa Koleji Beslenme Programı</p>
+
+              {/* Alt Bilgi */}
+              <div className="pt-1.5 border-t border-white/5 flex items-center justify-between text-[8px] sm:text-[9px] text-slate-400 font-mono">
+                <span>HAMDULLAH EMİN PAŞA</span>
+                <span className="text-amber-400/80">BESLENME PROGRAMI</span>
+              </div>
             </div>
           </div>
 
-          {/* MIDDLE: Weather & Dev Saat (50% Width) */}
-          <div className="col-span-12 md:col-span-6 lg:col-span-6 xl:col-span-6 flex flex-col gap-2 sm:gap-2.5 lg:gap-3 min-h-0 justify-between">
-            {/* Hava Durumu (Kompakt) */}
-            <div className="bg-slate-900/40 backdrop-blur-md rounded-2xl lg:rounded-3xl p-2 sm:p-2.5 lg:p-3 px-3.5 sm:px-4 border border-white/10 shadow-2xl flex items-center justify-between shrink-0">
-              <div>
-                <h2 className="text-xs sm:text-sm lg:text-base font-bold tracking-widest text-sky-300 flex items-center gap-1.5">
-                  <span>📍</span> Alanya
-                </h2>
-                <p className="text-slate-400 text-[10px] sm:text-[11px]">Anlık Hava Durumu</p>
+          {/* MIDDLE: Weather & Cyber Mission Clock (50% Width) */}
+          <div className="col-span-12 md:col-span-6 lg:col-span-6 xl:col-span-6 flex flex-col gap-2 sm:gap-2.5 min-h-0 justify-between">
+            {/* Cyber Hava Durumu İstasyonu */}
+            <div className="bg-slate-950/70 backdrop-blur-xl rounded-2xl p-2 sm:p-2.5 px-3 sm:px-4 border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)] flex items-center justify-between shrink-0 relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-cyan-400 to-blue-500"></div>
+              <div className="pl-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-cyan-400">📍</span>
+                  <h2 className="text-xs sm:text-sm font-black tracking-widest text-cyan-200 uppercase">ALANYA KAMPÜS</h2>
+                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">HAVA İSTASYONU</span>
+                </div>
               </div>
               {weather ? (
-                <div className="flex items-center gap-2 lg:gap-3">
-                  <span className="text-2xl sm:text-3xl lg:text-4xl drop-shadow-lg">{getWeatherIcon(weather.weathercode)}</span>
-                  <div className="flex flex-col">
-                    <span className="text-xl sm:text-2xl lg:text-3xl font-black text-white leading-none">{Math.round(weather.temperature)}°</span>
-                    <span className="text-sky-200 text-[9px] sm:text-[10px] font-bold mt-0.5">{weather.windspeed} km/s</span>
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <span className="text-2xl sm:text-3xl drop-shadow-[0_0_10px_rgba(255,200,0,0.5)]">{getWeatherIcon(weather.weathercode)}</span>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-2xl sm:text-3xl font-black text-white leading-none tabular-nums drop-shadow">{Math.round(weather.temperature)}°C</span>
+                    <span className="text-cyan-300 text-[10px] font-mono font-bold bg-cyan-950/80 px-2 py-0.5 rounded border border-cyan-500/30">{weather.windspeed} km/s</span>
                   </div>
                 </div>
               ) : (
-                <span className="text-slate-400 text-xs">Yükleniyor...</span>
+                <span className="text-slate-400 text-xs font-mono">Sensör Verisi Alınıyor...</span>
               )}
             </div>
             
-            {/* DEV SAAT VE TARİH (Ekranın Merkez Odak Noktası) */}
-            <div className="bg-slate-900/50 backdrop-blur-xl rounded-2xl lg:rounded-3xl p-3 sm:p-5 lg:p-8 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex-1 flex flex-col items-center justify-center relative overflow-hidden group">
-              {/* Ortam Parlaması */}
-              <div className="absolute w-80 h-80 sm:w-[32rem] sm:h-[32rem] bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            {/* CYBER MISSION CLOCK (Ekranın Merkez Odak Noktası) */}
+            <div className="bg-slate-950/80 backdrop-blur-2xl rounded-2xl lg:rounded-3xl p-3 sm:p-5 lg:p-6 border border-cyan-500/40 shadow-[0_0_40px_rgba(6,182,212,0.2)] flex-1 flex flex-col items-center justify-center relative overflow-hidden group">
+              {/* Köşe HUD Aksanları */}
+              <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-cyan-400/80 pointer-events-none"></div>
+              <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-cyan-400/80 pointer-events-none"></div>
+              <div className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-cyan-400/80 pointer-events-none"></div>
+              <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-cyan-400/80 pointer-events-none"></div>
 
+              {/* Ortam Parlaması */}
+              <div className="absolute w-72 h-72 sm:w-[26rem] sm:h-[26rem] bg-cyan-500/15 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
+
+              {/* Dev Saat */}
               <div 
-                className="relative z-10 flex items-baseline justify-center font-black tabular-nums tracking-tighter leading-none text-white drop-shadow-[0_12px_45px_rgba(0,0,0,0.95)] whitespace-nowrap"
-                style={{ fontSize: 'clamp(5.5rem, 12.5vw, 15.5rem)' }}
+                className="relative z-10 flex items-baseline justify-center font-black tabular-nums tracking-tighter leading-none text-white drop-shadow-[0_0_35px_rgba(6,182,212,0.6)] whitespace-nowrap"
+                style={{ fontSize: 'clamp(5rem, 11.5vw, 14rem)' }}
               >
-                <span>{time.getHours().toString().padStart(2, '0')}</span>
-                <span className="text-indigo-400 mx-1 sm:mx-2 animate-pulse">:</span>
-                <span>{time.getMinutes().toString().padStart(2, '0')}</span>
-                <span 
-                  className="text-indigo-300 font-bold ml-2 sm:ml-4 opacity-85"
-                  style={{ fontSize: 'clamp(2.2rem, 4.5vw, 5.5rem)' }}
-                >
-                  {time.getSeconds().toString().padStart(2, '0')}
+                <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-cyan-200">
+                  {time.getHours().toString().padStart(2, '0')}
                 </span>
+                <span className="text-cyan-400 mx-1 sm:mx-2 animate-pulse drop-shadow-[0_0_15px_#06b6d4]">:</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-cyan-200">
+                  {time.getMinutes().toString().padStart(2, '0')}
+                </span>
+                <div className="flex flex-col ml-2 sm:ml-4">
+                  <span 
+                    className="text-cyan-300 font-mono font-bold drop-shadow-[0_0_10px_#06b6d4] opacity-90 leading-none"
+                    style={{ fontSize: 'clamp(1.8rem, 3.8vw, 4.5rem)' }}
+                  >
+                    {time.getSeconds().toString().padStart(2, '0')}
+                  </span>
+                  <span className="text-[9px] font-mono tracking-widest text-cyan-400/70 text-right mt-0.5">SN</span>
+                </div>
               </div>
-              <div className="relative z-10 text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-black text-slate-100 tracking-[0.3em] mt-3 sm:mt-5 lg:mt-7 uppercase text-center drop-shadow-md">
-                {time.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+
+              {/* Siber Tarih Kapsülü */}
+              <div className="relative z-10 mt-3 sm:mt-4 lg:mt-5 px-4 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-400/40 shadow-[0_0_20px_rgba(6,182,212,0.25)] flex items-center gap-2">
+                <span className="text-cyan-400 text-xs sm:text-sm">⚡</span>
+                <span className="text-xs sm:text-sm md:text-base font-black text-cyan-100 tracking-[0.25em] uppercase font-mono">
+                  {time.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                </span>
               </div>
             </div>
 
             {/* Günün Sözü (Kompakt) */}
             {settings.quoteOfTheDay && (
-              <div className="bg-gradient-to-br from-indigo-900/80 to-purple-900/80 backdrop-blur-xl rounded-2xl lg:rounded-3xl p-2 sm:p-2.5 lg:p-3 border border-indigo-500/30 shadow-2xl text-center relative overflow-hidden shrink-0">
-                 <div className="text-3xl text-indigo-400/20 absolute -top-2 -left-1 font-serif">"</div>
-                 <p className="text-[11px] sm:text-xs lg:text-sm font-medium text-white italic leading-relaxed relative z-10 px-3">
+              <div className="bg-slate-950/70 backdrop-blur-xl rounded-2xl p-2 sm:p-2.5 border border-indigo-500/30 shadow-lg text-center relative overflow-hidden shrink-0">
+                 <p className="text-[11px] sm:text-xs font-medium text-slate-200 italic leading-snug px-3">
                    "{settings.quoteOfTheDay}"
                  </p>
-                 <div className="text-3xl text-indigo-400/20 absolute -bottom-3 -right-1 font-serif">"</div>
               </div>
             )}
           </div>
 
-          {/* RIGHT: Sınavlar (25% Width) */}
+          {/* RIGHT: Exam Mission Countdown HUD (25% Width) */}
           <div className="col-span-12 md:col-span-3 lg:col-span-3 xl:col-span-3 flex flex-col min-h-0">
-            {/* Sınavlara Kalan Zaman */}
-            <div className="bg-slate-900/40 backdrop-blur-md rounded-2xl lg:rounded-3xl p-3 sm:p-4 lg:p-5 border border-white/10 shadow-2xl flex-1 flex flex-col justify-between">
-               <h2 className="text-sm sm:text-base lg:text-lg font-bold tracking-wider text-fuchsia-300 mb-2 flex items-center gap-1.5">
-                 <span>🎯</span> Sınavlara Kalan Zaman
-               </h2>
-               <div className="flex flex-col gap-2 sm:gap-2.5 lg:gap-3 flex-1 justify-around my-1">
-                 {/* LGS */}
-                 <div className="bg-white/5 rounded-xl lg:rounded-2xl p-2 sm:p-2.5 px-3 flex items-center justify-between border border-white/10 shadow-sm">
-                   <div className="flex items-center gap-2">
-                     <div className="w-1.5 h-6 lg:h-7 bg-gradient-to-b from-fuchsia-500 to-purple-500 rounded-full"></div>
-                     <span className="text-sm sm:text-base font-black text-white tracking-wider">LGS</span>
-                   </div>
-                   {renderCountdown(settings.examDates?.lgs || '2027-06-13T09:00')}
-                 </div>
-                 {/* TYT */}
-                 <div className="bg-white/5 rounded-xl lg:rounded-2xl p-2 sm:p-2.5 px-3 flex items-center justify-between border border-white/10 shadow-sm">
-                   <div className="flex items-center gap-2">
-                     <div className="w-1.5 h-6 lg:h-7 bg-gradient-to-b from-emerald-500 to-teal-500 rounded-full"></div>
-                     <span className="text-sm sm:text-base font-black text-white tracking-wider">TYT</span>
-                   </div>
-                   {renderCountdown(settings.examDates?.tyt || '2027-06-19T10:15')}
-                 </div>
-                 {/* AYT */}
-                 <div className="bg-white/5 rounded-xl lg:rounded-2xl p-2 sm:p-2.5 px-3 flex items-center justify-between border border-white/10 shadow-sm">
-                   <div className="flex items-center gap-2">
-                     <div className="w-1.5 h-6 lg:h-7 bg-gradient-to-b from-blue-500 to-cyan-500 rounded-full"></div>
-                     <span className="text-sm sm:text-base font-black text-white tracking-wider">AYT</span>
-                   </div>
-                   {renderCountdown(settings.examDates?.ayt || '2027-06-20T10:15')}
-                 </div>
-                 {/* YDT */}
-                 <div className="bg-white/5 rounded-xl lg:rounded-2xl p-2 sm:p-2.5 px-3 flex items-center justify-between border border-white/10 shadow-sm">
-                   <div className="flex items-center gap-2">
-                     <div className="w-1.5 h-6 lg:h-7 bg-gradient-to-b from-amber-500 to-orange-500 rounded-full"></div>
-                     <span className="text-sm sm:text-base font-black text-white tracking-wider">YDT</span>
-                   </div>
-                   {renderCountdown(settings.examDates?.ydt || '2027-06-20T15:45')}
-                 </div>
-               </div>
+            <div className="bg-slate-950/75 backdrop-blur-xl rounded-2xl lg:rounded-3xl p-2.5 sm:p-3.5 border border-fuchsia-500/30 shadow-[0_0_25px_rgba(217,70,239,0.12)] flex-1 flex flex-col justify-between relative overflow-hidden">
+              {/* Köşe HUD Aksanları */}
+              <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-fuchsia-400/70 pointer-events-none"></div>
+              <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-fuchsia-400/70 pointer-events-none"></div>
+
+              {/* Başlık */}
+              <div className="flex items-center justify-between mb-2 sm:mb-2.5 pb-1.5 border-b border-fuchsia-500/20 relative z-10">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-sm sm:text-base text-fuchsia-400">🎯</span>
+                  <h2 className="text-xs sm:text-sm font-black tracking-wider text-fuchsia-200 uppercase">SINAV GERİ SAYIM</h2>
+                </div>
+                <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">
+                  HEDEF 2027
+                </span>
+              </div>
+
+              {/* Sınavlar Listesi */}
+              <div className="flex flex-col gap-1.5 sm:gap-2 flex-1 justify-around my-0.5">
+                {/* LGS */}
+                <div className="bg-slate-900/60 rounded-xl p-1.5 sm:p-2 px-2.5 flex items-center justify-between border border-fuchsia-500/30 hover:border-fuchsia-400 shadow-sm transition-all">
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-6 bg-gradient-to-b from-fuchsia-500 to-pink-500 rounded-full shadow-[0_0_8px_#ec4899]"></div>
+                    <div className="flex flex-col">
+                      <span className="text-xs sm:text-sm font-black text-white tracking-wider">LGS</span>
+                      <span className="text-[8px] font-mono text-fuchsia-300">LİSE GİRİŞ</span>
+                    </div>
+                  </div>
+                  {renderCountdown(settings.examDates?.lgs || '2027-06-13T09:00')}
+                </div>
+
+                {/* TYT */}
+                <div className="bg-slate-900/60 rounded-xl p-1.5 sm:p-2 px-2.5 flex items-center justify-between border border-cyan-500/30 hover:border-cyan-400 shadow-sm transition-all">
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-6 bg-gradient-to-b from-cyan-400 to-teal-400 rounded-full shadow-[0_0_8px_#06b6d4]"></div>
+                    <div className="flex flex-col">
+                      <span className="text-xs sm:text-sm font-black text-white tracking-wider">TYT</span>
+                      <span className="text-[8px] font-mono text-cyan-300">YKS 1. OTURUM</span>
+                    </div>
+                  </div>
+                  {renderCountdown(settings.examDates?.tyt || '2027-06-19T10:15')}
+                </div>
+
+                {/* AYT */}
+                <div className="bg-slate-900/60 rounded-xl p-1.5 sm:p-2 px-2.5 flex items-center justify-between border border-blue-500/30 hover:border-blue-400 shadow-sm transition-all">
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-6 bg-gradient-to-b from-blue-500 to-indigo-500 rounded-full shadow-[0_0_8px_#3b82f6]"></div>
+                    <div className="flex flex-col">
+                      <span className="text-xs sm:text-sm font-black text-white tracking-wider">AYT</span>
+                      <span className="text-[8px] font-mono text-blue-300">ALAN YETERLİLİK</span>
+                    </div>
+                  </div>
+                  {renderCountdown(settings.examDates?.ayt || '2027-06-20T10:15')}
+                </div>
+
+                {/* YDT */}
+                <div className="bg-slate-900/60 rounded-xl p-1.5 sm:p-2 px-2.5 flex items-center justify-between border border-amber-500/30 hover:border-amber-400 shadow-sm transition-all">
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-6 bg-gradient-to-b from-amber-400 to-orange-400 rounded-full shadow-[0_0_8px_#f59e0b]"></div>
+                    <div className="flex flex-col">
+                      <span className="text-xs sm:text-sm font-black text-white tracking-wider">YDT</span>
+                      <span className="text-[8px] font-mono text-amber-300">YABANCI DİL</span>
+                    </div>
+                  </div>
+                  {renderCountdown(settings.examDates?.ydt || '2027-06-20T15:45')}
+                </div>
+              </div>
+
+              {/* Alt Bilgi */}
+              <div className="pt-1.5 border-t border-white/5 flex items-center justify-between text-[8px] sm:text-[9px] text-slate-400 font-mono">
+                <span>ÖSYM & MEB</span>
+                <span className="text-fuchsia-400/80">CANLI SAYAÇ</span>
+              </div>
             </div>
           </div>
           
@@ -1010,14 +1124,14 @@ export default function DigitalBoardViewer() {
       </div>
 
 
-      {/* UNIFIED FOOTER: Timetable + Marquee */}
-      <div className="w-full shrink-0 bg-slate-900/95 backdrop-blur-2xl border-t border-white/10 z-50 flex flex-col shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
-        <div className="w-full px-2 sm:px-4 py-2 sm:py-2.5 flex items-center gap-2 sm:gap-3">
-          <div className="shrink-0 flex items-center gap-1.5 sm:gap-2 pr-2 sm:pr-3 border-r border-white/10">
-            <span className="text-xl sm:text-2xl">⏱️</span>
+      {/* UNIFIED FOOTER: Cyber Timetable + Marquee */}
+      <div className="w-full shrink-0 bg-slate-950/95 backdrop-blur-2xl border-t border-cyan-500/20 z-50 flex flex-col shadow-[0_-10px_35px_rgba(0,0,0,0.7)]">
+        <div className="w-full px-2 sm:px-3 py-1 sm:py-1.5 flex items-center gap-2">
+          <div className="shrink-0 flex items-center gap-1.5 pr-2 border-r border-white/10">
+            <span className="text-base sm:text-lg text-cyan-400 animate-pulse">⏱️</span>
             <div className="hidden md:flex flex-col">
-              <span className="text-[11px] font-black tracking-wider text-indigo-300">ZAMAN</span>
-              <span className="text-[8px] font-semibold text-slate-400">ÇİZELGESİ</span>
+              <span className="text-[9px] font-black tracking-wider text-cyan-300 uppercase font-mono">DERS</span>
+              <span className="text-[7px] font-bold text-slate-400 font-mono">ZAMANI</span>
             </div>
           </div>
           
@@ -1040,43 +1154,43 @@ export default function DigitalBoardViewer() {
                 }
               }
               
-              let boxClass = 'bg-indigo-900/30 border border-indigo-500/20';
-              let textClass = 'text-indigo-200';
-              let timeClass = 'text-indigo-300';
+              let boxClass = 'bg-slate-900/50 border border-white/5';
+              let textClass = 'text-slate-300';
+              let timeClass = 'text-slate-400 font-mono';
               
               if (isCurrent && isLunch) {
-                 boxClass = 'bg-orange-500 border-2 border-yellow-300 shadow-[0_0_15px_#fb923c] scale-105 transform z-20 relative animate-pulse';
-                 textClass = 'text-white';
-                 timeClass = 'text-yellow-100';
+                 boxClass = 'bg-gradient-to-r from-orange-500 to-amber-500 border-2 border-yellow-300 shadow-[0_0_20px_#f59e0b] scale-105 transform z-20 relative animate-pulse ring-2 ring-yellow-400';
+                 textClass = 'text-white font-black';
+                 timeClass = 'text-yellow-100 font-mono font-black';
               } else if (isCurrent && isBreak) {
-                 boxClass = 'bg-emerald-500 border-2 border-emerald-300 shadow-[0_0_15px_#10b981] scale-105 transform z-20 relative animate-pulse';
-                 textClass = 'text-white';
-                 timeClass = 'text-emerald-100';
+                 boxClass = 'bg-gradient-to-r from-emerald-600 to-teal-500 border-2 border-emerald-300 shadow-[0_0_20px_#10b981] scale-105 transform z-20 relative animate-pulse ring-2 ring-emerald-400';
+                 textClass = 'text-white font-black';
+                 timeClass = 'text-emerald-100 font-mono font-black';
               } else if (isCurrent) {
-                 boxClass = 'bg-indigo-600 border-2 border-fuchsia-400 shadow-[0_0_15px_#e879f9] scale-105 transform z-20 relative animate-pulse';
-                 textClass = 'text-white';
-                 timeClass = 'text-fuchsia-200';
+                 boxClass = 'bg-gradient-to-r from-cyan-600 to-blue-600 border-2 border-cyan-300 shadow-[0_0_20px_#06b6d4] scale-105 transform z-20 relative animate-pulse ring-2 ring-cyan-400';
+                 textClass = 'text-white font-black';
+                 timeClass = 'text-cyan-100 font-mono font-black';
               } else if (isLunch) {
-                 boxClass = 'bg-orange-900/40 border border-orange-500/30';
-                 textClass = 'text-orange-200';
-                 timeClass = 'text-orange-300';
+                 boxClass = 'bg-amber-950/30 border border-amber-500/30';
+                 textClass = 'text-amber-200';
+                 timeClass = 'text-amber-300/80 font-mono';
               } else if (isBreak) {
-                 boxClass = 'bg-emerald-900/30 border border-emerald-500/30';
+                 boxClass = 'bg-emerald-950/30 border border-emerald-500/30';
                  textClass = 'text-emerald-200';
-                 timeClass = 'text-emerald-300';
+                 timeClass = 'text-emerald-300/80 font-mono';
               }
 
               return (
-                <div key={idx} className={`flex-1 min-w-0 flex flex-col items-center justify-center py-1 sm:py-1.5 px-0.5 sm:px-1 rounded-xl transition-all duration-300 text-center ${boxClass}`}>
-                  <span className={`font-bold text-[9px] sm:text-[10px] md:text-[11px] whitespace-nowrap truncate max-w-full ${textClass}`}>{t.label}</span>
-                  <span className={`font-black text-[9px] sm:text-[10px] md:text-xs tracking-tighter whitespace-nowrap ${timeClass}`}>{t.time}</span>
+                <div key={idx} className={`flex-1 min-w-0 flex flex-col items-center justify-center py-0.5 sm:py-1 px-0.5 rounded-lg transition-all duration-300 text-center ${boxClass}`}>
+                  <span className={`font-bold text-[8px] sm:text-[9px] md:text-[10px] whitespace-nowrap truncate max-w-full ${textClass}`}>{t.label}</span>
+                  <span className={`text-[8px] sm:text-[9px] md:text-[10px] tracking-tight whitespace-nowrap ${timeClass}`}>{t.time}</span>
                 </div>
               )
             })}
           </div>
         </div>
         {/* Marquee Banner */}
-        <div className="w-full border-t border-white/5 relative z-20">
+        <div className="w-full border-t border-cyan-500/20 relative z-20">
           <LiveMarquee />
         </div>
       </div>
