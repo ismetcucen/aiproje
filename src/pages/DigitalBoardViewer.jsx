@@ -443,7 +443,7 @@ export default function DigitalBoardViewer() {
 
   const activeBg = validBackgrounds.length > 0
     ? validBackgrounds[currentSlideIndex % validBackgrounds.length]
-    : '/ohep-campus.jpg?v=5'
+    : '/ohep-campus.jpg?v=6'
 
   return (
     <div 

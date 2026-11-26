@@ -1,57 +1,66 @@
 // ÖZEL HAMDULLAH EMİNPAŞA OKULLARI (ÖHEP)
-// 26 - 30 Ekim Öğlen Beslenme Menüsü
+// Haftalık Öğlen Beslenme Menüsü
 
 export const WEEKLY_MENU = {
   1: {
     dayName: 'Pazartesi',
-    calorie: '~710 kcal',
+    calorie: '~685 kcal',
     items: [
-      'Kremalı Havuç Çorbası',
-      'Zeytinyağlı Taze Fasulye',
-      'Pirinç Pilavı',
-      'Mevsim Salatası'
+      'Tavuklu Havuç Çorbası',
+      'Gemici Usulü Nohut',
+      'Bulgur Pilavı',
+      'Yoğurt',
+      'Meyve'
     ]
   },
   2: {
     dayName: 'Salı',
-    calorie: '~720 kcal',
+    calorie: '~715 kcal',
     items: [
-      'Domates Çorbası',
-      'Kıymalı Fırın Dolması',
-      'Erişte',
-      'Süzme Yoğurt (dereotlu)',
-      'Taze Meyve'
+      'Sebze Çorbası',
+      'Fırında Tavuk Şiş',
+      'Pirinç Pilavı',
+      'Naneli Cacık',
+      'Mevsim Salatası'
     ]
   },
   3: {
     dayName: 'Çarşamba',
-    calorie: null,
+    calorie: '~755 kcal',
     items: [
-      'Öğle yemeği servisi bulunmamaktadır.'
+      'Tarhana Çorbası',
+      'Mantı (Yoğurtlu ve Soslu)',
+      'Salata (Havuç ve Turp)',
+      'Muhallebi'
     ]
   },
   4: {
     dayName: 'Perşembe',
-    calorie: null,
+    calorie: '~735 kcal',
     items: [
-      '29 EKİM CUMHURİYET BAYRAMI'
+      'Mercimek Çorbası',
+      'Tavuk Baget',
+      'Pirinç Pilavı',
+      'Yoğurt',
+      'Çoban Salatası'
     ]
   },
   5: {
     dayName: 'Cuma',
-    calorie: '~680 kcal',
+    calorie: '~795 kcal',
     items: [
-      'Ezogelin Çorbası',
-      'Rosto Köfte & Patates Püresi',
+      'Kremalı Mantar Çorbası',
+      'Sebzeli Çiftlik Kebabı',
+      'Erişte',
       'Ayran',
-      'Akdeniz Salatası'
+      'Şekerpare Tatlısı'
     ]
   }
 }
 
 /**
  * Günün menüsünü getirir.
- * Resmi 19-23 Ekim beslenme programından o günün menüsünü döner.
+ * Resmi haftalık beslenme programından o günün menüsünü döner.
  */
 export function getTodaysLunchMenu(customMenu, customCalorie, targetDate = new Date()) {
   const dayOfWeek = targetDate.getDay() // 0: Pazar, 1: Pzt, ..., 5: Cuma, 6: Cmt
