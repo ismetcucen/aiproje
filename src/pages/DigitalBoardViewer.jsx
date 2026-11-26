@@ -176,8 +176,8 @@ export default function DigitalBoardViewer() {
         return false
       }
 
-      // Sayfa Yenileme Engeli (F5, Ctrl+R, Cmd+R)
-      if (key === 'F5' || (ctrlOrCmd && (key === 'r' || key === 'R'))) {
+      // Sayfa Yenileme Engeli (F5, Ctrl+R, Cmd+R) - Shift tuşuna basılıysa (Cmd+Shift+R) yönetici sert yenilemesine izin ver
+      if (!e.shiftKey && (key === 'F5' || (ctrlOrCmd && (key === 'r' || key === 'R')))) {
         e.preventDefault()
         e.stopPropagation()
         return false
@@ -228,6 +228,34 @@ export default function DigitalBoardViewer() {
       window.removeEventListener('beforeunload', handleBeforeUnload)
     }
   }, [isKioskLocked])
+
+  // Otomatik Güncelleme Kontrolü (Kiosk koridor ekranının yeni versiyonda otomatik yenilenmesi)
+  useEffect(() => {
+    let currentVersion = null;
+
+    const checkVersion = async () => {
+      try {
+        const res = await fetch('/version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.version) {
+            if (currentVersion && currentVersion !== data.version) {
+              console.log('Yeni pano sürümü tespit edildi, otomatik yenileniyor...');
+              window.location.reload();
+            } else {
+              currentVersion = data.version;
+            }
+          }
+        }
+      } catch (err) {
+        // Ağ hatasında sessiz kal
+      }
+    };
+
+    checkVersion();
+    const interval = setInterval(checkVersion, 45000); // 45 saniyede bir kontrol et
+    return () => clearInterval(interval);
+  }, []);
 
   // PIN modal açıkken klavyeden doğrudan yazma desteği
   useEffect(() => {
@@ -556,11 +584,20 @@ export default function DigitalBoardViewer() {
         </div>
       )}
 
-      {/* Top Right Control Bar: Kiosk & Fullscreen */}
+      {/* Top Right Control Bar: Kiosk, Refresh & Fullscreen */}
       <div 
         onClick={(e) => e.stopPropagation()} 
         className="absolute top-2.5 right-3 z-50 flex items-center gap-1.5 sm:gap-2"
       >
+        <button 
+          onClick={() => window.location.reload()}
+          title="Panoyu Yenile (En son verileri çeker)"
+          className="bg-black/40 hover:bg-black/65 active:scale-95 text-white/90 hover:text-white px-2 sm:px-2.5 py-1.5 rounded-xl border border-white/20 backdrop-blur-md transition-all text-xs font-bold shadow-lg flex items-center gap-1"
+        >
+          <span className="text-sm">🔄</span>
+          <span className="hidden sm:inline">Yenile</span>
+        </button>
+
         {isKioskLocked ? (
           <button 
             onClick={() => {
