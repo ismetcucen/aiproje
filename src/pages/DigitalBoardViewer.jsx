@@ -240,8 +240,11 @@ export default function DigitalBoardViewer() {
           const data = await res.json();
           if (data && data.version) {
             if (currentVersion && currentVersion !== data.version) {
-              console.log('Yeni pano sürümü tespit edildi, otomatik yenileniyor...');
-              window.location.reload();
+              const lastReload = Number(sessionStorage.getItem('last_auto_reload') || 0);
+              if (Date.now() - lastReload > 30000) {
+                sessionStorage.setItem('last_auto_reload', String(Date.now()));
+                window.location.reload();
+              }
             } else {
               currentVersion = data.version;
             }
@@ -253,7 +256,7 @@ export default function DigitalBoardViewer() {
     };
 
     checkVersion();
-    const interval = setInterval(checkVersion, 45000); // 45 saniyede bir kontrol et
+    const interval = setInterval(checkVersion, 60000); // 60 saniyede bir kontrol et
     return () => clearInterval(interval);
   }, []);
 
@@ -915,15 +918,18 @@ export default function DigitalBoardViewer() {
 
                 {/* Yemek Listesi */}
                 <ul className="flex-1 flex flex-col justify-around gap-1 sm:gap-1.5 relative z-10 my-0.5">
-                  {todaysLunch.items.map((item, idx) => {
-                    const isHoliday = item.toUpperCase().includes('CUMHURİYET') || item.toUpperCase().includes('BAYRAM')
-                    const isNoService = item.toLowerCase().includes('bulunmamaktadır')
+                  {(todaysLunch?.items || []).map((item, idx) => {
+                    const itemStr = typeof item === 'string' ? item : (item?.name || String(item || ''))
+                    if (!itemStr) return null;
+
+                    const isHoliday = itemStr.toUpperCase().includes('CUMHURİYET') || itemStr.toUpperCase().includes('BAYRAM')
+                    const isNoService = itemStr.toLowerCase().includes('bulunmamaktadır')
 
                     if (isHoliday) {
                       return (
                         <li key={idx} className="flex flex-col items-center justify-center text-center p-3 rounded-xl bg-red-950/70 border border-red-500/50 text-red-100 shadow-[0_0_20px_rgba(239,68,68,0.3)] my-auto">
                           <span className="text-2xl mb-1 animate-bounce">🇹🇷</span>
-                          <span className="text-xs sm:text-sm font-black text-white">{item}</span>
+                          <span className="text-xs sm:text-sm font-black text-white">{itemStr}</span>
                           <span className="text-[9px] text-red-200 mt-0.5 font-mono uppercase tracking-wider">RESMİ TATİL</span>
                         </li>
                       )
@@ -932,18 +938,18 @@ export default function DigitalBoardViewer() {
                     if (isNoService) {
                       return (
                         <li key={idx} className="flex items-center justify-center p-3 rounded-xl bg-slate-900/60 border border-white/10 text-slate-300 italic text-xs text-center my-auto">
-                          <span>ℹ️ {item}</span>
+                          <span>ℹ️ {itemStr}</span>
                         </li>
                       )
                     }
 
-                    const meta = getCourseMeta(item, idx)
+                    const meta = getCourseMeta(itemStr, idx)
 
                     return (
                       <li key={idx} className="group flex items-center justify-between p-1.5 sm:p-2 px-2.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/80 border border-white/10 hover:border-amber-400/40 transition-all shadow-sm">
                         <div className="flex items-center gap-2 min-w-0">
                           <div className={`w-1 h-5 rounded-full bg-gradient-to-b ${meta.color} shrink-0`}></div>
-                          <span className="text-xs sm:text-sm font-bold text-white tracking-wide truncate">{item}</span>
+                          <span className="text-xs sm:text-sm font-bold text-white tracking-wide truncate">{itemStr}</span>
                         </div>
                         <span className={`text-[8px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 rounded ${meta.badge} border ${meta.border} shrink-0 ml-1.5`}>
                           {meta.tag}
@@ -951,7 +957,7 @@ export default function DigitalBoardViewer() {
                       </li>
                     )
                   })}
-                  {todaysLunch.items.length === 0 && (
+                  {(!todaysLunch?.items || todaysLunch.items.length === 0) && (
                     <p className="text-slate-400 italic bg-white/5 p-3 rounded-xl text-center text-xs">Günün menüsü henüz girilmedi.</p>
                   )}
                 </ul>
