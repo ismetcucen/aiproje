@@ -1030,3 +1030,179 @@ export async function deleteProjectAssistantDraft(draftId) {
   await deleteDoc(doc(db, 'project_drafts', draftId));
 }
 
+
+// ─── BRANŞ VE KAZANIM PROJELERİ (BRANCH PROJECTS) ───────────────
+
+export async function assignBranchProject(projectData) {
+  const docRef = await addDoc(collection(db, 'branch_project_assignments'), {
+    ...projectData,
+    createdAt: serverTimestamp()
+  });
+  return docRef.id;
+}
+
+export async function getBranchProjectsForTeacher(teacherId, schoolCode) {
+  if (!schoolCode) return [];
+  try {
+    const q = query(
+      collection(db, 'branch_project_assignments'),
+      where('schoolCode', '==', schoolCode)
+    );
+    const snap = await getDocs(q);
+    let list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (teacherId) {
+      list = list.filter(item => item.assignedBy === teacherId);
+    }
+    return list.sort((a, b) => {
+      const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+      const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+      return tB - tA;
+    });
+  } catch (err) {
+    console.error('Error in getBranchProjectsForTeacher:', err);
+    return [];
+  }
+}
+
+export async function getBranchProjectsForStudent(studentId, schoolCode, gradeNumber, section) {
+  if (!schoolCode) return [];
+  try {
+    let q;
+    if (gradeNumber) {
+      q = query(
+        collection(db, 'branch_project_assignments'),
+        where('schoolCode', '==', schoolCode),
+        where('grade', '==', String(gradeNumber))
+      );
+    } else {
+      q = query(
+        collection(db, 'branch_project_assignments'),
+        where('schoolCode', '==', schoolCode)
+      );
+    }
+    const snap = await getDocs(q);
+    const allForGrade = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    
+    // Filter for student
+    const filtered = allForGrade.filter(item => {
+      // If targeted students specified
+      if (item.targetStudentIds && Array.isArray(item.targetStudentIds) && item.targetStudentIds.length > 0) {
+        if (!item.targetStudentIds.includes('ALL') && !item.targetStudentIds.includes(studentId)) {
+          return false;
+        }
+      }
+      // If targeted section specified
+      if (item.targetSection && item.targetSection !== 'ALL' && section) {
+        if (item.targetSection !== section) return false;
+      }
+      return true;
+    });
+
+    return filtered.sort((a, b) => {
+      const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+      const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+      return tB - tA;
+    });
+  } catch (err) {
+    console.error('Error in getBranchProjectsForStudent:', err);
+    return [];
+  }
+}
+
+export async function submitBranchProject(submissionData) {
+  const { assignmentId, studentId } = submissionData;
+  if (!assignmentId || !studentId) return null;
+
+  // Check if existing submission
+  const q = query(
+    collection(db, 'branch_project_submissions'),
+    where('assignmentId', '==', assignmentId),
+    where('studentId', '==', studentId)
+  );
+  const snap = await getDocs(q);
+
+  if (!snap.empty) {
+    const existingDoc = snap.docs[0];
+    await updateDoc(doc(db, 'branch_project_submissions', existingDoc.id), {
+      ...submissionData,
+      updatedAt: serverTimestamp()
+    });
+    return existingDoc.id;
+  } else {
+    const docRef = await addDoc(collection(db, 'branch_project_submissions'), {
+      ...submissionData,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    return docRef.id;
+  }
+}
+
+export async function getStudentBranchSubmissions(studentId) {
+  if (!studentId) return [];
+  try {
+    const q = query(
+      collection(db, 'branch_project_submissions'),
+      where('studentId', '==', studentId)
+    );
+    const snap = await getDocs(q);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (err) {
+    console.error('Error in getStudentBranchSubmissions:', err);
+    return [];
+  }
+}
+
+export async function getBranchSubmissionsForAssignment(assignmentId) {
+  if (!assignmentId) return [];
+  try {
+    const q = query(
+      collection(db, 'branch_project_submissions'),
+      where('assignmentId', '==', assignmentId)
+    );
+    const snap = await getDocs(q);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (err) {
+    console.error('Error in getBranchSubmissionsForAssignment:', err);
+    return [];
+  }
+}
+
+export async function getBranchSubmissionsForSchool(schoolCode, branch = null) {
+  if (!schoolCode) return [];
+  try {
+    let q = query(
+      collection(db, 'branch_project_submissions'),
+      where('schoolCode', '==', schoolCode)
+    );
+    const snap = await getDocs(q);
+    let list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (branch && branch !== 'all') {
+      list = list.filter(item => item.branch === branch);
+    }
+    return list.sort((a, b) => {
+      const tA = a.updatedAt?.toMillis ? a.updatedAt.toMillis() : (a.createdAt?.toMillis ? a.createdAt.toMillis() : 0);
+      const tB = b.updatedAt?.toMillis ? b.updatedAt.toMillis() : (b.createdAt?.toMillis ? b.createdAt.toMillis() : 0);
+      return tB - tA;
+    });
+  } catch (err) {
+    console.error('Error in getBranchSubmissionsForSchool:', err);
+    return [];
+  }
+}
+
+export async function gradeBranchSubmission(submissionId, score, feedback, isShowcase = false) {
+  if (!submissionId) return;
+  await updateDoc(doc(db, 'branch_project_submissions', submissionId), {
+    score: score !== '' ? Number(score) : null,
+    feedback: feedback || '',
+    isShowcase: !!isShowcase,
+    gradedAt: serverTimestamp()
+  });
+}
+
+export async function deleteBranchProjectAssignment(assignmentId) {
+  if (!assignmentId) return;
+  await deleteDoc(doc(db, 'branch_project_assignments', assignmentId));
+}
+

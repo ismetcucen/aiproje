@@ -18,8 +18,10 @@ import CountdownTimer from '../../components/teacher/CountdownTimer'
 import FocusTracker from '../../components/student/FocusTracker'
 import BlocklyEditor from '../../components/robotics/BlocklyEditor'
 import TeknofestAssistant from '../../components/projectAssistant/TeknofestAssistant'
+import BranchProjectManager from '../../components/teacher/BranchProjectManager'
 
 const MENU = [
+  { id: 'branch_projects', label: 'Ders & Kazanım Projeleri', icon: '🎯' },
   { id: 'curriculum',  label: 'Müfredat',   icon: '📚' },
   { id: 'teknofest',   label: 'TEKNOFEST Asistanı', icon: '🚀' },
   { id: 'assignments', label: 'Görevler',   icon: '📋' },
@@ -130,6 +132,7 @@ export default function TeacherPanel() {
         </header>
 
         <div className="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar">
+          {active === 'branch_projects' && <BranchProjectManager />}
           {active === 'curriculum'  && <CurriculumAssigner />}
           {active === 'teknofest'   && <TeknofestAssistant isTeacher={true} />}
           {active === 'assignments' && <AssignmentForm />}

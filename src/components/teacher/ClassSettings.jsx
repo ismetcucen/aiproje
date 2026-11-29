@@ -63,9 +63,33 @@ export default function ClassSettings() {
 
   if (loading) return <div className="p-10 text-slate-500">Yükleniyor...</div>
 
+  const canEdit = profile?.role === 'admin' || profile?.email === 'vildan@ohep.edu.tr' || profile?.branch === 'Yönetim'
+
   return (
     <div className="max-w-4xl">
-      <h2 className="text-2xl font-black text-slate-800 mb-6">Sınıf ve Modül Ayarları</h2>
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h2 className="text-2xl font-black text-slate-800">Sınıf ve Modül Ayarları</h2>
+          <p className="text-xs text-slate-500 mt-1">Okul genelindeki sistem modülleri ve yapay zeka entegrasyonu</p>
+        </div>
+        {!canEdit && (
+          <span className="bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+            <span>🔒</span> Salt Okunur (Yetki Gerekir)
+          </span>
+        )}
+      </div>
+
+      {!canEdit && (
+        <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-center gap-3">
+          <span className="text-xl">⚠️</span>
+          <div>
+            <p className="font-bold">Ayar Düzenleme Kısıtlaması</p>
+            <p className="text-xs text-amber-800 mt-0.5">
+              Okul geneli ve yapay zeka ayarları yalnızca Bilişim Yöneticisi ve Okul Müdürü tarafından değiştirilebilir. Bu ekranı inceleyebilirsiniz.
+            </p>
+          </div>
+        </div>
+      )}
       
       <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
         <div className="flex items-center justify-between gap-6">
@@ -90,8 +114,9 @@ export default function ClassSettings() {
           
           <button 
             onClick={toggleCodingModule}
-            disabled={saving}
-            className={`relative inline-flex h-10 w-20 items-center rounded-full transition-colors focus:outline-none ${settings.codingModuleEnabled ? 'bg-emerald-500' : 'bg-slate-300'}`}
+            disabled={saving || !canEdit}
+            title={!canEdit ? 'Yetkiniz bulunmuyor' : ''}
+            className={`relative inline-flex h-10 w-20 items-center rounded-full transition-colors focus:outline-none ${settings.codingModuleEnabled ? 'bg-emerald-500' : 'bg-slate-300'} ${!canEdit ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
             <span
               className={`inline-block h-8 w-8 transform rounded-full bg-white transition-transform ${settings.codingModuleEnabled ? 'translate-x-11' : 'translate-x-1'}`}
@@ -121,8 +146,9 @@ export default function ClassSettings() {
           
           <button 
             onClick={toggleAiAssistant}
-            disabled={saving}
-            className={`relative inline-flex h-10 w-20 items-center rounded-full transition-colors focus:outline-none ${settings.aiAssistantEnabled ? 'bg-emerald-500' : 'bg-slate-300'}`}
+            disabled={saving || !canEdit}
+            title={!canEdit ? 'Yetkiniz bulunmuyor' : ''}
+            className={`relative inline-flex h-10 w-20 items-center rounded-full transition-colors focus:outline-none ${settings.aiAssistantEnabled ? 'bg-emerald-500' : 'bg-slate-300'} ${!canEdit ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
             <span
               className={`inline-block h-8 w-8 transform rounded-full bg-white transition-transform ${settings.aiAssistantEnabled ? 'translate-x-11' : 'translate-x-1'}`}
@@ -154,10 +180,12 @@ export default function ClassSettings() {
                     placeholder="AIzaSy... (Boş bırakılırsa .env anahtarı kullanılır)"
                     defaultValue={settings.geminiApiKey || ''}
                     id="geminiKeyInput"
-                    className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    disabled={!canEdit}
+                    className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100 disabled:cursor-not-allowed"
                   />
                   <button
                     onClick={async () => {
+                      if (!canEdit) return;
                       const input = document.getElementById('geminiKeyInput');
                       const val = input ? input.value.trim() : '';
                       setSaving(true);
@@ -171,8 +199,8 @@ export default function ClassSettings() {
                         setSaving(false);
                       }
                     }}
-                    disabled={saving}
-                    className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors"
+                    disabled={saving || !canEdit}
+                    className={`px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors ${!canEdit ? 'opacity-50 cursor-not-allowed' : ''}`}
                   >
                     Kaydet
                   </button>
@@ -185,5 +213,4 @@ export default function ClassSettings() {
 
     </div>
   )
-
 }

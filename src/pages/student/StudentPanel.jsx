@@ -26,12 +26,14 @@ import { getSchoolSettings } from '../../firebase/schema'
 import BlocklyEditor from '../../components/robotics/BlocklyEditor'
 import TeknofestAssistant from '../../components/projectAssistant/TeknofestAssistant'
 import MyProjects from '../../components/student/MyProjects'
+import StudentBranchProjects from '../../components/student/StudentBranchProjects'
 
 const MENU = [
-  { id: 'home',        label: 'Ana Sayfa', icon: '🏠' },
-  { id: 'teknofest',   label: 'TEKNOFEST Asistanı', icon: '🚀' },
-  { id: 'my_projects', label: 'Projelerim', icon: '📁' },
-  { id: 'assignments', label: 'Görevler',  icon: '📋' },
+  { id: 'home',            label: 'Ana Sayfa', icon: '🏠' },
+  { id: 'branch_projects', label: 'Ders Projeleri (Yapay Zeka)', icon: '🎓' },
+  { id: 'teknofest',       label: 'TEKNOFEST Asistanı', icon: '🚀' },
+  { id: 'my_projects',     label: 'Projelerim', icon: '📁' },
+  { id: 'assignments',     label: 'Görevler',  icon: '📋' },
   { id: 'studio',      label: 'Üret',      icon: '✏️' },
   { id: 'portfolio',   label: 'Portfolyo', icon: '🗂️' },
   { id: 'leaderboard', label: 'Sıralama', icon: '🏆' },
@@ -194,8 +196,9 @@ export default function StudentPanel() {
         <LiveMarquee />
 
         <div className="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar">
-          {active === 'home'        && <StudentHome onNavigate={setActive} />}
-          {active === 'teknofest'   && <TeknofestAssistant initialDraft={selectedDraftForEdit} />}
+          {active === 'home'            && <StudentHome onNavigate={setActive} />}
+          {active === 'branch_projects' && <StudentBranchProjects />}
+          {active === 'teknofest'       && <TeknofestAssistant initialDraft={selectedDraftForEdit} />}
           {active === 'my_projects' && (
             <MyProjects 
               onOpenProject={(proj) => {
