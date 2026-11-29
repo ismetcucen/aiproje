@@ -57,6 +57,26 @@ export default function BranchProjectManager() {
     selectedStudentIds: [],
     note: ''
   })
+  const [assignStudentSearch, setAssignStudentSearch] = useState('')
+
+  // Manuel Proje Tanımlama Modalı State'i
+  const [manualModal, setManualModal] = useState({
+    isOpen: false,
+    title: '',
+    branch: initialBranch,
+    grade: '5',
+    selectedClassId: '',
+    outcomeCode: '',
+    outcomeTitle: '',
+    projectType: 'report',
+    description: '',
+    aiPrompt: '',
+    targetMode: 'ALL', // 'ALL' or 'CUSTOM'
+    selectedStudentIds: [],
+    note: ''
+  })
+  const [autoFillingAi, setAutoFillingAi] = useState(false)
+  const [manualStudentSearch, setManualStudentSearch] = useState('')
 
   // İnceleme & Notlandırma Modalı State'i
   const [reviewModal, setReviewModal] = useState({
@@ -89,6 +109,19 @@ export default function BranchProjectManager() {
           const { classId, userId } = doc.data()
           if (!cStudents[classId]) cStudents[classId] = []
           if (usersMap[userId]) cStudents[classId].push(usersMap[userId])
+        })
+        // Fallback: If any class has 0 students in class_students, map from user profile fields
+        cls.forEach(c => {
+          if (!cStudents[c.id] || cStudents[c.id].length === 0) {
+            const matched = Object.values(usersMap).filter(u => {
+              const uGrade = String(u.gradeNumber || u.grade || (u.className ? u.className.split('/')[0] : ''))
+              const uSec = String(u.section || (u.className ? u.className.split('/')[1] : ''))
+              return uGrade === String(c.grade) && (!c.section || uSec === String(c.section))
+            })
+            if (matched.length > 0) {
+              cStudents[c.id] = matched
+            }
+          }
         })
         setClassStudents(cStudents)
       } catch (err) {
@@ -198,6 +231,131 @@ Bu kazanıma uygun, ortaokul öğrencisinin yapay zeka ile işbirliği yaparak �
       selectedStudentIds: [],
       note: ''
     })
+    setAssignStudentSearch('')
+  }
+
+  // Manuel Proje Tanımlama Modalı Fonksiyonları
+  function handleManualGradeChange(newGrade) {
+    const matchingClass = classes.find(c => String(c.grade) === String(newGrade))
+    setManualModal(prev => ({
+      ...prev,
+      grade: newGrade,
+      selectedClassId: matchingClass ? matchingClass.id : (classes[0]?.id || ''),
+      selectedStudentIds: []
+    }))
+  }
+
+  function openManualModal(outcome = null) {
+    const defaultGrade = selectedGrade || '5'
+    const defaultClass = classes.find(c => String(c.grade) === String(defaultGrade))
+    setManualModal({
+      isOpen: true,
+      title: outcome ? `${outcome.title} Projesi` : '',
+      branch: selectedBranch,
+      grade: String(defaultGrade),
+      selectedClassId: defaultClass?.id || (classes[0]?.id || ''),
+      outcomeCode: outcome?.code || '',
+      outcomeTitle: outcome?.title || '',
+      projectType: 'report',
+      description: outcome?.description ? `${outcome.description} Bu kazanım doğrultusunda yaratıcı bir proje hazırlayın.` : '',
+      aiPrompt: '',
+      targetMode: 'ALL',
+      selectedStudentIds: [],
+      note: ''
+    })
+    setManualStudentSearch('')
+  }
+
+  // AI ile Yönerge ve AI Promptunu Otomatik Doldur
+  async function handleAutoFillManualProject() {
+    if (!manualModal.title.trim() && !manualModal.outcomeTitle.trim()) {
+      return alert('Lütfen önce bir Proje Başlığı veya Konu/Kazanım yazın.')
+    }
+    setAutoFillingAi(true)
+    try {
+      const branchObj = BRANCHES.find(b => b.id === manualModal.branch)
+      const prompt = `Sen ${manualModal.grade}. sınıf ${branchObj?.name || ''} öğretmenisin.
+Kazanım/Konu: ${manualModal.outcomeCode} ${manualModal.outcomeTitle}
+Proje Başlığı: ${manualModal.title}
+Proje Formatı: ${manualModal.projectType}
+
+GÖREV:
+Bu projeye uygun ortaokul düzeyinde:
+1. Öğrenci için heyecan verici 2-3 cümlelik bir yönerge/açıklama (description)
+2. Öğrenciye sokratik düşünme ortaklığı yapacak AI sistem talimatı (aiPrompt)
+
+Çıktıyı SADECE geçerli bir JSON olarak ver (başka markdown veya açıklama olmadan):
+{
+  "description": "...",
+  "aiPrompt": "..."
+}`
+      const res = await generateContentWithFallback({
+        prompt,
+        systemInstruction: 'Sadece saf JSON döndür. Başka metin veya açıklama ekleme.'
+      })
+      let jsonStr = res.text.trim()
+      if (jsonStr.startsWith('```json')) jsonStr = jsonStr.replace(/^```json/, '').replace(/```$/, '').trim()
+      else if (jsonStr.startsWith('```')) jsonStr = jsonStr.replace(/^```/, '').replace(/```$/, '').trim()
+      const parsed = JSON.parse(jsonStr)
+      setManualModal(prev => ({
+        ...prev,
+        description: parsed.description || prev.description,
+        aiPrompt: parsed.aiPrompt || prev.aiPrompt
+      }))
+    } catch (err) {
+      console.error(err)
+      alert('Yönerge oluşturulurken hata oluştu.')
+    } finally {
+      setAutoFillingAi(false)
+    }
+  }
+
+  // Manuel Projeyi Onayla ve Ata
+  async function handleConfirmManualAssign() {
+    if (!manualModal.title.trim()) {
+      return alert('Lütfen proje başlığını girin.')
+    }
+    if (!manualModal.selectedClassId) {
+      return alert('Lütfen projenin atanacağı sınıfı/şubeyi seçin.')
+    }
+    if (manualModal.targetMode === 'CUSTOM' && manualModal.selectedStudentIds.length === 0) {
+      return alert('Lütfen projeyi atayacağınız en az bir öğrenci seçin.')
+    }
+
+    const targetClass = classes.find(c => c.id === manualModal.selectedClassId)
+    const branchObj = BRANCHES.find(b => b.id === manualModal.branch)
+
+    const payload = {
+      title: manualModal.title.trim(),
+      branch: manualModal.branch,
+      branchName: branchObj?.name || 'Branş',
+      grade: String(manualModal.grade || targetClass?.grade || '5'),
+      unit: manualModal.outcomeTitle ? `${manualModal.outcomeTitle}` : 'Özel Proje',
+      outcomeCode: manualModal.outcomeCode || 'ÖZEL',
+      outcomeTitle: manualModal.outcomeTitle || manualModal.title.trim(),
+      projectType: manualModal.projectType || 'report',
+      description: manualModal.description.trim() || 'Bu proje için yapay zeka düşünce ortağınızla birlikte çalışın.',
+      aiPrompt: manualModal.aiPrompt.trim() || '',
+      assignedBy: profile.uid,
+      teacherName: profile.fullName || 'Branş Öğretmeni',
+      schoolCode: profile.schoolCode,
+      targetClassId: manualModal.selectedClassId,
+      targetSection: targetClass?.section || 'ALL',
+      targetStudentIds: manualModal.targetMode === 'ALL' ? [] : manualModal.selectedStudentIds,
+      note: manualModal.note.trim() || '',
+      isManual: true
+    }
+
+    try {
+      await assignBranchProject(payload)
+      setManualModal(prev => ({ ...prev, isOpen: false }))
+      alert(`🎉 "${payload.title}" projesi ${targetClass?.grade}/${targetClass?.section} şubesine (${manualModal.targetMode === 'ALL' ? 'Tüm Sınıf' : `${payload.targetStudentIds.length} Öğrenci`}) başarıyla atandı!`)
+      loadAssignments()
+      setActiveTab('assignments')
+    } catch (err) {
+      console.error(err)
+      alert('Proje atanırken hata oluştu: ' + err.message)
+    }
   }
 
   // Projeyi ata
@@ -301,31 +459,40 @@ Bu kazanıma uygun, ortaokul öğrencisinin yapay zeka ile işbirliği yaparak �
             </p>
           </div>
 
-          {/* TABLAR */}
-          <div className="flex bg-slate-800/80 p-1.5 rounded-2xl border border-slate-700">
+          {/* TABLAR VE MANUEL PROJE BUTONU */}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex bg-slate-800/80 p-1.5 rounded-2xl border border-slate-700">
+              <button
+                onClick={() => setActiveTab('curriculum')}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
+                  activeTab === 'curriculum' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <span>📚</span> Proje Kütüphanesi
+              </button>
+              <button
+                onClick={() => setActiveTab('assignments')}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
+                  activeTab === 'assignments' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <span>📋</span> Atanan Projeler ({assignments.length})
+              </button>
+              <button
+                onClick={() => setActiveTab('submissions')}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
+                  activeTab === 'submissions' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <span>📝</span> Öğrenci Teslimleri ({submissions.length})
+              </button>
+            </div>
+
             <button
-              onClick={() => setActiveTab('curriculum')}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
-                activeTab === 'curriculum' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
-              }`}
+              onClick={() => openManualModal()}
+              className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-orange-500/20 flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95"
             >
-              <span>📚</span> Proje Kütüphanesi
-            </button>
-            <button
-              onClick={() => setActiveTab('assignments')}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
-                activeTab === 'assignments' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <span>📋</span> Atanan Projeler ({assignments.length})
-            </button>
-            <button
-              onClick={() => setActiveTab('submissions')}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
-                activeTab === 'submissions' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <span>📝</span> Öğrenci Teslimleri ({submissions.length})
+              <span>➕</span> Manuel Proje Tanımla & Ata
             </button>
           </div>
         </div>
@@ -418,15 +585,25 @@ Bu kazanıma uygun, ortaokul öğrencisinin yapay zeka ile işbirliği yaparak �
                               <p className="text-slate-500 text-xs sm:text-sm mt-1">{outcome.description}</p>
                             </div>
 
-                            {/* AI ile Yeni Proje İste Butonu */}
-                            <button
-                              onClick={() => handleGenerateAiIdeas(outcome)}
-                              disabled={aiGeneratingFor === outcome.id}
-                              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-sm flex items-center justify-center gap-1.5 transition-all flex-shrink-0 disabled:opacity-50"
-                            >
-                              <span>{aiGeneratingFor === outcome.id ? '⏳' : '✨'}</span>
-                              <span>{aiGeneratingFor === outcome.id ? 'Fikir Üretiliyor...' : 'Yapay Zekadan Yeni Proje İste'}</span>
-                            </button>
+                            {/* Butonlar: Manuel Proje Yaz + AI Proje İste */}
+                            <div className="flex items-center gap-2 flex-shrink-0">
+                              <button
+                                onClick={() => openManualModal(outcome)}
+                                className="px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-sm flex items-center justify-center gap-1.5 transition-all"
+                                title="Bu kazanıma özel manuel proje tanımla ve ata"
+                              >
+                                <span>✏️</span>
+                                <span>Manuel Proje Yaz</span>
+                              </button>
+                              <button
+                                onClick={() => handleGenerateAiIdeas(outcome)}
+                                disabled={aiGeneratingFor === outcome.id}
+                                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-sm flex items-center justify-center gap-1.5 transition-all disabled:opacity-50"
+                              >
+                                <span>{aiGeneratingFor === outcome.id ? '⏳' : '✨'}</span>
+                                <span>{aiGeneratingFor === outcome.id ? 'Fikir Üretiliyor...' : 'Yapay Zekadan Yeni Proje İste'}</span>
+                              </button>
+                            </div>
                           </div>
 
                           {/* Proje Şablonları Kartları */}
@@ -487,9 +664,17 @@ Bu kazanıma uygun, ortaokul öğrencisinin yapay zeka ile işbirliği yaparak �
             <h2 className="text-xl font-black text-slate-800 flex items-center gap-2">
               <span>📋</span> Sınıflara Atadığınız Projeler ({assignments.length})
             </h2>
-            <button onClick={loadAssignments} className="text-xs font-bold text-indigo-600 hover:underline">
-              Yenile
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => openManualModal()}
+                className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all"
+              >
+                <span>➕</span> Manuel Proje Ekle
+              </button>
+              <button onClick={loadAssignments} className="text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl transition-colors">
+                Yenile
+              </button>
+            </div>
           </div>
 
           {loading ? (
@@ -498,7 +683,13 @@ Bu kazanıma uygun, ortaokul öğrencisinin yapay zeka ile işbirliği yaparak �
             <div className="text-center py-16 bg-white rounded-3xl border border-slate-200">
               <span className="text-4xl block mb-2">📁</span>
               <p className="text-slate-600 font-bold">Henüz atanmış bir proje bulunmuyor.</p>
-              <p className="text-slate-400 text-xs mt-1">Proje Kütüphanesinden dilediğiniz kazanımı seçip öğrencilerinize atayabilirsiniz.</p>
+              <p className="text-slate-400 text-xs mt-1">Proje Kütüphanesinden dilediğiniz kazanımı seçebilir veya doğrudan manuel proje tanımlayabilirsiniz.</p>
+              <button
+                onClick={() => openManualModal()}
+                className="mt-4 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-600/20 inline-flex items-center gap-2 transition-all"
+              >
+                <span>➕</span> Manuel Proje Tanımla & Ata
+              </button>
             </div>
           ) : (
             assignments.map(assign => (
@@ -611,6 +802,354 @@ Bu kazanıma uygun, ortaokul öğrencisinin yapay zeka ile işbirliği yaparak �
       )}
 
       {/* ───────────────────────────────────────────────────────────── */}
+      {/* MANUEL PROJE GİRİŞİ MODALI */}
+      {/* ───────────────────────────────────────────────────────────── */}
+      {manualModal.isOpen && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 space-y-5 animate-fade-in max-h-[92vh] overflow-y-auto custom-scrollbar my-auto">
+            
+            {/* Üst Başlık */}
+            <div className="flex items-start justify-between border-b border-slate-100 pb-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                    ✍️ Manuel Proje Girişi
+                  </span>
+                  <span className="text-xs font-bold text-slate-500">
+                    Özel veya Müfredat Dışı Görev
+                  </span>
+                </div>
+                <h3 className="text-xl font-black text-slate-800 mt-1">
+                  Yeni Proje Tanımla & Sınıfa/Öğrenciye Ata
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Öğrencilerinize veya tüm sınıfa doğrudan kendi belirlediğiniz yönergelerle yapay zeka destekli proje atayın.
+                </p>
+              </div>
+              <button
+                onClick={() => setManualModal({ ...manualModal, isOpen: false })}
+                className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center font-bold flex-shrink-0"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Form Alanları */}
+            <div className="space-y-4">
+              
+              {/* 1. Satır: Branş ve Sınıf Seviyesi */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    Branş / Ders
+                  </label>
+                  <select
+                    value={manualModal.branch}
+                    onChange={e => setManualModal({ ...manualModal, branch: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    {BRANCHES.map(b => (
+                      <option key={b.id} value={b.id}>
+                        {b.icon} {b.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    Sınıf Düzeyi
+                  </label>
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {['5', '6', '7', '8'].map(g => (
+                      <button
+                        type="button"
+                        key={g}
+                        onClick={() => handleManualGradeChange(g)}
+                        className={`py-2 rounded-xl text-xs font-bold transition-all ${
+                          manualModal.grade === g
+                            ? 'bg-indigo-600 text-white shadow-sm'
+                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        }`}
+                      >
+                        {g}. Sınıf
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* 2. Satır: Hedef Sınıf / Şube */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    Hedef Şube
+                  </label>
+                  <select
+                    value={manualModal.selectedClassId}
+                    onChange={e => setManualModal({ ...manualModal, selectedClassId: e.target.value, selectedStudentIds: [] })}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    <option value="">Şube Seçin...</option>
+                    {classes
+                      .filter(c => String(c.grade) === String(manualModal.grade))
+                      .map(c => (
+                        <option key={c.id} value={c.id}>
+                          {c.grade}/{c.section} Şubesi ({classStudents[c.id]?.length || 0} Öğrenci)
+                        </option>
+                      ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    Atama Kapsamı
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setManualModal({ ...manualModal, targetMode: 'ALL', selectedStudentIds: [] })}
+                      className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all border ${
+                        manualModal.targetMode === 'ALL'
+                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                      }`}
+                    >
+                      🌟 Tüm Şube
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setManualModal({ ...manualModal, targetMode: 'CUSTOM' })}
+                      className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all border ${
+                        manualModal.targetMode === 'CUSTOM'
+                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                      }`}
+                    >
+                      👥 Belirli Öğrenciler
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Özel Öğrenci Seçimi Listesi */}
+              {manualModal.targetMode === 'CUSTOM' && (
+                <div className="p-3 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-700">
+                      Öğrenci Seçimi ({manualModal.selectedStudentIds.length} Seçildi)
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const allIds = (classStudents[manualModal.selectedClassId] || []).map(s => s.id)
+                          setManualModal({ ...manualModal, selectedStudentIds: allIds })
+                        }}
+                        className="text-[11px] font-bold text-indigo-600 hover:underline"
+                      >
+                        Tümünü Seç
+                      </button>
+                      <span className="text-slate-300">|</span>
+                      <button
+                        type="button"
+                        onClick={() => setManualModal({ ...manualModal, selectedStudentIds: [] })}
+                        className="text-[11px] font-bold text-slate-500 hover:underline"
+                      >
+                        Temizle
+                      </button>
+                    </div>
+                  </div>
+
+                  <input
+                    type="text"
+                    value={manualStudentSearch}
+                    onChange={e => setManualStudentSearch(e.target.value)}
+                    placeholder="İsimle öğrenci ara..."
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white"
+                  />
+
+                  <div className="max-h-36 overflow-y-auto space-y-1 custom-scrollbar pr-1">
+                    {!(classStudents[manualModal.selectedClassId] || []).length ? (
+                      <p className="text-xs text-slate-400 p-2 text-center">Bu şubede kayıtlı öğrenci yok.</p>
+                    ) : (
+                      (classStudents[manualModal.selectedClassId] || [])
+                        .filter(stu => (stu.fullName || '').toLowerCase().includes(manualStudentSearch.toLowerCase()))
+                        .map(stu => {
+                          const isChecked = manualModal.selectedStudentIds.includes(stu.id)
+                          return (
+                            <label
+                              key={stu.id}
+                              className={`flex items-center gap-2 p-1.5 rounded-lg text-xs cursor-pointer transition-colors ${
+                                isChecked ? 'bg-indigo-100/70 text-indigo-900 font-bold' : 'hover:bg-white text-slate-700'
+                              }`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={() => {
+                                  const ids = [...manualModal.selectedStudentIds]
+                                  if (ids.includes(stu.id)) {
+                                    setManualModal({ ...manualModal, selectedStudentIds: ids.filter(i => i !== stu.id) })
+                                  } else {
+                                    ids.push(stu.id)
+                                    setManualModal({ ...manualModal, selectedStudentIds: ids })
+                                  }
+                                }}
+                                className="rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5"
+                              />
+                              <span>{stu.fullName}</span>
+                            </label>
+                          )
+                        })
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* 3. Satır: Proje Başlığı (Zorunlu) */}
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                  Proje Başlığı <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={manualModal.title}
+                  onChange={e => setManualModal({ ...manualModal, title: e.target.value })}
+                  placeholder="Örn: Mars Kolonisi Bilim Raporu veya Deyimler Çizgi Romanı"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs md:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              {/* 4. Satır: Konu / Kazanım (İsteğe Bağlı) */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    Kazanım Kodu
+                  </label>
+                  <input
+                    type="text"
+                    value={manualModal.outcomeCode}
+                    onChange={e => setManualModal({ ...manualModal, outcomeCode: e.target.value })}
+                    placeholder="Örn: F.5.2.1 veya ÖZEL"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    Konu / Kazanım Başlığı
+                  </label>
+                  <input
+                    type="text"
+                    value={manualModal.outcomeTitle}
+                    onChange={e => setManualModal({ ...manualModal, outcomeTitle: e.target.value })}
+                    placeholder="Örn: Maddenin Değişimi veya Geometrik Şekiller"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+              </div>
+
+              {/* 5. Satır: Proje Formatı (Şablon Türü) */}
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+                  Proje Formatı & Çıktı Türü
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {Object.values(PROJECT_TYPES).map(type => (
+                    <button
+                      type="button"
+                      key={type.id}
+                      onClick={() => setManualModal({ ...manualModal, projectType: type.id })}
+                      className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2 ${
+                        manualModal.projectType === type.id
+                          ? 'border-indigo-600 bg-indigo-50/70 text-indigo-950 font-bold ring-2 ring-indigo-300'
+                          : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs'
+                      }`}
+                    >
+                      <span className="text-base">{type.icon}</span>
+                      <span className="text-[11px] leading-tight truncate">{type.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* 6. Satır: Proje Yönergesi & AI Asistan Talimatı */}
+              <div className="space-y-3 pt-1">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide">
+                    Proje Yönergesi & Açıklaması
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleAutoFillManualProject}
+                    disabled={autoFillingAi}
+                    className="px-2.5 py-1 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-sm hover:from-purple-700 hover:to-indigo-700 flex items-center gap-1 transition-all disabled:opacity-50"
+                  >
+                    <span>{autoFillingAi ? '⏳' : '✨'}</span>
+                    <span>{autoFillingAi ? 'Yazılıyor...' : 'AI ile Yönerge Doldur'}</span>
+                  </button>
+                </div>
+
+                <textarea
+                  value={manualModal.description}
+                  onChange={e => setManualModal({ ...manualModal, description: e.target.value })}
+                  placeholder="Öğrencinin bu projede ne yapacağını, hangi adımları izleyeceğini belirten 2-3 cümlelik açıklama..."
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none h-18"
+                />
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    Yapay Zeka Koçluk Talimatı (Öğrenciye Nasıl Soru Sorsun? - İsteğe Bağlı)
+                  </label>
+                  <input
+                    type="text"
+                    value={manualModal.aiPrompt}
+                    onChange={e => setManualModal({ ...manualModal, aiPrompt: e.target.value })}
+                    placeholder="Örn: Sen bir astrobiyolog rolüne gir, öğrenciye Mars'taki yaşam koşulları hakkında düşündürücü sorular sor."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    Öğretmen Özel Notu (İsteğe Bağlı)
+                  </label>
+                  <input
+                    type="text"
+                    value={manualModal.note}
+                    onChange={e => setManualModal({ ...manualModal, note: e.target.value })}
+                    placeholder="Örn: Cuma günkü derse kadar tamamlayıp çıktısını alınız."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+              </div>
+
+            </div>
+
+            {/* Butonlar */}
+            <div className="flex gap-3 pt-3 border-t border-slate-100">
+              <button
+                type="button"
+                onClick={() => setManualModal({ ...manualModal, isOpen: false })}
+                className="flex-1 py-3 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors text-xs sm:text-sm"
+              >
+                Vazgeç
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmManualAssign}
+                className="flex-1 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 transition-all shadow-lg shadow-indigo-600/30 text-xs sm:text-sm flex items-center justify-center gap-1.5"
+              >
+                <span>🚀</span>
+                <span>Projeyi Oluştur ve Ata</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* ───────────────────────────────────────────────────────────── */}
       {/* ATAMA MODALI */}
       {/* ───────────────────────────────────────────────────────────── */}
       {assignModal.isOpen && (
@@ -682,38 +1221,76 @@ Bu kazanıma uygun, ortaokul öğrencisinin yapay zeka ile işbirliği yaparak �
 
               {/* Özel Öğrenci Seçimi Checkbox Listesi */}
               {assignModal.targetMode === 'CUSTOM' && (
-                <div className="border border-slate-200 rounded-2xl p-3 max-h-48 overflow-y-auto space-y-1.5 custom-scrollbar bg-slate-50">
-                  {(classStudents[assignModal.selectedClassId] || []).length === 0 ? (
-                    <p className="text-xs text-slate-400 p-2 text-center">Bu şubeye kayıtlı öğrenci bulunamadı.</p>
-                  ) : (
-                    (classStudents[assignModal.selectedClassId] || []).map(stu => {
-                      const isChecked = assignModal.selectedStudentIds.includes(stu.id)
-                      return (
-                        <label
-                          key={stu.id}
-                          className={`flex items-center gap-2.5 p-2 rounded-xl text-xs font-medium cursor-pointer transition-colors ${
-                            isChecked ? 'bg-indigo-50 text-indigo-900 font-bold' : 'hover:bg-white text-slate-700'
-                          }`}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={isChecked}
-                            onChange={() => {
-                              const ids = [...assignModal.selectedStudentIds]
-                              if (ids.includes(stu.id)) {
-                                setAssignModal({ ...assignModal, selectedStudentIds: ids.filter(i => i !== stu.id) })
-                              } else {
-                                ids.push(stu.id)
-                                setAssignModal({ ...assignModal, selectedStudentIds: ids })
-                              }
-                            }}
-                            className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4"
-                          />
-                          <span>{stu.fullName}</span>
-                        </label>
-                      )
-                    })
-                  )}
+                <div className="border border-slate-200 rounded-2xl p-3 space-y-2 bg-slate-50">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-700">
+                      Öğrenci Seçimi ({assignModal.selectedStudentIds.length} Seçildi)
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const allIds = (classStudents[assignModal.selectedClassId] || []).map(s => s.id)
+                          setAssignModal({ ...assignModal, selectedStudentIds: allIds })
+                        }}
+                        className="text-[11px] font-bold text-indigo-600 hover:underline"
+                      >
+                        Tümünü Seç
+                      </button>
+                      <span className="text-slate-300">|</span>
+                      <button
+                        type="button"
+                        onClick={() => setAssignModal({ ...assignModal, selectedStudentIds: [] })}
+                        className="text-[11px] font-bold text-slate-500 hover:underline"
+                      >
+                        Temizle
+                      </button>
+                    </div>
+                  </div>
+
+                  <input
+                    type="text"
+                    value={assignStudentSearch}
+                    onChange={e => setAssignStudentSearch(e.target.value)}
+                    placeholder="İsimle öğrenci ara..."
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white"
+                  />
+
+                  <div className="max-h-44 overflow-y-auto space-y-1 custom-scrollbar pr-1">
+                    {(classStudents[assignModal.selectedClassId] || []).length === 0 ? (
+                      <p className="text-xs text-slate-400 p-2 text-center">Bu şubeye kayıtlı öğrenci bulunamadı.</p>
+                    ) : (
+                      (classStudents[assignModal.selectedClassId] || [])
+                        .filter(stu => (stu.fullName || '').toLowerCase().includes(assignStudentSearch.toLowerCase()))
+                        .map(stu => {
+                          const isChecked = assignModal.selectedStudentIds.includes(stu.id)
+                          return (
+                            <label
+                              key={stu.id}
+                              className={`flex items-center gap-2.5 p-2 rounded-xl text-xs font-medium cursor-pointer transition-colors ${
+                                isChecked ? 'bg-indigo-50 text-indigo-900 font-bold' : 'hover:bg-white text-slate-700'
+                              }`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={() => {
+                                  const ids = [...assignModal.selectedStudentIds]
+                                  if (ids.includes(stu.id)) {
+                                    setAssignModal({ ...assignModal, selectedStudentIds: ids.filter(i => i !== stu.id) })
+                                  } else {
+                                    ids.push(stu.id)
+                                    setAssignModal({ ...assignModal, selectedStudentIds: ids })
+                                  }
+                                }}
+                                className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4"
+                              />
+                              <span>{stu.fullName}</span>
+                            </label>
+                          )
+                        })
+                    )}
+                  </div>
                 </div>
               )}
             </div>
