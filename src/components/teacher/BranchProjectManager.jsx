@@ -5,6 +5,7 @@ import {
   BRANCH_CURRICULUM, 
   PROJECT_TYPES 
 } from '../../data/branchCurriculum'
+import { getProjectsByBranchAndGrade } from '../../data/maarifProjectBank'
 import { 
   assignBranchProject, 
   getBranchProjectsForTeacher, 
@@ -35,6 +36,7 @@ export default function BranchProjectManager() {
 
   const [selectedBranch, setSelectedBranch] = useState(initialBranch)
   const [selectedGrade, setSelectedGrade] = useState('5')
+  const [showBankProjects, setShowBankProjects] = useState(true)
 
   // Veriler
   const [classes, setClasses] = useState([])
@@ -434,6 +436,7 @@ Bu projeye uygun ortaokul düzeyinde:
 
   const currentCurriculum = BRANCH_CURRICULUM[selectedBranch]?.[selectedGrade] || []
   const activeBranchObj = BRANCHES.find(b => b.id === selectedBranch)
+  const bankProjects = getProjectsByBranchAndGrade(selectedBranch, selectedGrade)
 
   return (
     <div className="max-w-7xl mx-auto pb-16">
@@ -542,6 +545,94 @@ Bu projeye uygun ortaokul düzeyinde:
               ))}
             </div>
           </div>
+
+          {/* MAARİF MODELİ ÖRNEK PROJE HAVUZU (10 SEÇKİN PROJE) */}
+          {bankProjects && bankProjects.length > 0 && (
+            <div className="bg-gradient-to-br from-amber-500/10 via-indigo-500/10 to-purple-500/10 border-2 border-indigo-200/80 rounded-3xl p-6 sm:p-7 shadow-sm mb-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-indigo-100">
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl p-2.5 bg-white rounded-2xl shadow-sm border border-indigo-100">🌟</span>
+                  <div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h2 className="text-lg sm:text-xl font-black text-slate-800">
+                        {activeBranchObj?.name} {selectedGrade}. Sınıf Maarif Proje Havuzu
+                      </h2>
+                      <span className="bg-indigo-600 text-white font-extrabold text-xs px-2.5 py-0.5 rounded-full shadow-sm">
+                        {bankProjects.length} Proje Örneği
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                      Türkiye Yüzyılı Maarif Modeli kazanımlarına özel tasarlanmış, doğrudan çıktı üreten yapay zeka projeleri.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => setShowBankProjects(!showBankProjects)}
+                  className="px-4 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-indigo-700 border border-indigo-200 shadow-sm flex items-center gap-1.5 self-start sm:self-auto transition-all"
+                >
+                  <span>{showBankProjects ? '▲ Gizle' : '▼ Projeleri Göster (' + bankProjects.length + ')'}</span>
+                </button>
+              </div>
+
+              {showBankProjects && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+                  {bankProjects.map(proj => {
+                    const typeObj = PROJECT_TYPES[proj.projectType] || { name: 'Proje', icon: '💡', badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200' }
+                    return (
+                      <div
+                        key={proj.id}
+                        className="bg-white rounded-2xl p-5 border border-indigo-100 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between gap-4"
+                      >
+                        <div className="space-y-2.5">
+                          {/* Rozetler */}
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <span className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border flex items-center gap-1 ${typeObj.badgeColor}`}>
+                              <span>{typeObj.icon}</span>
+                              <span>{typeObj.name}</span>
+                            </span>
+                            <span className="font-mono text-[11px] font-bold bg-slate-800 text-white px-2 py-0.5 rounded-md">
+                              {proj.outcomeCode}
+                            </span>
+                          </div>
+
+                          {/* Başlık & Ünite */}
+                          <div>
+                            <h3 className="font-black text-slate-800 text-base leading-snug">{proj.title}</h3>
+                            <p className="text-[11px] font-semibold text-indigo-600 mt-0.5">{proj.unit}</p>
+                          </div>
+
+                          {/* Açıklama */}
+                          <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                            {proj.description}
+                          </p>
+
+                          {/* Beklenen Çıktı */}
+                          {proj.expectedOutput && (
+                            <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-[11px] text-slate-700 flex items-start gap-1.5">
+                              <span className="flex-shrink-0">🎯</span>
+                              <span className="font-medium"><strong className="text-slate-900">Somut Çıktı:</strong> {proj.expectedOutput}</span>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Ata Butonu */}
+                        <div className="pt-2 border-t border-slate-100 flex items-center justify-end">
+                          <button
+                            onClick={() => openAssignModal(proj, { id: proj.id, code: proj.outcomeCode, title: proj.title, unit: proj.unit })}
+                            className="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm flex items-center justify-center gap-1.5 transition-all"
+                          >
+                            <span>🚀</span>
+                            <span>Bu Projeyi Ata</span>
+                          </button>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          )}
 
           {/* KAZANIM VE PROJE LİSTESİ */}
           <div className="space-y-6">
