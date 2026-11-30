@@ -5,13 +5,9 @@ import RobotAnnouncer from '../../components/teacher/RobotAnnouncer'
 import CodingGames from '../../components/student/CodingGames'
 import LessonTools from '../../components/student/LessonTools'
 import HighSchoolAILab from '../../components/student/HighSchoolAILab'
-import AssignmentForm from '../../components/teacher/AssignmentForm'
 import Attendance from '../../components/teacher/Attendance'
 import StudentList from '../../components/teacher/StudentList'
-import SubmissionsList from '../../components/teacher/SubmissionsList'
 import CurriculumAssigner from '../../components/teacher/CurriculumAssigner'
-import ClassSettings from '../../components/teacher/ClassSettings'
-import ClassDojoBoard from '../../components/teacher/ClassDojoBoard'
 import LiveClassControl from '../../components/teacher/LiveClassControl'
 import RandomStudentWheel from '../../components/teacher/RandomStudentWheel'
 import CountdownTimer from '../../components/teacher/CountdownTimer'
@@ -31,7 +27,6 @@ const MENU = [
   { id: 'timer', label: 'Geri Sayım', icon: '⏱️' },
   { id: 'ailab', label: 'Lise AI Lab', icon: '🧠' },
   { id: 'live', label: 'Canlı Sınıf', icon: '📡' },
-  { id: 'settings', label: 'Ayarlar', icon: '⚙️' },
 ]
 
 export default function TeacherPanel() {
@@ -130,18 +125,14 @@ export default function TeacherPanel() {
           {active === 'branch_projects' && <BranchProjectManager />}
           {active === 'curriculum'  && <CurriculumAssigner />}
           {active === 'teknofest'   && <TeknofestAssistant isTeacher={true} />}
-          {active === 'assignments' && <AssignmentForm />}
           {active === 'students'    && <StudentList />}
           {active === 'attendance'  && <Attendance />}
-          {active === 'submissions' && <SubmissionsList />}
           {active === 'games'       && <CodingGames />}
           {active === 'tools'       && <LessonTools />}
           {active === 'wheel'       && <RandomStudentWheel />}
           {active === 'timer'       && <CountdownTimer />}
           {active === 'ailab'       && <HighSchoolAILab />}
-          {active === 'settings' && <ClassSettings />}
-          {active === 'live' && <LiveClassControl />}
-          {active === 'dojo' && <ClassDojoBoard />}
+          {active === 'live'        && <LiveClassControl />}
         </div>
       </main>
     </div>
