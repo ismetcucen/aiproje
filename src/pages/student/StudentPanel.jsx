@@ -23,7 +23,6 @@ import LiveMarquee from '../../components/LiveMarquee'
 import HighSchoolAILab from '../../components/student/HighSchoolAILab'
 import InstagramWidget from '../../components/InstagramWidget'
 import { getSchoolSettings } from '../../firebase/schema'
-import BlocklyEditor from '../../components/robotics/BlocklyEditor'
 import TeknofestAssistant from '../../components/projectAssistant/TeknofestAssistant'
 import MyProjects from '../../components/student/MyProjects'
 import StudentBranchProjects from '../../components/student/StudentBranchProjects'
@@ -38,7 +37,6 @@ const MENU = [
   { id: 'portfolio',   label: 'Portfolyo', icon: '🗂️' },
   { id: 'leaderboard', label: 'Sıralama', icon: '🏆' },
   { id: 'showcase',    label: 'Vitrin', icon: '🌟' },
-  { id: 'robotics',    label: 'ESP32 Robotik', icon: '🤖' },
 ]
 
 export default function StudentPanel() {
@@ -221,7 +219,6 @@ export default function StudentPanel() {
           {active === 'showcase'    && <ShowcaseGallery />}
           {active === 'ai'          && <AiAssistant />}
           {active === 'ailab'       && <HighSchoolAILab />}
-          {active === 'robotics'    && <BlocklyEditor />}
         </div>
       </main>
       {showRules && (

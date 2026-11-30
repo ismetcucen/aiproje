@@ -28,7 +28,6 @@ import AILogs from '../../components/admin/AILogs'
 import FocusTracker from '../../components/student/FocusTracker'
 import RandomStudentWheel from '../../components/teacher/RandomStudentWheel'
 import CountdownTimer from '../../components/teacher/CountdownTimer'
-import BlocklyEditor from '../../components/robotics/BlocklyEditor'
 import TeknofestAssistant from '../../components/projectAssistant/TeknofestAssistant'
 import BranchProjectManager from '../../components/teacher/BranchProjectManager'
 import MyProjects from '../../components/student/MyProjects'
@@ -61,7 +60,6 @@ const MENU = [
   { id: 'tubitak',    label: 'Tübitak & Teknofest', icon: '🏆' },
   { id: 'showcase', label: 'Vitrin', icon: '🏆' },
   { id: 'attendance', label: 'Yoklama',      icon: '✅' },
-  { id: 'robotics', label: 'ESP32 Robotik', icon: '🤖' },
 ]
 
 export default function AdminPanel() {
@@ -181,7 +179,6 @@ export default function AdminPanel() {
           {active === 'dojo'       && <ClassDojoBoard />}
           {active === 'wheel'       && <RandomStudentWheel />}
           {active === 'timer'       && <CountdownTimer />}
-          {active === 'robotics'    && <BlocklyEditor />}
         </div>
       </main>
     </div>
