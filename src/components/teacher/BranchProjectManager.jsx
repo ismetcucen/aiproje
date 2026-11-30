@@ -194,12 +194,13 @@ Açıklama: ${outcome.description}
 
 GÖREV:
 Bu kazanıma uygun, ortaokul öğrencisinin yapay zeka ile işbirliği yaparak üretebileceği 2 ADET YARATICI PROJE ŞABLONU üret.
+projectType değeri şu değerlerden biri olmalıdır: "comic", "newspaper", "report", "problem_solver", "travel_guide".
 Çıktıyı SADECE geçerli bir JSON array formatında ver (başka hiçbir metin veya markdown olmadan):
 [
   {
     "id": "ai_gen_${Date.now()}_1",
     "title": "Proje Başlığı",
-    "projectType": "comic" (veya "newspaper", "report", "problem_solver", "travel_guide"),
+    "projectType": "comic",
     "description": "Öğrencinin ne yapacağını açıklayan 1-2 cümlelik heyecan verici yönerge.",
     "aiPrompt": "Öğrenciye sokratik rehberlik edecek AI sistem talimatı."
   },

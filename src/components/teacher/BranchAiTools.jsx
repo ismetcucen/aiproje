@@ -338,6 +338,7 @@ export default function BranchAiTools() {
   // Öğretmenin branşını tespit et
   const detectedBranchId = useMemo(() => {
     const profBranch = (profile?.branch || '').toLowerCase()
+    if (!profBranch) return null
     if (profBranch.includes('fen')) return 'fen'
     if (profBranch.includes('mat')) return 'matematik'
     if (profBranch.includes('türk') || profBranch.includes('turk')) return 'turkce'
@@ -345,17 +346,17 @@ export default function BranchAiTools() {
     if (profBranch.includes('ing') || profBranch.includes('ingilizce')) return 'ingilizce'
     if (profBranch.includes('din')) return 'din'
     if (profBranch.includes('bilişim') || profBranch.includes('bilisim') || profBranch.includes('robot')) return 'bilisim'
-    return 'fen'
+    return null
   }, [profile?.branch])
 
-  const [selectedBranchId, setSelectedBranchId] = useState(detectedBranchId)
+  const [selectedBranchId, setSelectedBranchId] = useState(() => detectedBranchId || 'fen')
 
-  // Branş öğretmeni ise sadece kendi branşında kalmasını sağla
+  // Profil yüklendiğinde veya branş tespit edildiğinde senkronize et
   useEffect(() => {
-    if (!isAdmin) {
+    if (detectedBranchId) {
       setSelectedBranchId(detectedBranchId)
     }
-  }, [isAdmin, detectedBranchId])
+  }, [detectedBranchId])
 
   const [searchTerm, setSearchTerm] = useState('')
   const [copiedPromptIdx, setCopiedPromptIdx] = useState(null)
@@ -366,24 +367,44 @@ export default function BranchAiTools() {
 
   // Arama filtreleme
   const filteredCategories = useMemo(() => {
+    if (!activeBranch || !activeBranch.categories) return []
     if (!searchTerm.trim()) return activeBranch.categories
 
     const query = searchTerm.toLowerCase()
     return activeBranch.categories.map(cat => {
-      const matchingTools = cat.tools.filter(t => 
-        t.name.toLowerCase().includes(query) || 
-        t.desc.toLowerCase().includes(query) || 
-        t.tag.toLowerCase().includes(query)
+      const matchingTools = (cat.tools || []).filter(t => 
+        (t.name || '').toLowerCase().includes(query) || 
+        (t.desc || '').toLowerCase().includes(query) || 
+        (t.tag || '').toLowerCase().includes(query)
       )
       return {
         ...cat,
         tools: matchingTools
       }
-    }).filter(cat => cat.tools.length > 0)
+    }).filter(cat => cat.tools && cat.tools.length > 0)
   }, [activeBranch, searchTerm])
 
-  const handleCopyPrompt = (text, idx) => {
-    navigator.clipboard.writeText(text)
+  const handleCopyPrompt = async (text, idx) => {
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text)
+      } else {
+        throw new Error('Clipboard API unavailable')
+      }
+    } catch {
+      try {
+        const textarea = document.createElement('textarea')
+        textarea.value = text
+        textarea.style.position = 'fixed'
+        textarea.style.opacity = '0'
+        document.body.appendChild(textarea)
+        textarea.select()
+        document.execCommand('copy')
+        document.body.removeChild(textarea)
+      } catch (err) {
+        console.warn('Clipboard copy failed:', err)
+      }
+    }
     setCopiedPromptIdx(idx)
     setTimeout(() => setCopiedPromptIdx(null), 2500)
   }
@@ -428,7 +449,7 @@ export default function BranchAiTools() {
 
         {/* Branş Seçim Butonları / Sabit Branş Bilgisi */}
         <div className="flex items-center gap-2 overflow-x-auto pt-6 custom-scrollbar pb-1">
-          {isAdmin ? (
+          {isAdmin || !detectedBranchId ? (
             BRANCH_AI_DATA.map(branch => {
               const isSelected = branch.id === selectedBranchId
               const isTeacherBranch = branch.id === detectedBranchId
@@ -454,8 +475,8 @@ export default function BranchAiTools() {
             })
           ) : (
             <div className="flex items-center gap-2.5 px-5 py-2.5 bg-white text-slate-900 border border-white rounded-2xl font-bold text-xs sm:text-sm shadow-md">
-              <span className="text-xl">{activeBranch.icon}</span>
-              <span>Branşınız: {activeBranch.name}</span>
+              <span className="text-xl">{activeBranch?.icon}</span>
+              <span>Branşınız: {activeBranch?.name}</span>
               <span className="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-semibold">
                 Aktif Ders
               </span>
@@ -467,12 +488,12 @@ export default function BranchAiTools() {
       {/* Aktif Branş Başlığı */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div className="flex items-center gap-3">
-          <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${activeBranch.color} flex items-center justify-center text-2xl text-white shadow-md`}>
-            {activeBranch.icon}
+          <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${activeBranch?.color || 'from-indigo-600 to-purple-600'} flex items-center justify-center text-2xl text-white shadow-md`}>
+            {activeBranch?.icon}
           </div>
           <div>
-            <h2 className="text-xl font-black text-slate-800">{activeBranch.name} İçin Yapay Zeka Araçları</h2>
-            <p className="text-xs text-slate-500">{activeBranch.description}</p>
+            <h2 className="text-xl font-black text-slate-800">{activeBranch?.name} İçin Yapay Zeka Araçları</h2>
+            <p className="text-xs text-slate-500">{activeBranch?.description}</p>
           </div>
         </div>
 
@@ -543,13 +564,13 @@ export default function BranchAiTools() {
       )}
 
       {/* BRANŞA ÖZEL HAZIR PROMPT (KOMUT) ŞABLONLARI */}
-      {activeBranch.prompts && activeBranch.prompts.length > 0 && (
+      {activeBranch?.prompts && activeBranch.prompts.length > 0 && (
         <div className="bg-gradient-to-br from-indigo-50 via-purple-50 to-slate-50 rounded-3xl p-6 sm:p-8 border border-indigo-100 shadow-sm space-y-6">
           <div className="flex items-center gap-3">
             <span className="text-3xl">🪄</span>
             <div>
               <h3 className="text-lg sm:text-xl font-black text-slate-800">
-                {activeBranch.name} Dersi İçin Hazır AI Prompt (Komut) Şablonları
+                {activeBranch?.name} Dersi İçin Hazır AI Prompt (Komut) Şablonları
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                 ChatGPT, Gemini veya Claude'a yapıştırarak saniyeler içinde zengin eğitim içerikleri üretebilirsiniz. Tek tıkla kopyalayın ve köşeli parantezli alanları kendi konunuza göre düzenleyin.

@@ -18,7 +18,7 @@ import BranchAiTools from '../../components/teacher/BranchAiTools'
 
 const MENU = [
   { id: 'branch_projects', label: 'Ders & Kazanım Projeleri', icon: '🎯' },
-  { id: 'branch_ai_tools', label: 'Branş YZ Araçları', icon: '🤖' },
+  { id: 'branch_ai_tools', label: 'Branş AI Araçları', icon: '🤖' },
   { id: 'curriculum',  label: 'Müfredat',   icon: '📚' },
   { id: 'teknofest',   label: 'TEKNOFEST Asistanı', icon: '🚀' },
   { id: 'students',    label: 'Öğrenciler', icon: '👥' },
