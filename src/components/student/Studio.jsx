@@ -45,7 +45,7 @@ export default function Studio({ assignment, onBack }) {
       <div className="text-center py-20">
         <p className="text-slate-700 font-medium mb-4">Hiçbir görev seçilmedi.</p>
         <button onClick={onBack} className="text-blue-600 hover:text-blue-500 text-sm">
-          ← Görevlere Dön
+          ← Ana Sayfaya Dön
         </button>
       </div>
     )

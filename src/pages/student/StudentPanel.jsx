@@ -32,7 +32,6 @@ const MENU = [
   { id: 'branch_projects', label: 'Ders Projeleri (Yapay Zeka)', icon: '🎓' },
   { id: 'teknofest',       label: 'TEKNOFEST Asistanı', icon: '🚀' },
   { id: 'my_projects',     label: 'Projelerim', icon: '📁' },
-  { id: 'studio',      label: 'Üret',      icon: '✏️' },
   { id: 'portfolio',   label: 'Portfolyo', icon: '🗂️' },
   { id: 'leaderboard', label: 'Sıralama', icon: '🏆' },
 ]
@@ -208,7 +207,7 @@ export default function StudentPanel() {
             />
           )}
           {active === 'assignments' && <AssignmentList onStart={goToStudio} />}
-          {active === 'studio'      && <Studio assignment={selectedAssignment} onBack={() => setActive('assignments')} />}
+          {active === 'studio'      && <Studio assignment={selectedAssignment} onBack={() => setActive('home')} />}
           {active === 'portfolio'   && <Portfolio />}
           {active === 'portfolio'   && <MyPortfolio />}
           {active === 'games'       && <CodingGames />}

@@ -59,8 +59,8 @@ export default function StudentHome({ onNavigate }) {
           <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-4">
             🎯
           </div>
-          <h3 className="text-xl font-bold text-slate-800 mb-2">Haftalık Görevler</h3>
-          <p className="text-slate-600">Her hafta öğretmeninin senin için hazırladığı yeni görevleri tamamla, seviye atla ve portfolyonu harika eserlerle doldur.</p>
+          <h3 className="text-xl font-bold text-slate-800 mb-2">Ders & Kazanım Projeleri</h3>
+          <p className="text-slate-600">Branş öğretmenlerinin hazırladığı Maarif modeli projelerini yapay zeka düşünce ortağınla tamamla, 4 istasyonlu atölyede üret ve teslim et.</p>
         </div>
         
         <div className="bg-white border-2 border-slate-100 rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow">
