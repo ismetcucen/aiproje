@@ -23,23 +23,20 @@ const MENU = [
   { id: 'branch_projects', label: 'Ders & Kazanım Projeleri', icon: '🎯' },
   { id: 'curriculum',  label: 'Müfredat',   icon: '📚' },
   { id: 'teknofest',   label: 'TEKNOFEST Asistanı', icon: '🚀' },
-  { id: 'assignments', label: 'Görevler',   icon: '📋' },
   { id: 'students',    label: 'Öğrenciler', icon: '👥' },
   { id: 'attendance',  label: 'Yoklama',    icon: '✅' },
-  { id: 'submissions', label: 'Üretimler',  icon: '📝' },
   { id: 'games', label: 'Kodlama Alıştırmaları', icon: '🎮' },
   { id: 'tools', label: 'Araçlar', icon: '🛠️' },
   { id: 'wheel', label: 'Seçici Çark', icon: '🎡' },
   { id: 'timer', label: 'Geri Sayım', icon: '⏱️' },
   { id: 'ailab', label: 'Lise AI Lab', icon: '🧠' },
   { id: 'live', label: 'Canlı Sınıf', icon: '📡' },
-  { id: 'dojo', label: 'Sınıf Yıldızları', icon: '🌟' },
   { id: 'settings', label: 'Ayarlar', icon: '⚙️' },
 ]
 
 export default function TeacherPanel() {
   const { profile, logout } = useAuth()
-  const [active,      setActive]      = useState('curriculum')
+  const [active,      setActive]      = useState('branch_projects')
   const [sidebarOpen, setSidebarOpen] = useState(window.innerWidth >= 768)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   useEffect(() => {

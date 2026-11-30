@@ -33,7 +33,7 @@ export default function StudentHome({ onNavigate }) {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <button onClick={() => onNavigate('assignments')}
+            <button onClick={() => onNavigate('branch_projects')}
               className="px-8 py-4 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white font-bold rounded-2xl shadow-lg shadow-blue-500/30 transition-all transform hover:-translate-y-1 text-lg flex items-center justify-center gap-2">
               <span>🚀</span> Maceraya Başla
             </button>

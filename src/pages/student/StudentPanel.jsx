@@ -32,11 +32,9 @@ const MENU = [
   { id: 'branch_projects', label: 'Ders Projeleri (Yapay Zeka)', icon: '🎓' },
   { id: 'teknofest',       label: 'TEKNOFEST Asistanı', icon: '🚀' },
   { id: 'my_projects',     label: 'Projelerim', icon: '📁' },
-  { id: 'assignments',     label: 'Görevler',  icon: '📋' },
   { id: 'studio',      label: 'Üret',      icon: '✏️' },
   { id: 'portfolio',   label: 'Portfolyo', icon: '🗂️' },
   { id: 'leaderboard', label: 'Sıralama', icon: '🏆' },
-  { id: 'showcase',    label: 'Vitrin', icon: '🌟' },
 ]
 
 export default function StudentPanel() {
