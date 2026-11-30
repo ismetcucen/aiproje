@@ -151,8 +151,8 @@ export default function OhepAssistant() {
         onClick={handleAvatarClick}
       >
         <img 
-          src="/cevbot.png" 
-          alt="CEVBOT" 
+          src="/ohep-logo.jpg" 
+          alt="ÖHEP Asistan" 
           className="w-full h-full object-cover pointer-events-none"
           draggable="false"
         />
