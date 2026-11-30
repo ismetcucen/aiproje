@@ -30,8 +30,12 @@ import RandomStudentWheel from '../../components/teacher/RandomStudentWheel'
 import CountdownTimer from '../../components/teacher/CountdownTimer'
 import BlocklyEditor from '../../components/robotics/BlocklyEditor'
 import TeknofestAssistant from '../../components/projectAssistant/TeknofestAssistant'
+import BranchProjectManager from '../../components/teacher/BranchProjectManager'
+import MyProjects from '../../components/student/MyProjects'
 
 const MENU = [
+  { id: 'branch_projects', label: 'Ders & Kazanım Projeleri (Maarif AI)', icon: '🎯' },
+  { id: 'my_projects', label: 'Öğrenci Projeleri (Arşiv & PDF)', icon: '📁' },
   { id: 'teknofest',  label: 'TEKNOFEST Asistanı', icon: '🚀' },
   { id: 'calendar',   label: 'Ajanda', icon: '📅' },
   { id: 'tools', label: 'Araçlar', icon: '🛠️' },
@@ -69,7 +73,8 @@ export default function AdminPanel() {
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
-  const [active, setActive] = useState('stats')
+  const [active, setActive] = useState('branch_projects')
+  const [selectedDraftForEdit, setSelectedDraftForEdit] = useState(null)
 
   return (
     <div className="h-screen bg-[#f4f7fc] flex overflow-hidden relative w-full">
@@ -137,7 +142,20 @@ export default function AdminPanel() {
           </div>
         </header>
         <div className="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar">
-          {active === 'teknofest'  && <TeknofestAssistant isTeacher={true} />}
+          {active === 'branch_projects' && <BranchProjectManager />}
+          {active === 'my_projects' && (
+            <MyProjects 
+              onOpenProject={(proj) => {
+                setSelectedDraftForEdit(proj);
+                setActive('teknofest');
+              }}
+              onNewProject={() => {
+                setSelectedDraftForEdit(null);
+                setActive('teknofest');
+              }}
+            />
+          )}
+          {active === 'teknofest'  && <TeknofestAssistant isTeacher={true} initialDraft={selectedDraftForEdit} />}
           {active === 'stats'      && <Stats />}
           {active === 'classes'    && <ClassManager schoolCode={profile?.schoolCode} />}
           {active === 'curriculum' && <CurriculumEditor />}

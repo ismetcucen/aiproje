@@ -92,14 +92,14 @@ export default function BranchProjectManager() {
   // Sınıfları ve öğrencileri yükle
   useEffect(() => {
     async function loadSchoolData() {
-      if (!profile?.schoolCode) return
+      const schoolCode = profile?.schoolCode || 'OHEP'
       try {
-        const cls = await getClassesBySchool(profile.schoolCode)
+        const cls = await getClassesBySchool(schoolCode)
         setClasses(cls)
 
         // Sınıf öğrencilerini çek
         const [usersSnap, csSnap] = await Promise.all([
-          getDocs(query(collection(db, 'users'), where('role', '==', 'student'), where('schoolCode', '==', profile.schoolCode))),
+          getDocs(query(collection(db, 'users'), where('role', '==', 'student'), where('schoolCode', '==', schoolCode))),
           getDocs(collection(db, 'class_students'))
         ])
 
@@ -135,10 +135,11 @@ export default function BranchProjectManager() {
 
   // Atamaları yükle
   const loadAssignments = async () => {
-    if (!profile?.schoolCode) return
+    const schoolCode = profile?.schoolCode || 'OHEP'
     setLoading(true)
     try {
-      const data = await getBranchProjectsForTeacher(profile.uid, profile.schoolCode)
+      const targetTeacherId = profile?.role === 'admin' ? null : profile?.uid
+      const data = await getBranchProjectsForTeacher(targetTeacherId, schoolCode)
       setAssignments(data)
     } catch (err) {
       console.error(err)
@@ -149,10 +150,10 @@ export default function BranchProjectManager() {
 
   // Teslimleri yükle
   const loadSubmissions = async () => {
-    if (!profile?.schoolCode) return
+    const schoolCode = profile?.schoolCode || 'OHEP'
     setLoading(true)
     try {
-      const data = await getBranchSubmissionsForSchool(profile.schoolCode, selectedBranch)
+      const data = await getBranchSubmissionsForSchool(schoolCode, selectedBranch)
       setSubmissions(data)
     } catch (err) {
       console.error(err)
@@ -164,7 +165,7 @@ export default function BranchProjectManager() {
   useEffect(() => {
     if (activeTab === 'assignments') loadAssignments()
     if (activeTab === 'submissions') loadSubmissions()
-  }, [activeTab, profile?.schoolCode, selectedBranch])
+  }, [activeTab, profile?.schoolCode, profile?.role, selectedBranch])
 
   // AI ile yeni proje fikri üretme
   async function handleGenerateAiIdeas(outcome) {
@@ -450,11 +451,15 @@ Bu projeye uygun ortaokul düzeyinde:
               <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
                 <span>🎯</span> MEB Kazanım Odaklı Yapay Zeka Atölyesi
               </span>
-              {profile?.branch && (
+              {profile?.role === 'admin' ? (
+                <span className="bg-rose-500/20 text-rose-300 border border-rose-400/30 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
+                  👑 Admin: Tüm Branşlar & Sınıflar Yetkili
+                </span>
+              ) : profile?.branch ? (
                 <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold px-3 py-1 rounded-full">
                   Branş: {profile.branch}
                 </span>
-              )}
+              ) : null}
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">Ders & Kazanım Projeleri Kumandası</h1>
             <p className="text-slate-400 text-sm mt-1 max-w-2xl">
