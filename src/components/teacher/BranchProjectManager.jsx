@@ -20,6 +20,7 @@ import { db } from '../../firebase/config'
 
 export default function BranchProjectManager() {
   const { profile } = useAuth()
+  const isAdmin = profile?.role === 'admin' || profile?.email === 'vildan@ohep.edu.tr'
   const [activeTab, setActiveTab] = useState('curriculum') // 'curriculum', 'assignments', 'submissions'
   
   // Branş ve Sınıf Seçimi
@@ -31,10 +32,19 @@ export default function BranchProjectManager() {
     if (profBranch.includes('sosyal') || profBranch.includes('tarih')) return 'sosyal'
     if (profBranch.includes('ing') || profBranch.includes('ingilizce')) return 'ingilizce'
     if (profBranch.includes('din')) return 'din'
+    if (profBranch.includes('bilişim') || profBranch.includes('bilisim') || profBranch.includes('robot')) return 'bilisim'
     return 'fen'
   })()
 
   const [selectedBranch, setSelectedBranch] = useState(initialBranch)
+
+  // Branş öğretmeni ise sadece kendi branşında kalmasını garanti et
+  useEffect(() => {
+    if (!isAdmin) {
+      setSelectedBranch(initialBranch)
+    }
+  }, [isAdmin, initialBranch])
+
   const [selectedGrade, setSelectedGrade] = useState('5')
   const [showBankProjects, setShowBankProjects] = useState(true)
 
@@ -138,8 +148,12 @@ export default function BranchProjectManager() {
     const schoolCode = profile?.schoolCode || 'OHEP'
     setLoading(true)
     try {
-      const targetTeacherId = profile?.role === 'admin' ? null : profile?.uid
-      const data = await getBranchProjectsForTeacher(targetTeacherId, schoolCode)
+      const targetTeacherId = isAdmin ? null : profile?.uid
+      let data = await getBranchProjectsForTeacher(targetTeacherId, schoolCode)
+      // Branş öğretmeni ise sadece kendi branşının atamalarını görsün
+      if (!isAdmin) {
+        data = data.filter(a => a.branch === initialBranch)
+      }
       setAssignments(data)
     } catch (err) {
       console.error(err)
@@ -153,7 +167,8 @@ export default function BranchProjectManager() {
     const schoolCode = profile?.schoolCode || 'OHEP'
     setLoading(true)
     try {
-      const data = await getBranchSubmissionsForSchool(schoolCode, selectedBranch)
+      const activeBranchFilter = isAdmin ? selectedBranch : initialBranch
+      const data = await getBranchSubmissionsForSchool(schoolCode, activeBranchFilter)
       setSubmissions(data)
     } catch (err) {
       console.error(err)
@@ -254,7 +269,7 @@ Bu kazanıma uygun, ortaokul öğrencisinin yapay zeka ile işbirliği yaparak �
     setManualModal({
       isOpen: true,
       title: outcome ? `${outcome.title} Projesi` : '',
-      branch: selectedBranch,
+      branch: isAdmin ? selectedBranch : initialBranch,
       grade: String(defaultGrade),
       selectedClassId: defaultClass?.id || (classes[0]?.id || ''),
       outcomeCode: outcome?.code || '',
@@ -515,22 +530,32 @@ Bu projeye uygun ortaokul düzeyinde:
           {/* BRANŞ VE SINIF SEÇİCİ BAR */}
           <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6">
             
-            {/* Branş Butonları */}
+            {/* Branş Butonları / Sabit Branş Bilgisi */}
             <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-              {BRANCHES.map(b => (
-                <button
-                  key={b.id}
-                  onClick={() => setSelectedBranch(b.id)}
-                  className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
-                    selectedBranch === b.id
-                      ? 'bg-slate-900 text-white shadow-md scale-105'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                  }`}
-                >
-                  <span>{b.icon}</span>
-                  <span>{b.name}</span>
-                </button>
-              ))}
+              {isAdmin ? (
+                BRANCHES.map(b => (
+                  <button
+                    key={b.id}
+                    onClick={() => setSelectedBranch(b.id)}
+                    className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+                      selectedBranch === b.id
+                        ? 'bg-slate-900 text-white shadow-md scale-105'
+                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    }`}
+                  >
+                    <span>{b.icon}</span>
+                    <span>{b.name}</span>
+                  </button>
+                ))
+              ) : (
+                <div className="flex items-center gap-2.5 px-5 py-2.5 bg-indigo-50 border border-indigo-200 rounded-2xl text-indigo-950 font-bold text-xs sm:text-sm shadow-sm">
+                  <span className="text-xl">{activeBranchObj?.icon}</span>
+                  <span>Branşınız: {activeBranchObj?.name}</span>
+                  <span className="text-[11px] bg-indigo-200/70 text-indigo-800 px-2.5 py-0.5 rounded-full font-semibold ml-1">
+                    Aktif Ders
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Sınıf Seviyesi Butonları */}
@@ -939,17 +964,27 @@ Bu projeye uygun ortaokul düzeyinde:
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
                     Branş / Ders
                   </label>
-                  <select
-                    value={manualModal.branch}
-                    onChange={e => setManualModal({ ...manualModal, branch: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  >
-                    {BRANCHES.map(b => (
-                      <option key={b.id} value={b.id}>
-                        {b.icon} {b.name}
-                      </option>
-                    ))}
-                  </select>
+                  {isAdmin ? (
+                    <select
+                      value={manualModal.branch}
+                      onChange={e => setManualModal({ ...manualModal, branch: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    >
+                      {BRANCHES.map(b => (
+                        <option key={b.id} value={b.id}>
+                          {b.icon} {b.name}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <div className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span>{activeBranchObj?.icon}</span>
+                        <span>{activeBranchObj?.name}</span>
+                      </div>
+                      <span className="text-[10px] text-slate-500 bg-slate-200/80 px-2 py-0.5 rounded-full font-semibold">Sabit Branş</span>
+                    </div>
+                  )}
                 </div>
 
                 <div>

@@ -333,6 +333,7 @@ export const BRANCH_AI_DATA = [
 
 export default function BranchAiTools() {
   const { profile } = useAuth()
+  const isAdmin = profile?.role === 'admin' || profile?.email === 'vildan@ohep.edu.tr'
 
   // Öğretmenin branşını tespit et
   const detectedBranchId = useMemo(() => {
@@ -348,6 +349,14 @@ export default function BranchAiTools() {
   }, [profile?.branch])
 
   const [selectedBranchId, setSelectedBranchId] = useState(detectedBranchId)
+
+  // Branş öğretmeni ise sadece kendi branşında kalmasını sağla
+  useEffect(() => {
+    if (!isAdmin) {
+      setSelectedBranchId(detectedBranchId)
+    }
+  }, [isAdmin, detectedBranchId])
+
   const [searchTerm, setSearchTerm] = useState('')
   const [copiedPromptIdx, setCopiedPromptIdx] = useState(null)
 
@@ -417,31 +426,41 @@ export default function BranchAiTools() {
           </div>
         </div>
 
-        {/* Branş Seçim Butonları */}
+        {/* Branş Seçim Butonları / Sabit Branş Bilgisi */}
         <div className="flex items-center gap-2 overflow-x-auto pt-6 custom-scrollbar pb-1">
-          {BRANCH_AI_DATA.map(branch => {
-            const isSelected = branch.id === selectedBranchId
-            const isTeacherBranch = branch.id === detectedBranchId
-            return (
-              <button
-                key={branch.id}
-                onClick={() => { setSelectedBranchId(branch.id); setSearchTerm(''); }}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap border ${
-                  isSelected
-                    ? 'bg-white text-slate-900 border-white shadow-lg shadow-indigo-500/20 scale-105'
-                    : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-800 hover:text-white'
-                }`}
-              >
-                <span>{branch.icon}</span>
-                <span>{branch.name}</span>
-                {isTeacherBranch && (
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-indigo-100 text-indigo-700' : 'bg-emerald-500/20 text-emerald-300'}`}>
-                    Sizin Branş
-                  </span>
-                )}
-              </button>
-            )
-          })}
+          {isAdmin ? (
+            BRANCH_AI_DATA.map(branch => {
+              const isSelected = branch.id === selectedBranchId
+              const isTeacherBranch = branch.id === detectedBranchId
+              return (
+                <button
+                  key={branch.id}
+                  onClick={() => { setSelectedBranchId(branch.id); setSearchTerm(''); }}
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap border ${
+                    isSelected
+                      ? 'bg-white text-slate-900 border-white shadow-lg shadow-indigo-500/20 scale-105'
+                      : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-800 hover:text-white'
+                  }`}
+                >
+                  <span>{branch.icon}</span>
+                  <span>{branch.name}</span>
+                  {isTeacherBranch && (
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-indigo-100 text-indigo-700' : 'bg-emerald-500/20 text-emerald-300'}`}>
+                      Sizin Branş
+                    </span>
+                  )}
+                </button>
+              )
+            })
+          ) : (
+            <div className="flex items-center gap-2.5 px-5 py-2.5 bg-white text-slate-900 border border-white rounded-2xl font-bold text-xs sm:text-sm shadow-md">
+              <span className="text-xl">{activeBranch.icon}</span>
+              <span>Branşınız: {activeBranch.name}</span>
+              <span className="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-semibold">
+                Aktif Ders
+              </span>
+            </div>
+          )}
         </div>
       </div>
 

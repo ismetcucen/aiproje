@@ -42,6 +42,18 @@ export default function TeacherPanel() {
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
+  const isBilisimOrAdmin = profile?.role === 'admin' || 
+    profile?.email === 'vildan@ohep.edu.tr' || 
+    (profile?.branch || '').toLowerCase().includes('bilişim') || 
+    (profile?.branch || '').toLowerCase().includes('bilisim')
+
+  const visibleMenu = MENU.filter(item => {
+    // Sadece Bilişim öğretmeni veya Admin ise eski BTY Müfredatını görsün
+    // Branş öğretmenleri kendi müfredat ve kazanımlarını doğrudan "Ders & Kazanım Projeleri"nde görür
+    if (item.id === 'curriculum' && !isBilisimOrAdmin) return false
+    return true
+  })
+
   return (
     <div className="h-screen bg-[#f4f7fc] flex overflow-hidden relative w-full">
 
@@ -60,7 +72,7 @@ export default function TeacherPanel() {
         </div>
 
         <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto custom-scrollbar">
-          {MENU.map(item => (
+          {visibleMenu.map(item => (
             <button key={item.id} onClick={() => { setActive(item.id); if(window.innerWidth < 768) setIsMobileMenuOpen(false); }}
               title={!sidebarOpen ? item.label : ''}
               className={`w-full flex items-center ${sidebarOpen ? 'justify-start px-3' : 'justify-center px-0'} py-3 rounded-xl text-sm font-medium transition-all duration-200 group ${
@@ -107,7 +119,7 @@ export default function TeacherPanel() {
             </button>
             <div>
               <h1 className="text-slate-800 font-bold text-lg leading-tight">
-                {MENU.find(m => m.id === active)?.label}
+                {visibleMenu.find(m => m.id === active)?.label || MENU.find(m => m.id === active)?.label}
               </h1>
               <p className="text-slate-400 text-xs font-medium">Yönetim ve Takip</p>
             </div>
