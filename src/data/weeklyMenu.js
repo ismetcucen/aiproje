@@ -6,54 +6,53 @@ export const WEEKLY_MENU = {
     dayName: 'Pazartesi',
     calorie: '~685 kcal',
     items: [
-      'Tavuklu Havuç Çorbası',
-      'Gemici Usulü Nohut',
-      'Bulgur Pilavı',
-      'Yoğurt',
-      'Meyve'
+      'Mantı Çorbası',
+      'Barbunya Yemeği',
+      'Pirinç Pilavı',
+      'Mevsim Salata'
     ]
   },
   2: {
     dayName: 'Salı',
-    calorie: '~715 kcal',
+    calorie: '~735 kcal',
     items: [
-      'Sebze Çorbası',
-      'Fırında Tavuk Şiş',
-      'Pirinç Pilavı',
-      'Naneli Cacık',
-      'Mevsim Salatası'
+      'Mantar Çorbası',
+      'Tavuk Sote',
+      'Sebzeli Şehriye Pilavı',
+      'Yoğurt',
+      'Mevsim Meyvesi'
     ]
   },
   3: {
     dayName: 'Çarşamba',
-    calorie: '~755 kcal',
+    calorie: '~745 kcal',
     items: [
-      'Tarhana Çorbası',
-      'Mantı (Yoğurtlu ve Soslu)',
-      'Salata (Havuç ve Turp)',
-      'Muhallebi'
+      'Yayla Çorbası',
+      'Tepsi Kebabı',
+      'Bulgur Pilavı',
+      'Kuru Cacık',
+      'Halka Tatlısı'
     ]
   },
   4: {
     dayName: 'Perşembe',
-    calorie: '~735 kcal',
+    calorie: '~705 kcal',
     items: [
-      'Mercimek Çorbası',
-      'Tavuk Baget',
-      'Pirinç Pilavı',
-      'Yoğurt',
-      'Çoban Salatası'
+      'Tavuklu Lebeniye Çorbası',
+      'Zeytinyağlı Pırasa',
+      'Makarna',
+      'Yoğurt'
     ]
   },
   5: {
     dayName: 'Cuma',
-    calorie: '~795 kcal',
+    calorie: '~695 kcal',
     items: [
-      'Kremalı Mantar Çorbası',
-      'Sebzeli Çiftlik Kebabı',
-      'Erişte',
-      'Ayran',
-      'Şekerpare Tatlısı'
+      'Balkabağı Çorbası',
+      'Fırında Balık Fileto',
+      'Roka Salatası (Domatesli ve Turplu)',
+      'Kök Sebzeler',
+      'Helva'
     ]
   }
 }

@@ -421,22 +421,31 @@ export default function DigitalBoardViewer() {
   // Akıllı Menü Kurs Türü Belirleme
   const getCourseMeta = (item, index) => {
     const lower = item.toLowerCase();
-    if (lower.includes('çorba') || index === 0) {
+    // 1. ÇORBA
+    if (lower.includes('çorba')) {
       return { tag: 'ÇORBA', color: 'from-amber-400 to-orange-500', border: 'border-amber-400/30', badge: 'bg-amber-400/15 text-amber-300' };
     }
-    if (lower.includes('köfte') || lower.includes('tavuk') || lower.includes('baget') || lower.includes('kebab') || lower.includes('et') || lower.includes('dolma') || lower.includes('fasulye') || lower.includes('nohut') || index === 1) {
-      return { tag: 'ANA YEMEK', color: 'from-cyan-400 to-blue-500', border: 'border-cyan-400/30', badge: 'bg-cyan-400/15 text-cyan-300' };
-    }
-    if (lower.includes('pilav') || lower.includes('makarna') || lower.includes('erişte') || lower.includes('bulgur') || index === 2) {
-      return { tag: 'GARNİTÜR', color: 'from-emerald-400 to-teal-500', border: 'border-emerald-400/30', badge: 'bg-emerald-400/15 text-emerald-300' };
-    }
-    if (lower.includes('yoğurt') || lower.includes('cacık') || lower.includes('ayran') || lower.includes('tatlı') || lower.includes('meyve') || lower.includes('muhallebi') || lower.includes('şekerpare')) {
-      return { tag: 'TAMAMLAYICI', color: 'from-indigo-400 to-purple-500', border: 'border-indigo-400/30', badge: 'bg-indigo-400/15 text-indigo-300' };
-    }
+    // 2. SALATA
     if (lower.includes('salata')) {
       return { tag: 'SALATA', color: 'from-lime-400 to-emerald-500', border: 'border-lime-400/30', badge: 'bg-lime-400/15 text-lime-300' };
     }
-    return { tag: 'LEZZET', color: 'from-slate-400 to-slate-200', border: 'border-white/20', badge: 'bg-white/10 text-slate-200' };
+    // 3. TAMAMLAYICI (Tatlı, Helva, Meyve, Yoğurt, İçecek)
+    if (lower.includes('yoğurt') || lower.includes('cacık') || lower.includes('ayran') || lower.includes('tatlı') || lower.includes('helva') || lower.includes('meyve') || lower.includes('muhallebi') || lower.includes('şekerpare')) {
+      return { tag: 'TAMAMLAYICI', color: 'from-indigo-400 to-purple-500', border: 'border-indigo-400/30', badge: 'bg-indigo-400/15 text-indigo-300' };
+    }
+    // 4. GARNİTÜR (Pilav, Makarna, Erişte, Bulgur, Şehriye, Sebze)
+    if (lower.includes('pilav') || lower.includes('makarna') || lower.includes('erişte') || lower.includes('bulgur') || lower.includes('şehriye') || lower.includes('kök sebze')) {
+      return { tag: 'GARNİTÜR', color: 'from-emerald-400 to-teal-500', border: 'border-emerald-400/30', badge: 'bg-emerald-400/15 text-emerald-300' };
+    }
+    // 5. ANA YEMEK (Et, Tavuk, Balık, Bakliyat, Sebze Yemeği)
+    if (lower.includes('köfte') || lower.includes('tavuk') || lower.includes('baget') || lower.includes('kebab') || lower.includes('et') || lower.includes('dolma') || lower.includes('fasulye') || lower.includes('nohut') || lower.includes('balık') || lower.includes('fileto') || lower.includes('sote') || lower.includes('barbunya') || lower.includes('pırasa')) {
+      return { tag: 'ANA YEMEK', color: 'from-cyan-400 to-blue-500', border: 'border-cyan-400/30', badge: 'bg-cyan-400/15 text-cyan-300' };
+    }
+    // 6. Sıraya Göre Akıllı Varsayılan
+    if (index === 0) return { tag: 'ÇORBA', color: 'from-amber-400 to-orange-500', border: 'border-amber-400/30', badge: 'bg-amber-400/15 text-amber-300' };
+    if (index === 1) return { tag: 'ANA YEMEK', color: 'from-cyan-400 to-blue-500', border: 'border-cyan-400/30', badge: 'bg-cyan-400/15 text-cyan-300' };
+    if (index === 2) return { tag: 'GARNİTÜR', color: 'from-emerald-400 to-teal-500', border: 'border-emerald-400/30', badge: 'bg-emerald-400/15 text-emerald-300' };
+    return { tag: 'TAMAMLAYICI', color: 'from-indigo-400 to-purple-500', border: 'border-indigo-400/30', badge: 'bg-indigo-400/15 text-indigo-300' };
   }
 
   // Achievement Wall Logic
