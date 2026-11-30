@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import { useAuth } from '../../hooks/useAuth'
 
-export const BRANCH_AI_DATA = [
+const BRANCH_AI_DATA = [
   {
     id: 'fen',
     name: 'Fen Bilimleri',
@@ -349,14 +349,16 @@ export default function BranchAiTools() {
     return null
   }, [profile?.branch])
 
-  const [selectedBranchId, setSelectedBranchId] = useState(() => detectedBranchId || 'fen')
+  // Admin veya branşı atanmamış kullanıcılar için sekme seçimi
+  const [activeTabBranchId, setActiveTabBranchId] = useState(null)
 
-  // Profil yüklendiğinde veya branş tespit edildiğinde senkronize et
-  useEffect(() => {
-    if (detectedBranchId) {
-      setSelectedBranchId(detectedBranchId)
+  // Aktif branş ID: Branş öğretmeni ise doğrudan tespit edilen branş; Admin/branşsız ise seçilen sekme
+  const selectedBranchId = useMemo(() => {
+    if (!isAdmin && detectedBranchId) {
+      return detectedBranchId
     }
-  }, [detectedBranchId])
+    return activeTabBranchId || detectedBranchId || 'fen'
+  }, [isAdmin, detectedBranchId, activeTabBranchId])
 
   const [searchTerm, setSearchTerm] = useState('')
   const [copiedPromptIdx, setCopiedPromptIdx] = useState(null)
@@ -456,7 +458,7 @@ export default function BranchAiTools() {
               return (
                 <button
                   key={branch.id}
-                  onClick={() => { setSelectedBranchId(branch.id); setSearchTerm(''); }}
+                  onClick={() => { setActiveTabBranchId(branch.id); setSearchTerm(''); }}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap border ${
                     isSelected
                       ? 'bg-white text-slate-900 border-white shadow-lg shadow-indigo-500/20 scale-105'

@@ -15,6 +15,7 @@ import FocusTracker from '../../components/student/FocusTracker'
 import TeknofestAssistant from '../../components/projectAssistant/TeknofestAssistant'
 import BranchProjectManager from '../../components/teacher/BranchProjectManager'
 import BranchAiTools from '../../components/teacher/BranchAiTools'
+import ErrorBoundary from '../../components/ErrorBoundary'
 
 const MENU = [
   { id: 'branch_projects', label: 'Ders & Kazanım Projeleri', icon: '🎯' },
@@ -136,18 +137,20 @@ export default function TeacherPanel() {
         </header>
 
         <div className="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar">
-          {active === 'branch_projects' && <BranchProjectManager />}
-          {active === 'branch_ai_tools' && <BranchAiTools />}
-          {active === 'curriculum'  && <CurriculumAssigner />}
-          {active === 'teknofest'   && <TeknofestAssistant isTeacher={true} />}
-          {active === 'students'    && <StudentList />}
-          {active === 'attendance'  && <Attendance />}
-          {active === 'games'       && <CodingGames />}
-          {active === 'tools'       && <LessonTools />}
-          {active === 'wheel'       && <RandomStudentWheel />}
-          {active === 'timer'       && <CountdownTimer />}
-          {active === 'ailab'       && <HighSchoolAILab />}
-          {active === 'live'        && <LiveClassControl />}
+          <ErrorBoundary key={active}>
+            {active === 'branch_projects' && <BranchProjectManager />}
+            {active === 'branch_ai_tools' && <BranchAiTools />}
+            {active === 'curriculum'  && <CurriculumAssigner />}
+            {active === 'teknofest'   && <TeknofestAssistant isTeacher={true} />}
+            {active === 'students'    && <StudentList />}
+            {active === 'attendance'  && <Attendance />}
+            {active === 'games'       && <CodingGames />}
+            {active === 'tools'       && <LessonTools />}
+            {active === 'wheel'       && <RandomStudentWheel />}
+            {active === 'timer'       && <CountdownTimer />}
+            {active === 'ailab'       && <HighSchoolAILab />}
+            {active === 'live'        && <LiveClassControl />}
+          </ErrorBoundary>
         </div>
       </main>
     </div>

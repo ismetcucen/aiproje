@@ -32,6 +32,7 @@ import TeknofestAssistant from '../../components/projectAssistant/TeknofestAssis
 import BranchProjectManager from '../../components/teacher/BranchProjectManager'
 import BranchAiTools from '../../components/teacher/BranchAiTools'
 import MyProjects from '../../components/student/MyProjects'
+import ErrorBoundary from '../../components/ErrorBoundary'
 
 const MENU = [
   { id: 'branch_projects', label: 'Ders & Kazanım Projeleri (Maarif AI)', icon: '🎯' },
@@ -135,46 +136,48 @@ export default function AdminPanel() {
           </div>
         </header>
         <div className="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar">
-          {active === 'branch_projects' && <BranchProjectManager />}
-          {active === 'branch_ai_tools' && <BranchAiTools />}
-          {active === 'my_projects' && (
-            <MyProjects 
-              onOpenProject={(proj) => {
-                setSelectedDraftForEdit(proj);
-                setActive('teknofest');
-              }}
-              onNewProject={() => {
-                setSelectedDraftForEdit(null);
-                setActive('teknofest');
-              }}
-            />
-          )}
-          {active === 'teknofest'  && <TeknofestAssistant isTeacher={true} initialDraft={selectedDraftForEdit} />}
-          {active === 'stats'      && <Stats />}
-          {active === 'classes'    && <ClassManager schoolCode={profile?.schoolCode} />}
-          {active === 'curriculum' && <CurriculumEditor />}
-          {active === 'assign_curriculum' && <CurriculumAssigner />}
-          {active === 'submissions' && <SubmissionsList />}
-          {active === 'users'      && <UserManager />}
-          {active === 'robotic'    && <RoboticProjects />}
-          {active === 'tubitak'    && <TubitakProjects />}
-          {active === 'calendar'   && <CalendarPlanner />}
-          {active === 'announcements' && <Announcements />}
-          {active === 'digital_board' && <DigitalBoardSettings />}
-          {active === 'audit_logs' && <AuditLogs />}
-          {active === 'ai_logs' && <AILogs />}
-          {active === 'qna'           && <LiveChatInbox />}
-          {active === 'showcase'      && <ShowcaseGallery />}
-          {active === 'attendance' && <Attendance />}
-          {active === 'games'       && <CodingGames />}
-          {active === 'tools'       && <LessonTools />}
-          {active === 'ailab'       && <HighSchoolAILab />}
-          {active === 'aiedu'       && <AIEducationTools />}
-          {active === 'settings'   && <ClassSettings />}
-          {active === 'live'       && <LiveClassControl />}
-          {active === 'dojo'       && <ClassDojoBoard />}
-          {active === 'wheel'       && <RandomStudentWheel />}
-          {active === 'timer'       && <CountdownTimer />}
+          <ErrorBoundary key={active}>
+            {active === 'branch_projects' && <BranchProjectManager />}
+            {active === 'branch_ai_tools' && <BranchAiTools />}
+            {active === 'my_projects' && (
+              <MyProjects 
+                onOpenProject={(proj) => {
+                  setSelectedDraftForEdit(proj);
+                  setActive('teknofest');
+                }}
+                onNewProject={() => {
+                  setSelectedDraftForEdit(null);
+                  setActive('teknofest');
+                }}
+              />
+            )}
+            {active === 'teknofest'  && <TeknofestAssistant isTeacher={true} initialDraft={selectedDraftForEdit} />}
+            {active === 'stats'      && <Stats />}
+            {active === 'classes'    && <ClassManager schoolCode={profile?.schoolCode} />}
+            {active === 'curriculum' && <CurriculumEditor />}
+            {active === 'assign_curriculum' && <CurriculumAssigner />}
+            {active === 'submissions' && <SubmissionsList />}
+            {active === 'users'      && <UserManager />}
+            {active === 'robotic'    && <RoboticProjects />}
+            {active === 'tubitak'    && <TubitakProjects />}
+            {active === 'calendar'   && <CalendarPlanner />}
+            {active === 'announcements' && <Announcements />}
+            {active === 'digital_board' && <DigitalBoardSettings />}
+            {active === 'audit_logs' && <AuditLogs />}
+            {active === 'ai_logs' && <AILogs />}
+            {active === 'qna'           && <LiveChatInbox />}
+            {active === 'showcase'      && <ShowcaseGallery />}
+            {active === 'attendance' && <Attendance />}
+            {active === 'games'       && <CodingGames />}
+            {active === 'tools'       && <LessonTools />}
+            {active === 'ailab'       && <HighSchoolAILab />}
+            {active === 'aiedu'       && <AIEducationTools />}
+            {active === 'settings'   && <ClassSettings />}
+            {active === 'live'       && <LiveClassControl />}
+            {active === 'dojo'       && <ClassDojoBoard />}
+            {active === 'wheel'       && <RandomStudentWheel />}
+            {active === 'timer'       && <CountdownTimer />}
+          </ErrorBoundary>
         </div>
       </main>
     </div>
