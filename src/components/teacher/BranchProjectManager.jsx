@@ -19,7 +19,7 @@ import { collection, query, where, getDocs } from 'firebase/firestore'
 import { db } from '../../firebase/config'
 
 export default function BranchProjectManager() {
-  const { profile } = useAuth()
+  const { profile, user } = useAuth()
   const isAdmin = profile?.role === 'admin' || profile?.email === 'vildan@ohep.edu.tr'
   const [activeTab, setActiveTab] = useState('curriculum') // 'curriculum', 'assignments', 'submissions'
   
@@ -355,9 +355,9 @@ Bu projeye uygun ortaokul düzeyinde:
       projectType: manualModal.projectType || 'report',
       description: manualModal.description.trim() || 'Bu proje için yapay zeka düşünce ortağınızla birlikte çalışın.',
       aiPrompt: manualModal.aiPrompt.trim() || '',
-      assignedBy: profile.uid,
-      teacherName: profile.fullName || 'Branş Öğretmeni',
-      schoolCode: profile.schoolCode,
+      assignedBy: profile?.uid || profile?.id || user?.uid || '',
+      teacherName: profile?.fullName || 'Branş Öğretmeni',
+      schoolCode: profile?.schoolCode || '',
       targetClassId: manualModal.selectedClassId,
       targetSection: targetClass?.section || 'ALL',
       targetStudentIds: manualModal.targetMode === 'ALL' ? [] : manualModal.selectedStudentIds,
@@ -386,23 +386,23 @@ Bu projeye uygun ortaokul düzeyinde:
     const branchObj = BRANCHES.find(b => b.id === selectedBranch)
 
     const payload = {
-      title: assignModal.template.title,
+      title: assignModal.template?.title || 'Proje',
       branch: selectedBranch,
       branchName: branchObj?.name || 'Branş',
       grade: String(selectedGrade),
-      unit: assignModal.outcome.unit || '',
-      outcomeCode: assignModal.outcome.code,
-      outcomeTitle: assignModal.outcome.title,
-      projectType: assignModal.template.projectType,
-      description: assignModal.template.description,
-      aiPrompt: assignModal.template.aiPrompt || '',
-      assignedBy: profile.uid,
-      teacherName: profile.fullName || 'Branş Öğretmeni',
-      schoolCode: profile.schoolCode,
+      unit: assignModal.outcome?.unit || '',
+      outcomeCode: assignModal.outcome?.code || '',
+      outcomeTitle: assignModal.outcome?.title || '',
+      projectType: assignModal.template?.projectType || 'report',
+      description: assignModal.template?.description || '',
+      aiPrompt: assignModal.template?.aiPrompt || '',
+      assignedBy: profile?.uid || profile?.id || user?.uid || '',
+      teacherName: profile?.fullName || 'Branş Öğretmeni',
+      schoolCode: profile?.schoolCode || '',
       targetClassId: assignModal.selectedClassId,
       targetSection: targetClass?.section || 'ALL',
-      targetStudentIds: assignModal.targetMode === 'ALL' ? [] : assignModal.selectedStudentIds,
-      note: assignModal.note
+      targetStudentIds: assignModal.targetMode === 'ALL' ? [] : (assignModal.selectedStudentIds || []),
+      note: assignModal.note || ''
     }
 
     try {

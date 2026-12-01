@@ -23,7 +23,7 @@ export async function createUserProfile(uid, { fullName, email, role, classLevel
 export async function getUserProfile(uid) {
   const snap = await getDoc(doc(db, 'users', uid))
   if (!snap.exists()) return null;
-  const data = { id: snap.id, ...snap.data() };
+  const data = { id: snap.id, uid: snap.id, ...snap.data() };
   if (!data.section && data.role === ROLES.STUDENT) {
     try {
       const csSnap = await getDocs(query(collection(db, 'class_students'), where('userId', '==', uid)));
