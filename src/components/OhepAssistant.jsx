@@ -68,56 +68,28 @@ export default function OhepAssistant() {
     };
   }, [user]);
 
-  // Drag event listeners
-  useEffect(() => {
-    const onMouseMove = (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - dragStart.current.x;
-      const dy = e.clientY - dragStart.current.y;
-      
-      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
-        dragStart.current.moved = true;
-      }
-
-      setPos({
-        left: dragStart.current.left + dx,
-        bottom: dragStart.current.bottom - dy
-      });
-    };
-    
-    const onMouseUp = () => {
-      setIsDragging(false);
-    };
-
-    if (isDragging) {
-      window.addEventListener('mousemove', onMouseMove);
-      window.addEventListener('mouseup', onMouseUp);
-      // For mobile
-      window.addEventListener('touchmove', onMouseMove);
-      window.addEventListener('touchend', onMouseUp);
-    }
-    
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('mouseup', onMouseUp);
-      window.removeEventListener('touchmove', onMouseMove);
-      window.removeEventListener('touchend', onMouseUp);
-    };
-  }, [isDragging]);
-
-  const onMouseDown = (e) => {
-    // Support touch
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
+  const onPointerDown = (e) => {
+    e.currentTarget.setPointerCapture?.(e.pointerId);
     setIsDragging(true);
-    dragStart.current = {
-      x: clientX,
-      y: clientY,
-      left: pos.left,
-      bottom: pos.bottom,
-      moved: false
-    };
+    dragStart.current = { x: e.clientX, y: e.clientY, left: pos.left, bottom: pos.bottom, moved: false };
+  };
+
+  const onPointerMove = (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragStart.current.x;
+    const dy = e.clientY - dragStart.current.y;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragStart.current.moved = true;
+    const maxLeft = Math.max(0, window.innerWidth - 72);
+    const maxBottom = Math.max(0, window.innerHeight - 72);
+    setPos({
+      left: Math.min(maxLeft, Math.max(0, dragStart.current.left + dx)),
+      bottom: Math.min(maxBottom, Math.max(0, dragStart.current.bottom - dy))
+    });
+  };
+
+  const onPointerUp = (e) => {
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+    setIsDragging(false);
   };
 
   const handleAvatarClick = () => {
@@ -145,9 +117,12 @@ export default function OhepAssistant() {
     >
       {/* CEVBOT Mascot Avatar */}
       <div 
+        style={{ touchAction: 'none' }}
         className={`w-16 h-16 rounded-full overflow-hidden flex items-center justify-center shadow-[0_10px_25px_rgba(79,70,229,0.4)] border-[3px] border-white flex-shrink-0 bg-indigo-50 pointer-events-auto transition-transform duration-300 select-none ${isDragging ? 'cursor-grabbing scale-110' : 'cursor-grab'} ${isAnimating && !isDragging ? 'animate-cevbot-talk' : ''} ${!isDragging && !isAnimating ? 'animate-float hover:scale-105' : ''}`}
-        onMouseDown={onMouseDown}
-        onTouchStart={onMouseDown}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
         onClick={handleAvatarClick}
       >
         <img 
