@@ -18,6 +18,7 @@ import Leaderboard from '../../components/student/Leaderboard'
 import ShowcaseGallery from '../../components/ShowcaseGallery'
 import StudentLiveChat from '../../components/student/StudentLiveChat'
 import FocusTracker from '../../components/student/FocusTracker'
+import { FEATURES } from '../../config/features'
 import AiAssistant from '../../components/student/AiAssistant'
 import LiveMarquee from '../../components/LiveMarquee'
 import HighSchoolAILab from '../../components/student/HighSchoolAILab'
@@ -101,7 +102,7 @@ export default function StudentPanel() {
               { id: "games", label: "Kodlama Alıştırmaları", icon: "🎮" }, 
               { id: "tools", label: "Araçlar", icon: "🛠️" },
               ...(profile?.gradeNumber >= 9 ? [{ id: "ailab", label: "Lise Yapay Zeka", icon: "🧠" }] : []),
-              ...(settings.aiAssistantEnabled ? [{ id: 'ai', label: 'OHEP AI', icon: '🤖' }] : [])
+              ...((settings.aiAssistantEnabled && FEATURES.OHEP_ASSISTANT) ? [{ id: 'ai', label: 'OHEP AI', icon: '🤖' }] : [])
             ] : [])
           ].map(item => (
             <button key={item.id} onClick={() => { setActive(item.id); if(window.innerWidth < 768) setIsMobileMenuOpen(false); }}
@@ -168,7 +169,7 @@ export default function StudentPanel() {
       {/* Ana İçerik */}
       {isMobileMenuOpen && <div className="md:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40" onClick={() => setIsMobileMenuOpen(false)}></div>}
       <main className="flex-1 flex flex-col overflow-hidden w-full h-full">
-        <FocusTracker />
+        {FEATURES.FOCUS_CAMERA && <FocusTracker />}
         <header className="bg-white/70 backdrop-blur-xl border-b border-indigo-100/50 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
           <div className="flex items-center gap-4">
             <div>
@@ -214,7 +215,7 @@ export default function StudentPanel() {
           {active === 'tools'       && <LessonTools />}
           {active === 'leaderboard' && <Leaderboard />}
           {active === 'showcase'    && <ShowcaseGallery />}
-          {active === 'ai'          && <AiAssistant />}
+          {active === 'ai' && FEATURES.OHEP_ASSISTANT && <AiAssistant />}
           {active === 'ailab'       && <HighSchoolAILab />}
         </div>
       </main>

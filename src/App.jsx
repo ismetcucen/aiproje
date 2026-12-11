@@ -6,6 +6,7 @@ import AdminPanel from './pages/admin/AdminPanel'
 import ParentPortfolio from './pages/ParentPortfolio'
 import DigitalBoardViewer from './pages/DigitalBoardViewer'
 import OhepAssistant from './components/OhepAssistant'
+import { FEATURES } from './config/features'
 
 function AppContent() {
   
@@ -36,7 +37,7 @@ export default function App() {
   return (
     <AuthProvider>
       <AppContent />
-      <OhepAssistant />
+      {FEATURES.OHEP_ASSISTANT && <OhepAssistant />}
     </AuthProvider>
   )
 }

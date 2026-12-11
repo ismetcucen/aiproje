@@ -26,6 +26,7 @@ import DigitalBoardSettings from '../../components/admin/DigitalBoardSettings'
 import AuditLogs from '../../components/admin/AuditLogs'
 import AILogs from '../../components/admin/AILogs'
 import FocusTracker from '../../components/student/FocusTracker'
+import { FEATURES } from '../../config/features'
 import RandomStudentWheel from '../../components/teacher/RandomStudentWheel'
 import CountdownTimer from '../../components/teacher/CountdownTimer'
 import TeknofestAssistant from '../../components/projectAssistant/TeknofestAssistant'
@@ -121,7 +122,7 @@ export default function AdminPanel() {
 
       {isMobileMenuOpen && <div className="md:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40" onClick={() => setIsMobileMenuOpen(false)}></div>}
       <main className="flex-1 flex flex-col overflow-hidden w-full h-full">
-        <FocusTracker />
+        {FEATURES.FOCUS_CAMERA && <FocusTracker />}
         <header className="bg-white border-b border-slate-200 px-4 md:px-6 py-4 flex items-center justify-between shadow-sm shrink-0">
           <div className="flex items-center gap-3">
             <button onClick={() => { if(window.innerWidth < 768) setIsMobileMenuOpen(!isMobileMenuOpen); else setSidebarOpen(!sidebarOpen); }} className="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-600 transition-colors">

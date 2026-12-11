@@ -738,7 +738,7 @@ export const MAARIF_PROJECT_BANK = {
         "id": "prj_fen6_2",
         "title": "Gündüzün Geceye Döndüğü An: Tam Güneş Tutulması Özel Sayısı",
         "unit": "1. Ünite: Güneş Sistemi Ve Tutulmalar",
-        "outcomeCode": "FB.6.1.2",
+        "outcomeCode": "FB.6.1.3",
         "projectType": "newspaper",
         "description": "Ay'ın Dünya ile Güneş arasına girmesiyle oluşan Tam Güneş Tutulması anını ve Ay Tutulması'nı gökbilimciler, kuşlar ve halkın gözünden anlatan görsel ağırlıklı bir bilim gazetesi tasarla.",
         "aiPrompt": "Öğrencinin Güneş ve Ay tutulmalarının geometrik konumlarını (ışığın doğrusal yayılması, gölge konisi) gazete haberinde doğru açıklamasına rehberlik et.",
@@ -758,7 +758,7 @@ export const MAARIF_PROJECT_BANK = {
         "id": "prj_fen6_4",
         "title": "Hızlı Tren Yol-Zaman ve Sürat Performans Raporu",
         "unit": "2. Ünite: Kuvvetin Etkisinde Hareket",
-        "outcomeCode": "FB.6.2.2",
+        "outcomeCode": "FB.6.2.3",
         "projectType": "report",
         "description": "Ankara-İstanbul yüksek hızlı treninin istasyonlar arası aldığı yol ve geçen zaman verilerini kullanarak Yol-Zaman ve Sürat-Zaman grafiklerini çizen bilimsel mühendislik raporu yaz.",
         "aiPrompt": "Öğrencinin sabit süratli hareketin özelliklerini, Sürat = Yol / Zaman formülünü ve grafik okuma/çizme yeteneklerini pekiştirmesine rehberlik et.",
@@ -766,29 +766,29 @@ export const MAARIF_PROJECT_BANK = {
       },
       {
         "id": "prj_fen6_5",
-        "title": "Alyuvar Ali'nin Kalpten Dokulara 1 Saniyelik Yolculuğu",
+        "title": "Bir Tohumun Çimlenme Günlüğü: Hangi Koşullar Gerekli?",
         "unit": "3. Ünite: Canlılarda Sistemler",
-        "outcomeCode": "FB.6.3.1",
-        "projectType": "comic",
-        "description": "Oksijen taşıyan bir kırmızı kan hücresinin sol karıncıktan fırlayıp şah damarıyla beyne gittiği (büyük dolaşım) ve kirlenip akciğerlere temizlenmeye döndüğü (küçük dolaşım) heyecanlı çizgi romanı.",
-        "aiPrompt": "Öğrencinin kalbin 4 odacığını, atardamar, toplardamar ve kılcal damarların görevlerini, kanın temizlenişini çizgi hikayede somutlaştırmasına destek ver.",
-        "expectedOutput": "4 panelli dolaşım sistemi çizgi romanı ve kalp odacıkları dolaşım haritası"
+        "outcomeCode": "FB.6.3.3",
+        "projectType": "report",
+        "description": "Fasulye veya nohut tohumlarını farklı koşullarda (su/susuz, ışık/karanlık, sıcak/soğuk) çimlendirerek hipotez kurduğun, gözlem verilerini günlük tablosuna işlediğin deney raporu hazırla.",
+        "aiPrompt": "Öğrencinin tohumun çimlenmesini etkileyen faktörlerle ilgili hipotez kurmasına, kontrol edilen/değiştirilen değişkenleri belirlemesine ve verilerinden sonuç çıkarmasına sokratik rehberlik et.",
+        "expectedOutput": "Hipotez formu, günlük gözlem tablosu, çimlenme grafiği ve sonuç raporu"
       },
       {
         "id": "prj_fen6_6",
-        "title": "Akciğer ve Böbrek Biyomühendisliği ve Diyaliz Raporu",
+        "title": "Komuta Merkezi Beyin ve Hormonlar: Ergenlik Rehberi",
         "unit": "3. Ünite: Canlılarda Sistemler",
-        "outcomeCode": "FB.6.3.2",
-        "projectType": "report",
-        "description": "Alveollerdeki gaz alışverişi ile böbrekteki nefronların kanı süzme mekanizmasını karşılaştıran; diyaliz makinesinin yapay böbrek olarak nasıl çalıştığını açıklayan tıp teknolojisi raporu hazırla.",
-        "aiPrompt": "Öğrencinin solunum ve boşaltım sistemlerinin atık maddeleri vücuttan uzaklaştırma fonksiyonlarını biyomühendislik gözüyle incelemesine yardımcı ol.",
-        "expectedOutput": "Nefron ve alveol karşılaştırma şeması, diyaliz çalışma prensibi ve sağlık raporu"
+        "outcomeCode": "FB.6.3.6",
+        "projectType": "comic",
+        "description": "Refleks ve istemli hareketleri sinir sistemi modeliyle anlatan, iç salgı bezlerinin ve ergenlikte yaşanan bedensel-ruhsal değişimlerin sağlıklı yaşamla ilişkisini işleyen çizgi roman/bilgi kitapçığı hazırla.",
+        "aiPrompt": "Öğrencinin sinir sisteminin görevlerini, iç salgı bezlerinin önemini ve ergenlik dönemi değişimlerini bilimsel ve duyarlı bir dille çizgi hikayede kurgulamasına destek ol.",
+        "expectedOutput": "4 panelli çizgi roman, sinir sistemi modeli çizimi ve sağlıklı yaşam önerileri listesi"
       },
       {
         "id": "prj_fen6_7",
         "title": "Çukur Ayna ile Güneş Ocağı İcadı ve Pişirme Dosyası",
         "unit": "4. Ünite: Işığın Yansıması Ve Renkler",
-        "outcomeCode": "FB.6.4.1",
+        "outcomeCode": "FB.6.4.3",
         "projectType": "problem_solver",
         "description": "Çukur aynanın paralel gelen ışınları odak noktasında toplama özelliğini kullanarak kampçılar için elektrik ve ateşsiz yemek pişiren solar güneş fırını inovasyon dosyası hazırla.",
         "aiPrompt": "Öğrencinin düz, çukur ve tümsek aynaların kullanım alanlarını ve odak noktası ışık yansıması kurallarını yenilikçi bir cihaz tasarımında kullanmasını sağla.",
@@ -798,7 +798,7 @@ export const MAARIF_PROJECT_BANK = {
         "id": "prj_fen6_8",
         "title": "Renkli Sıvı Kulesi ve Yoğunluk (d=m/V) Deney Dosyası",
         "unit": "5. Ünite: Maddenin Ayırt Edici Özellikleri",
-        "outcomeCode": "FB.6.5.1",
+        "outcomeCode": "FB.6.5.3",
         "projectType": "report",
         "description": "Bal, bulaşık deterjanı, su, sıvı yağ ve alkolü aynı dereceli silindire dökerek yoğunluklarına göre katmanlaşmalarını sağlayan; kütle ve hacim ölçerek d=m/V hesabını kanıtlayan deney raporu yaz.",
         "aiPrompt": "Öğrencinin yoğunluk kavramını, birbirine karışmayan sıvıların dizilimini ve yoğunluğun saf maddeler için ayırt edici niteliğini bilimsel deneyle sunmasını sağla.",
@@ -807,7 +807,7 @@ export const MAARIF_PROJECT_BANK = {
       {
         "id": "prj_fen6_9",
         "title": "Kısa Devre Çetesi vs Yalıtkan Muhafızlar Çizgi Serisi",
-        "unit": "6. Ünite: Elektriğin İletimi",
+        "unit": "6. Ünite: Elektriğin İletimi Ve Direnç",
         "outcomeCode": "FB.6.6.1",
         "projectType": "comic",
         "description": "Evdeki prizleri ve elektrik kablolarını koruyan plastik/kauçuk Yalıtkan Muhafızların, tuzlu su ve metal çivilerle kısa devre yapmaya çalışan Kısa Devre Çetesini durdurduğu macera.",
@@ -816,13 +816,13 @@ export const MAARIF_PROJECT_BANK = {
       },
       {
         "id": "prj_fen6_10",
-        "title": "Gezegenin Nabzı: Karbon ve Su Döngüsü İmdat Gazetesi",
-        "unit": "7. Ünite: Madde Döngüleri",
-        "outcomeCode": "FB.6.7.1",
+        "title": "Yaşam Ağı: Biyoçeşitlilik Koruma Gazetesi",
+        "unit": "7. Ünite: Sürdürülebilir Yaşam Ve Etkileşim",
+        "outcomeCode": "FB.6.7.2",
         "projectType": "newspaper",
-        "description": "Fosil yakıtların karbon döngüsünü bozarak sera etkisini nasıl artırdığını, ormansızlaşmanın yağış rejimlerine etkisini manşete taşıyan ve acil önlem önerilerini içeren iklim gazetesi tasarla.",
-        "aiPrompt": "Öğrencinin doğadaki madde döngülerinin yaşamın devamı için hayati önemini, insan faaliyetlerinin bu döngülere müdahalesini gazetecilik üslubuyla aktarmasını sağla.",
-        "expectedOutput": "Karbon ve su döngüsü şeması, sera gazı manşeti ve çevre uzmanı mülakatı"
+        "description": "Yaşadığın bölgedeki ya da ülkemizdeki nesli tehlike altındaki bir canlıyı ve biyoçeşitliliği tehdit eden faktörleri (habitat kaybı, kirlilik, avcılık) araştırma verileriyle haberleştiren, çözüm önerileri sunan çevre gazetesi tasarla.",
+        "aiPrompt": "Öğrencinin biyoçeşitliliğin önemini, tehdit eden faktörleri ve yakın çevresindeki bir çevre problemine çözüm önerisini verilere dayanarak gazetecilik üslubuyla aktarmasını sağla.",
+        "expectedOutput": "Biyoçeşitlilik haritası, tehdit faktörleri grafiği, uzman röportajı ve çözüm önerileri"
       }
     ],
     "7": [

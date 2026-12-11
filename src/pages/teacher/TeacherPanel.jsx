@@ -12,6 +12,7 @@ import LiveClassControl from '../../components/teacher/LiveClassControl'
 import RandomStudentWheel from '../../components/teacher/RandomStudentWheel'
 import CountdownTimer from '../../components/teacher/CountdownTimer'
 import FocusTracker from '../../components/student/FocusTracker'
+import { FEATURES } from '../../config/features'
 import TeknofestAssistant from '../../components/projectAssistant/TeknofestAssistant'
 import BranchProjectManager from '../../components/teacher/BranchProjectManager'
 import BranchAiTools from '../../components/teacher/BranchAiTools'
@@ -111,7 +112,7 @@ export default function TeacherPanel() {
       {/* Ana İçerik */}
       {isMobileMenuOpen && <div className="md:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40" onClick={() => setIsMobileMenuOpen(false)}></div>}
       <main className="flex-1 flex flex-col overflow-hidden w-full h-full">
-        <FocusTracker />
+        {FEATURES.FOCUS_CAMERA && <FocusTracker />}
         <header className="bg-white/70 backdrop-blur-xl border-b border-indigo-100/50 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
           <div className="flex items-center gap-4">
             <button onClick={() => setSidebarOpen(p => !p)}

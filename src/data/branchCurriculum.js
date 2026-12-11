@@ -689,15 +689,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_6_2_1",
             "code": "T.D.6.2",
-            "title": "Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme&nbsp;",
-            "description": "2. Tema: Bağımsızlık Yolu kapsamında Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme ",
+            "description": "2. Tema: Bağımsızlık Yolu kapsamında Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_d_6_2_1",
                 "title": "Bağımsızlık Yolu: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_d_6_2_2",
@@ -711,15 +711,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_6_2_2",
             "code": "T.O.6.3",
-            "title": "Okumada strateji ve yöntem seçimlerini yönetebilme&nbsp;",
-            "description": "2. Tema: Bağımsızlık Yolu kapsamında Okumada strateji ve yöntem seçimlerini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Okumada strateji ve yöntem seçimlerini yönetebilme ",
+            "description": "2. Tema: Bağımsızlık Yolu kapsamında Okumada strateji ve yöntem seçimlerini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_o_6_3_1",
                 "title": "Bağımsızlık Yolu: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada strateji ve yöntem seçimlerini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada strateji ve yöntem seçimlerini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_o_6_3_2",
@@ -783,15 +783,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_6_3_1",
             "code": "T.D.6.1",
-            "title": "Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;",
-            "description": "3. Tema: Farklı Dünyalar kapsamında Dinlemede/izlemede materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Dinlemede/izlemede materyal seçimini yönetebilme ",
+            "description": "3. Tema: Farklı Dünyalar kapsamında Dinlemede/izlemede materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_d_6_1_1",
                 "title": "Farklı Dünyalar: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_d_6_1_2",
@@ -805,15 +805,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_6_3_2",
             "code": "T.O.6.1",
-            "title": "Okumada materyal seçimini yönetebilme&nbsp;",
-            "description": "3. Tema: Farklı Dünyalar kapsamında Okumada materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Okumada materyal seçimini yönetebilme ",
+            "description": "3. Tema: Farklı Dünyalar kapsamında Okumada materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_o_6_1_1",
                 "title": "Farklı Dünyalar: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_o_6_1_2",
@@ -849,15 +849,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_6_3_4",
             "code": "T.Y.6.1",
-            "title": "Yazma sürecini yönetebilme&nbsp;",
-            "description": "3. Tema: Farklı Dünyalar kapsamında Yazma sürecini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Yazma sürecini yönetebilme ",
+            "description": "3. Tema: Farklı Dünyalar kapsamında Yazma sürecini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_y_6_1_1",
                 "title": "Farklı Dünyalar: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Yazma sürecini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Yazma sürecini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_y_6_1_2",
@@ -877,15 +877,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_6_4_1",
             "code": "T.D.6.1",
-            "title": "Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;",
-            "description": "4. Tema: İletişim Ve Sosyal İlişkiler kapsamında Dinlemede/izlemede materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Dinlemede/izlemede materyal seçimini yönetebilme ",
+            "description": "4. Tema: İletişim Ve Sosyal İlişkiler kapsamında Dinlemede/izlemede materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_d_6_1_1",
                 "title": "İletişim Ve Sosyal İlişkiler: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_d_6_1_2",
@@ -899,15 +899,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_6_4_2",
             "code": "T.O.6.1",
-            "title": "Okumada materyal seçimini yönetebilme&nbsp;",
-            "description": "4. Tema: İletişim Ve Sosyal İlişkiler kapsamında Okumada materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Okumada materyal seçimini yönetebilme ",
+            "description": "4. Tema: İletişim Ve Sosyal İlişkiler kapsamında Okumada materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_o_6_1_1",
                 "title": "İletişim Ve Sosyal İlişkiler: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_o_6_1_2",
@@ -921,15 +921,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_6_4_3",
             "code": "T.K.6.1",
-            "title": "Konuşma sürecini yönetebilme&nbsp;",
-            "description": "4. Tema: İletişim Ve Sosyal İlişkiler kapsamında Konuşma sürecini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Konuşma sürecini yönetebilme ",
+            "description": "4. Tema: İletişim Ve Sosyal İlişkiler kapsamında Konuşma sürecini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_k_6_1_1",
                 "title": "İletişim Ve Sosyal İlişkiler: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Konuşma sürecini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Konuşma sürecini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_k_6_1_2",
@@ -943,15 +943,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_6_4_4",
             "code": "T.Y.6.1",
-            "title": "Yazma sürecini yönetebilme&nbsp;",
-            "description": "4. Tema: İletişim Ve Sosyal İlişkiler kapsamında Yazma sürecini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Yazma sürecini yönetebilme ",
+            "description": "4. Tema: İletişim Ve Sosyal İlişkiler kapsamında Yazma sürecini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_y_6_1_1",
                 "title": "İletişim Ve Sosyal İlişkiler: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Yazma sürecini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Yazma sürecini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_y_6_1_2",
@@ -1015,15 +1015,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_6_5_3",
             "code": "T.K.6.1",
-            "title": "Konuşma sürecini yönetebilme&nbsp;",
-            "description": "5. Tema: Bilim Ve Teknoloji kapsamında Konuşma sürecini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Konuşma sürecini yönetebilme ",
+            "description": "5. Tema: Bilim Ve Teknoloji kapsamında Konuşma sürecini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_k_6_1_1",
                 "title": "Bilim Ve Teknoloji: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Konuşma sürecini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Konuşma sürecini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_k_6_1_2",
@@ -1065,15 +1065,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_6_6_1",
             "code": "T.D.6.1",
-            "title": "Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;",
-            "description": "6. Tema: Lider Ruhlar kapsamında Dinlemede/izlemede materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Dinlemede/izlemede materyal seçimini yönetebilme ",
+            "description": "6. Tema: Lider Ruhlar kapsamında Dinlemede/izlemede materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_d_6_1_1",
                 "title": "Lider Ruhlar: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 6. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_d_6_1_2",
@@ -1255,15 +1255,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_2_1",
             "code": "T.D.7.2",
-            "title": "Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme&nbsp;",
-            "description": "2. Tema: Bir Hilal Uğruna kapsamında Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme ",
+            "description": "2. Tema: Bir Hilal Uğruna kapsamında Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_d_7_2_1",
                 "title": "Bir Hilal Uğruna: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_d_7_2_2",
@@ -1277,15 +1277,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_2_2",
             "code": "T.O.7.2",
-            "title": "Okumada strateji ve yöntem seçimlerini yönetebilme&nbsp;",
-            "description": "2. Tema: Bir Hilal Uğruna kapsamında Okumada strateji ve yöntem seçimlerini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Okumada strateji ve yöntem seçimlerini yönetebilme ",
+            "description": "2. Tema: Bir Hilal Uğruna kapsamında Okumada strateji ve yöntem seçimlerini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_o_7_2_1",
                 "title": "Bir Hilal Uğruna: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada strateji ve yöntem seçimlerini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada strateji ve yöntem seçimlerini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_o_7_2_2",
@@ -1299,15 +1299,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_2_3",
             "code": "T.K.7.1",
-            "title": "Konuşma sürecini yönetebilme&nbsp;",
-            "description": "2. Tema: Bir Hilal Uğruna kapsamında Konuşma sürecini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Konuşma sürecini yönetebilme ",
+            "description": "2. Tema: Bir Hilal Uğruna kapsamında Konuşma sürecini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_k_7_1_1",
                 "title": "Bir Hilal Uğruna: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Konuşma sürecini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Konuşma sürecini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_k_7_1_2",
@@ -1349,15 +1349,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_3_1",
             "code": "T.D.7.1",
-            "title": "Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;",
-            "description": "3. Tema: İletişim Ve Sosyal İlişkiler kapsamında Dinlemede/izlemede materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Dinlemede/izlemede materyal seçimini yönetebilme ",
+            "description": "3. Tema: İletişim Ve Sosyal İlişkiler kapsamında Dinlemede/izlemede materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_d_7_1_1",
                 "title": "İletişim Ve Sosyal İlişkiler: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_d_7_1_2",
@@ -1371,15 +1371,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_3_2",
             "code": "T.O.7.1",
-            "title": "Okumada materyal seçimini yönetebilme&nbsp;",
-            "description": "3. Tema: İletişim Ve Sosyal İlişkiler kapsamında Okumada materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Okumada materyal seçimini yönetebilme ",
+            "description": "3. Tema: İletişim Ve Sosyal İlişkiler kapsamında Okumada materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_o_7_1_1",
                 "title": "İletişim Ve Sosyal İlişkiler: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_o_7_1_2",
@@ -1393,15 +1393,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_3_3",
             "code": "T.K.7.1",
-            "title": "Konuşma sürecini yönetebilme&nbsp;",
-            "description": "3. Tema: İletişim Ve Sosyal İlişkiler kapsamında Konuşma sürecini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Konuşma sürecini yönetebilme ",
+            "description": "3. Tema: İletişim Ve Sosyal İlişkiler kapsamında Konuşma sürecini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_k_7_1_1",
                 "title": "İletişim Ve Sosyal İlişkiler: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Konuşma sürecini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Konuşma sürecini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_k_7_1_2",
@@ -1415,15 +1415,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_3_4",
             "code": "T.Y.7.1",
-            "title": "Yazma sürecini yönetebilme&nbsp;",
-            "description": "3. Tema: İletişim Ve Sosyal İlişkiler kapsamında Yazma sürecini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Yazma sürecini yönetebilme ",
+            "description": "3. Tema: İletişim Ve Sosyal İlişkiler kapsamında Yazma sürecini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_y_7_1_1",
                 "title": "İletişim Ve Sosyal İlişkiler: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Yazma sürecini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Yazma sürecini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_y_7_1_2",
@@ -1443,15 +1443,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_4_1",
             "code": "T.D.7.1",
-            "title": "Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;",
-            "description": "4. Tema: Türk Sanatı kapsamında Dinlemede/izlemede materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Dinlemede/izlemede materyal seçimini yönetebilme ",
+            "description": "4. Tema: Türk Sanatı kapsamında Dinlemede/izlemede materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_d_7_1_1",
                 "title": "Türk Sanatı: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_d_7_1_2",
@@ -1465,15 +1465,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_4_2",
             "code": "T.O.7.1",
-            "title": "Okumada materyal seçimini yönetebilme&nbsp;",
-            "description": "4. Tema: Türk Sanatı kapsamında Okumada materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Okumada materyal seçimini yönetebilme ",
+            "description": "4. Tema: Türk Sanatı kapsamında Okumada materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_o_7_1_1",
                 "title": "Türk Sanatı: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_o_7_1_2",
@@ -1487,15 +1487,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_4_3",
             "code": "T.K.7.1",
-            "title": "Konuşma sürecini yönetebilme&nbsp;",
-            "description": "4. Tema: Türk Sanatı kapsamında Konuşma sürecini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Konuşma sürecini yönetebilme ",
+            "description": "4. Tema: Türk Sanatı kapsamında Konuşma sürecini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_k_7_1_1",
                 "title": "Türk Sanatı: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Konuşma sürecini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Konuşma sürecini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_k_7_1_2",
@@ -1509,15 +1509,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_4_4",
             "code": "T.Y.7.3",
-            "title": "Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme&nbsp;",
-            "description": "4. Tema: Türk Sanatı kapsamında Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme ",
+            "description": "4. Tema: Türk Sanatı kapsamında Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_y_7_3_1",
                 "title": "Türk Sanatı: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_y_7_3_2",
@@ -1537,15 +1537,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_5_1",
             "code": "T.D.7.1",
-            "title": "Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;",
-            "description": "5. Tema: Okuma Kültürü kapsamında Dinlemede/izlemede materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Dinlemede/izlemede materyal seçimini yönetebilme ",
+            "description": "5. Tema: Okuma Kültürü kapsamında Dinlemede/izlemede materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_d_7_1_1",
                 "title": "Okuma Kültürü: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_d_7_1_2",
@@ -1559,15 +1559,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_5_2",
             "code": "T.O.7.1",
-            "title": "Okumada materyal seçimini yönetebilme&nbsp;",
-            "description": "5. Tema: Okuma Kültürü kapsamında Okumada materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Okumada materyal seçimini yönetebilme ",
+            "description": "5. Tema: Okuma Kültürü kapsamında Okumada materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_o_7_1_1",
                 "title": "Okuma Kültürü: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_o_7_1_2",
@@ -1603,15 +1603,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_5_4",
             "code": "T.Y.7.3",
-            "title": "Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme&nbsp;",
-            "description": "5. Tema: Okuma Kültürü kapsamında Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme ",
+            "description": "5. Tema: Okuma Kültürü kapsamında Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_y_7_3_1",
                 "title": "Okuma Kültürü: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_y_7_3_2",
@@ -1631,15 +1631,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_6_1",
             "code": "T.D.7.1",
-            "title": "Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;",
-            "description": "6. Tema: Hak Ve Sorumluluklar kapsamında Dinlemede/izlemede materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Dinlemede/izlemede materyal seçimini yönetebilme ",
+            "description": "6. Tema: Hak Ve Sorumluluklar kapsamında Dinlemede/izlemede materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_d_7_1_1",
                 "title": "Hak Ve Sorumluluklar: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Dinlemede/izlemede materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_d_7_1_2",
@@ -1653,15 +1653,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "turkce_7_6_2",
             "code": "T.O.7.1",
-            "title": "Okumada materyal seçimini yönetebilme&nbsp;",
-            "description": "6. Tema: Hak Ve Sorumluluklar kapsamında Okumada materyal seçimini yönetebilme&nbsp; becerisini kapsar.",
+            "title": "Okumada materyal seçimini yönetebilme ",
+            "description": "6. Tema: Hak Ve Sorumluluklar kapsamında Okumada materyal seçimini yönetebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_t_o_7_1_1",
                 "title": "Hak Ve Sorumluluklar: Resimli Öykü & Çizgi Kitapçık",
                 "projectType": "comic",
                 "description": "Temanın ana fikrini ve erdemlerini vurgulayan, zengin söz varlığı içeren 4 sahneli resimli hikaye yaz.",
-                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme&nbsp;\" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
+                "aiPrompt": "Sen 7. sınıf Türkçe Maarif Modeli öğretmenisin. Öğrencinin \"Okumada materyal seçimini yönetebilme \" becerisi doğrultusunda olay örgüsü, karakterler ve betimlemeler geliştirmesine sokratik sorularla rehberlik et."
               },
               {
                 "id": "tmpl_t_o_7_1_2",
@@ -2155,22 +2155,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_5_4_7",
             "code": "MAT.5.3.7",
-            "title": "Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember&nbsp; çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme",
-            "description": "3.Tema: Geometrik Şekiller kapsamında Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember&nbsp; çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme becerisini kapsar.",
+            "title": "Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember  çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme",
+            "description": "3.Tema: Geometrik Şekiller kapsamında Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember  çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_5_3_7_1",
                 "title": "Matematik Dedektifleri: Geometrik Şekiller Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember&nbsp; çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 5. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember&nbsp; çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember  çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 5. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember  çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_5_3_7_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember&nbsp; çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember  çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           }
@@ -2205,22 +2205,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_5_5_2",
             "code": "MAT.5.4.2",
-            "title": "Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme&nbsp;",
-            "description": "4.Tema: Geometrik Nicelikler kapsamında Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme&nbsp; becerisini kapsar.",
+            "title": "Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme ",
+            "description": "4.Tema: Geometrik Nicelikler kapsamında Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_5_4_2_1",
                 "title": "Matematik Dedektifleri: Geometrik Nicelikler Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 5. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 5. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_5_4_2_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           },
@@ -2379,22 +2379,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_6_1_1",
             "code": "MAT.6.1.1",
-            "title": "Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme&nbsp;",
-            "description": "1.Tema: Sayılar Ve Nicelikler (1) kapsamında Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme&nbsp; becerisini kapsar.",
+            "title": "Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme ",
+            "description": "1.Tema: Sayılar Ve Nicelikler (1) kapsamında Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_6_1_1_1",
                 "title": "Matematik Dedektifleri: Sayılar Ve Nicelikler (1) Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_6_1_1_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           },
@@ -2423,22 +2423,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_6_1_3",
             "code": "MAT.6.1.3",
-            "title": "Bir doğal sayının asal olma durumunu ve asal çarpanlarını çözümleyebilme&nbsp;",
-            "description": "1.Tema: Sayılar Ve Nicelikler (1) kapsamında Bir doğal sayının asal olma durumunu ve asal çarpanlarını çözümleyebilme&nbsp; becerisini kapsar.",
+            "title": "Bir doğal sayının asal olma durumunu ve asal çarpanlarını çözümleyebilme ",
+            "description": "1.Tema: Sayılar Ve Nicelikler (1) kapsamında Bir doğal sayının asal olma durumunu ve asal çarpanlarını çözümleyebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_6_1_3_1",
                 "title": "Matematik Dedektifleri: Sayılar Ve Nicelikler (1) Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Bir doğal sayının asal olma durumunu ve asal çarpanlarını çözümleyebilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Bir doğal sayının asal olma durumunu ve asal çarpanlarını çözümleyebilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Bir doğal sayının asal olma durumunu ve asal çarpanlarını çözümleyebilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Bir doğal sayının asal olma durumunu ve asal çarpanlarını çözümleyebilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_6_1_3_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Bir doğal sayının asal olma durumunu ve asal çarpanlarını çözümleyebilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Bir doğal sayının asal olma durumunu ve asal çarpanlarını çözümleyebilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           },
@@ -2473,22 +2473,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_6_2_1",
             "code": "MAT.6.1.5",
-            "title": "nbsp;Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme",
-            "description": "1.Tema:Sayılar Ve Nicelikler (2) kapsamında nbsp;Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme becerisini kapsar.",
+            "title": "Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme",
+            "description": "1.Tema:Sayılar Ve Nicelikler (2) kapsamında Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_6_1_5_1",
                 "title": "Matematik Dedektifleri: Sayılar Ve Nicelikler (2) Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"nbsp;Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"nbsp;Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_6_1_5_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"nbsp;Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           },
@@ -2639,44 +2639,44 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_6_4_1",
             "code": "MAT.6.3.1",
-            "title": "Düzlemde iki paralel doğru ve bir kesen ile oluşan açıları sınıflandırabilme&nbsp;",
-            "description": "3.Tema: Geometrik Şekiller kapsamında Düzlemde iki paralel doğru ve bir kesen ile oluşan açıları sınıflandırabilme&nbsp; becerisini kapsar.",
+            "title": "Düzlemde iki paralel doğru ve bir kesen ile oluşan açıları sınıflandırabilme ",
+            "description": "3.Tema: Geometrik Şekiller kapsamında Düzlemde iki paralel doğru ve bir kesen ile oluşan açıları sınıflandırabilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_6_3_1_1",
                 "title": "Matematik Dedektifleri: Geometrik Şekiller Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Düzlemde iki paralel doğru ve bir kesen ile oluşan açıları sınıflandırabilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Düzlemde iki paralel doğru ve bir kesen ile oluşan açıları sınıflandırabilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Düzlemde iki paralel doğru ve bir kesen ile oluşan açıları sınıflandırabilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Düzlemde iki paralel doğru ve bir kesen ile oluşan açıları sınıflandırabilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_6_3_1_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Düzlemde iki paralel doğru ve bir kesen ile oluşan açıları sınıflandırabilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Düzlemde iki paralel doğru ve bir kesen ile oluşan açıları sınıflandırabilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           },
           {
             "id": "matematik_6_4_2",
             "code": "MAT.6.3.2",
-            "title": "Matematiksel araç ve teknolojiden yararlanarak iki paralel doğrunun iki kesenle oluşturduğu şekillerin özelliklerine dair çıkarım yapabilme&nbsp;",
-            "description": "3.Tema: Geometrik Şekiller kapsamında Matematiksel araç ve teknolojiden yararlanarak iki paralel doğrunun iki kesenle oluşturduğu şekillerin özelliklerine dair çıkarım yapabilme&nbsp; becerisini kapsar.",
+            "title": "Matematiksel araç ve teknolojiden yararlanarak iki paralel doğrunun iki kesenle oluşturduğu şekillerin özelliklerine dair çıkarım yapabilme ",
+            "description": "3.Tema: Geometrik Şekiller kapsamında Matematiksel araç ve teknolojiden yararlanarak iki paralel doğrunun iki kesenle oluşturduğu şekillerin özelliklerine dair çıkarım yapabilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_6_3_2_1",
                 "title": "Matematik Dedektifleri: Geometrik Şekiller Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Matematiksel araç ve teknolojiden yararlanarak iki paralel doğrunun iki kesenle oluşturduğu şekillerin özelliklerine dair çıkarım yapabilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Matematiksel araç ve teknolojiden yararlanarak iki paralel doğrunun iki kesenle oluşturduğu şekillerin özelliklerine dair çıkarım yapabilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Matematiksel araç ve teknolojiden yararlanarak iki paralel doğrunun iki kesenle oluşturduğu şekillerin özelliklerine dair çıkarım yapabilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Matematiksel araç ve teknolojiden yararlanarak iki paralel doğrunun iki kesenle oluşturduğu şekillerin özelliklerine dair çıkarım yapabilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_6_3_2_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Matematiksel araç ve teknolojiden yararlanarak iki paralel doğrunun iki kesenle oluşturduğu şekillerin özelliklerine dair çıkarım yapabilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Matematiksel araç ve teknolojiden yararlanarak iki paralel doğrunun iki kesenle oluşturduğu şekillerin özelliklerine dair çıkarım yapabilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           },
@@ -2705,22 +2705,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_6_4_4",
             "code": "MAT.6.3.4",
-            "title": "Üçgen, yamuk, paralelkenar, eşkenar dörtgen, dikdörtgen ve karenin açıları ile ilgili problemleri çözebilme&nbsp;",
-            "description": "3.Tema: Geometrik Şekiller kapsamında Üçgen, yamuk, paralelkenar, eşkenar dörtgen, dikdörtgen ve karenin açıları ile ilgili problemleri çözebilme&nbsp; becerisini kapsar.",
+            "title": "Üçgen, yamuk, paralelkenar, eşkenar dörtgen, dikdörtgen ve karenin açıları ile ilgili problemleri çözebilme ",
+            "description": "3.Tema: Geometrik Şekiller kapsamında Üçgen, yamuk, paralelkenar, eşkenar dörtgen, dikdörtgen ve karenin açıları ile ilgili problemleri çözebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_6_3_4_1",
                 "title": "Matematik Dedektifleri: Geometrik Şekiller Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Üçgen, yamuk, paralelkenar, eşkenar dörtgen, dikdörtgen ve karenin açıları ile ilgili problemleri çözebilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Üçgen, yamuk, paralelkenar, eşkenar dörtgen, dikdörtgen ve karenin açıları ile ilgili problemleri çözebilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Üçgen, yamuk, paralelkenar, eşkenar dörtgen, dikdörtgen ve karenin açıları ile ilgili problemleri çözebilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Üçgen, yamuk, paralelkenar, eşkenar dörtgen, dikdörtgen ve karenin açıları ile ilgili problemleri çözebilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_6_3_4_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Üçgen, yamuk, paralelkenar, eşkenar dörtgen, dikdörtgen ve karenin açıları ile ilgili problemleri çözebilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Üçgen, yamuk, paralelkenar, eşkenar dörtgen, dikdörtgen ve karenin açıları ile ilgili problemleri çözebilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           }
@@ -2755,22 +2755,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_6_5_2",
             "code": "MAT.6.4.2",
-            "title": "Dikdörtgenin alan bağıntısına yönelik deneyimlerini paralelkenar ve üçgenin alan bağıntılarına yansıtabilme&nbsp;",
-            "description": "4.Tema: Geometrik Nicelikler kapsamında Dikdörtgenin alan bağıntısına yönelik deneyimlerini paralelkenar ve üçgenin alan bağıntılarına yansıtabilme&nbsp; becerisini kapsar.",
+            "title": "Dikdörtgenin alan bağıntısına yönelik deneyimlerini paralelkenar ve üçgenin alan bağıntılarına yansıtabilme ",
+            "description": "4.Tema: Geometrik Nicelikler kapsamında Dikdörtgenin alan bağıntısına yönelik deneyimlerini paralelkenar ve üçgenin alan bağıntılarına yansıtabilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_6_4_2_1",
                 "title": "Matematik Dedektifleri: Geometrik Nicelikler Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Dikdörtgenin alan bağıntısına yönelik deneyimlerini paralelkenar ve üçgenin alan bağıntılarına yansıtabilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Dikdörtgenin alan bağıntısına yönelik deneyimlerini paralelkenar ve üçgenin alan bağıntılarına yansıtabilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Dikdörtgenin alan bağıntısına yönelik deneyimlerini paralelkenar ve üçgenin alan bağıntılarına yansıtabilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 6. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Dikdörtgenin alan bağıntısına yönelik deneyimlerini paralelkenar ve üçgenin alan bağıntılarına yansıtabilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_6_4_2_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Dikdörtgenin alan bağıntısına yönelik deneyimlerini paralelkenar ve üçgenin alan bağıntılarına yansıtabilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Dikdörtgenin alan bağıntısına yönelik deneyimlerini paralelkenar ve üçgenin alan bağıntılarına yansıtabilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           },
@@ -2995,22 +2995,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_7_1_3",
             "code": "MAT.7.1.3",
-            "title": "Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme&nbsp;",
-            "description": "1.Tema: Sayılar Ve Nicelikler (1) kapsamında Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme&nbsp; becerisini kapsar.",
+            "title": "Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme ",
+            "description": "1.Tema: Sayılar Ve Nicelikler (1) kapsamında Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_7_1_3_1",
                 "title": "Matematik Dedektifleri: Sayılar Ve Nicelikler (1) Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_7_1_3_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           },
@@ -3089,22 +3089,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_7_2_3",
             "code": "MAT.7.1.7",
-            "title": "Gerçek yaşam durumları üzerinden doğru orantılı durumlara ilişkin problemleri çözebilme&nbsp;",
-            "description": "1.Tema: Sayılar Ve Nicelikler (2) kapsamında Gerçek yaşam durumları üzerinden doğru orantılı durumlara ilişkin problemleri çözebilme&nbsp; becerisini kapsar.",
+            "title": "Gerçek yaşam durumları üzerinden doğru orantılı durumlara ilişkin problemleri çözebilme ",
+            "description": "1.Tema: Sayılar Ve Nicelikler (2) kapsamında Gerçek yaşam durumları üzerinden doğru orantılı durumlara ilişkin problemleri çözebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_7_1_7_1",
                 "title": "Matematik Dedektifleri: Sayılar Ve Nicelikler (2) Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Gerçek yaşam durumları üzerinden doğru orantılı durumlara ilişkin problemleri çözebilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Gerçek yaşam durumları üzerinden doğru orantılı durumlara ilişkin problemleri çözebilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Gerçek yaşam durumları üzerinden doğru orantılı durumlara ilişkin problemleri çözebilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Gerçek yaşam durumları üzerinden doğru orantılı durumlara ilişkin problemleri çözebilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_7_1_7_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Gerçek yaşam durumları üzerinden doğru orantılı durumlara ilişkin problemleri çözebilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Gerçek yaşam durumları üzerinden doğru orantılı durumlara ilişkin problemleri çözebilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           }
@@ -3283,22 +3283,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_7_5_2",
             "code": "MAT.7.4.2",
-            "title": "Dikdörtgenler prizmasının yüzey alanını yorumlayabilme&nbsp;",
-            "description": "4. Tema: Geometrik Nicelikler (1) kapsamında Dikdörtgenler prizmasının yüzey alanını yorumlayabilme&nbsp; becerisini kapsar.",
+            "title": "Dikdörtgenler prizmasının yüzey alanını yorumlayabilme ",
+            "description": "4. Tema: Geometrik Nicelikler (1) kapsamında Dikdörtgenler prizmasının yüzey alanını yorumlayabilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_7_4_2_1",
                 "title": "Matematik Dedektifleri: Geometrik Nicelikler (1) Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Dikdörtgenler prizmasının yüzey alanını yorumlayabilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Dikdörtgenler prizmasının yüzey alanını yorumlayabilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Dikdörtgenler prizmasının yüzey alanını yorumlayabilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Dikdörtgenler prizmasının yüzey alanını yorumlayabilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_7_4_2_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Dikdörtgenler prizmasının yüzey alanını yorumlayabilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Dikdörtgenler prizmasının yüzey alanını yorumlayabilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           },
@@ -3349,44 +3349,44 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_7_5_5",
             "code": "MAT.7.4.5",
-            "title": "Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme &nbsp;",
-            "description": "4. Tema: Geometrik Nicelikler (1) kapsamında Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme &nbsp; becerisini kapsar.",
+            "title": "Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme  ",
+            "description": "4. Tema: Geometrik Nicelikler (1) kapsamında Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme   becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_7_4_5_1",
                 "title": "Matematik Dedektifleri: Geometrik Nicelikler (1) Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme &nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme &nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme  \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme  \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_7_4_5_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme &nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme  \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           },
           {
             "id": "matematik_7_5_6",
             "code": "MAT.7.4.6",
-            "title": "Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme&nbsp;",
-            "description": "4. Tema: Geometrik Nicelikler (1) kapsamında Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme&nbsp; becerisini kapsar.",
+            "title": "Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme ",
+            "description": "4. Tema: Geometrik Nicelikler (1) kapsamında Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_7_4_6_1",
                 "title": "Matematik Dedektifleri: Geometrik Nicelikler (1) Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_7_4_6_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           }
@@ -3493,22 +3493,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "matematik_7_7_1",
             "code": "MAT.7.5.1",
-            "title": "Matematiksel araç ve teknolojiden yararlanarak üçgende kenarortayı, açıortayı ve yüksekliği çözümleyebilme&nbsp;",
-            "description": "5.Tema: Geometrik Şekiller kapsamında Matematiksel araç ve teknolojiden yararlanarak üçgende kenarortayı, açıortayı ve yüksekliği çözümleyebilme&nbsp; becerisini kapsar.",
+            "title": "Matematiksel araç ve teknolojiden yararlanarak üçgende kenarortayı, açıortayı ve yüksekliği çözümleyebilme ",
+            "description": "5.Tema: Geometrik Şekiller kapsamında Matematiksel araç ve teknolojiden yararlanarak üçgende kenarortayı, açıortayı ve yüksekliği çözümleyebilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_mat_7_5_1_1",
                 "title": "Matematik Dedektifleri: Geometrik Şekiller Dosyası",
                 "projectType": "problem_solver",
-                "description": "Gerçek yaşam senaryosunda \"Matematiksel araç ve teknolojiden yararlanarak üçgende kenarortayı, açıortayı ve yüksekliği çözümleyebilme&nbsp;\" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
-                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Matematiksel araç ve teknolojiden yararlanarak üçgende kenarortayı, açıortayı ve yüksekliği çözümleyebilme&nbsp;\" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
+                "description": "Gerçek yaşam senaryosunda \"Matematiksel araç ve teknolojiden yararlanarak üçgende kenarortayı, açıortayı ve yüksekliği çözümleyebilme \" becerisini kullanarak adımları analiz et ve çözüm dosyasını hazırla.",
+                "aiPrompt": "Sen 7. sınıf Matematik Maarif Modeli koçusun. Öğrenciye \"Matematiksel araç ve teknolojiden yararlanarak üçgende kenarortayı, açıortayı ve yüksekliği çözümleyebilme \" becerisini doğrudan formül vermeden, günlük yaşam problemleri üzerinden düşündür."
               },
               {
                 "id": "tmpl_mat_7_5_1_2",
                 "title": "Sayıların & Geometrinin Dünyası Gazetesi",
                 "projectType": "newspaper",
                 "description": "Matematiksel kavramın tarihçesini, şaşırtıcı püf noktalarını ve bir bulmacayı içeren gazete sayfası tasarla.",
-                "aiPrompt": "Öğrencinin \"Matematiksel araç ve teknolojiden yararlanarak üçgende kenarortayı, açıortayı ve yüksekliği çözümleyebilme&nbsp;\" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
+                "aiPrompt": "Öğrencinin \"Matematiksel araç ve teknolojiden yararlanarak üçgende kenarortayı, açıortayı ve yüksekliği çözümleyebilme \" konusuyla ilgili ilginç matematiksel bağıntıları keşfetmesini ve gazeteci gibi haberleştirmesini sağla."
               }
             ]
           },
@@ -4332,22 +4332,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "fen_5_6_2",
             "code": "FB.5.6.2",
-            "title": "Şemasını çizdiği elektrik devresine uygun deney yapabilme &nbsp;a) Çizdiği elektrik devresine uygun deney düzeneği tasarlar. &nbsp;b) Deney ile ilgili ölçme ve veri analizi yapar.",
-            "description": "6. Ünite: Yaşamımızdaki Elektrik kapsamında Şemasını çizdiği elektrik devresine uygun deney yapabilme &nbsp;a) Çizdiği elektrik devresine uygun deney düzeneği tasarlar. &nbsp;b) Deney ile ilgili ölçme ve veri analizi yapar. becerisini kapsar.",
+            "title": "Şemasını çizdiği elektrik devresine uygun deney yapabilme  a) Çizdiği elektrik devresine uygun deney düzeneği tasarlar.  b) Deney ile ilgili ölçme ve veri analizi yapar.",
+            "description": "6. Ünite: Yaşamımızdaki Elektrik kapsamında Şemasını çizdiği elektrik devresine uygun deney yapabilme  a) Çizdiği elektrik devresine uygun deney düzeneği tasarlar.  b) Deney ile ilgili ölçme ve veri analizi yapar. becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_fb_5_6_2_1",
                 "title": "Yaşamımızdaki Elektrik: Araştırma & Deney Bülteni",
                 "projectType": "newspaper",
-                "description": "Öğrenci bu kazanıma yönelik \"Şemasını çizdiği elektrik devresine uygun deney yapabilme &nbsp;a) Çizdiği elektrik devresine uygun deney düzeneği tasarlar. &nbsp;b) Deney ile ilgili ölçme ve veri analizi yapar.\" konusunu bir bilim dergisi kapağı ve röportajı formatında yapay zeka ile araştırıp sunar.",
-                "aiPrompt": "Sen 5. sınıf Fen Bilimleri Maarif Modeli uzmanısın. Öğrenciye \"Şemasını çizdiği elektrik devresine uygun deney yapabilme &nbsp;a) Çizdiği elektrik devresine uygun deney düzeneği tasarlar. &nbsp;b) Deney ile ilgili ölçme ve veri analizi yapar.\" konusundaki bilimsel kavramları soru-cevap yoluyla düşündür ve bülten hazırlamasına yardım et."
+                "description": "Öğrenci bu kazanıma yönelik \"Şemasını çizdiği elektrik devresine uygun deney yapabilme  a) Çizdiği elektrik devresine uygun deney düzeneği tasarlar.  b) Deney ile ilgili ölçme ve veri analizi yapar.\" konusunu bir bilim dergisi kapağı ve röportajı formatında yapay zeka ile araştırıp sunar.",
+                "aiPrompt": "Sen 5. sınıf Fen Bilimleri Maarif Modeli uzmanısın. Öğrenciye \"Şemasını çizdiği elektrik devresine uygun deney yapabilme  a) Çizdiği elektrik devresine uygun deney düzeneği tasarlar.  b) Deney ile ilgili ölçme ve veri analizi yapar.\" konusundaki bilimsel kavramları soru-cevap yoluyla düşündür ve bülten hazırlamasına yardım et."
               },
               {
                 "id": "tmpl_fb_5_6_2_2",
                 "title": "Bilim Kurgu Çizgi Romanı: Şemasını çizdiği elektrik devresine...",
                 "projectType": "comic",
                 "description": "Kahramanların bu bilimsel kavramı kullanarak bir problemi çözdüğü 4 sahnelik eğitici çizgi hikaye oluştur.",
-                "aiPrompt": "Sen bir fen eğitimcisi ve çizgi roman yazarısın. Öğrencinin \"Şemasını çizdiği elektrik devresine uygun deney yapabilme &nbsp;a) Çizdiği elektrik devresine uygun deney düzeneği tasarlar. &nbsp;b) Deney ile ilgili ölçme ve veri analizi yapar.\" konusunu karakterler arası diyaloglarla eğlenceli ve öğretici şekilde kurgulamasına rehberlik et."
+                "aiPrompt": "Sen bir fen eğitimcisi ve çizgi roman yazarısın. Öğrencinin \"Şemasını çizdiği elektrik devresine uygun deney yapabilme  a) Çizdiği elektrik devresine uygun deney düzeneği tasarlar.  b) Deney ile ilgili ölçme ve veri analizi yapar.\" konusunu karakterler arası diyaloglarla eğlenceli ve öğretici şekilde kurgulamasına rehberlik et."
               }
             ]
           },
@@ -4382,22 +4382,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "fen_5_7_1",
             "code": "FB.5.7.1",
-            "title": "nbsp;Evsel atıklarda geri dönüştürülebilen ve dönüştürülemeyen maddeleri sınıflandırabilme",
-            "description": "7. Ünite: Sürdürülebilir Yaşam Ve Geri Dönüşüm kapsamında nbsp;Evsel atıklarda geri dönüştürülebilen ve dönüştürülemeyen maddeleri sınıflandırabilme becerisini kapsar.",
+            "title": "Evsel atıklarda geri dönüştürülebilen ve dönüştürülemeyen maddeleri sınıflandırabilme",
+            "description": "7. Ünite: Sürdürülebilir Yaşam Ve Geri Dönüşüm kapsamında Evsel atıklarda geri dönüştürülebilen ve dönüştürülemeyen maddeleri sınıflandırabilme becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_fb_5_7_1_1",
                 "title": "Sürdürülebilir Yaşam Ve Geri Dönüşüm: Araştırma & Deney Bülteni",
                 "projectType": "newspaper",
-                "description": "Öğrenci bu kazanıma yönelik \"nbsp;Evsel atıklarda geri dönüştürülebilen ve dönüştürülemeyen maddeleri sınıflandırabilme\" konusunu bir bilim dergisi kapağı ve röportajı formatında yapay zeka ile araştırıp sunar.",
-                "aiPrompt": "Sen 5. sınıf Fen Bilimleri Maarif Modeli uzmanısın. Öğrenciye \"nbsp;Evsel atıklarda geri dönüştürülebilen ve dönüştürülemeyen maddeleri sınıflandırabilme\" konusundaki bilimsel kavramları soru-cevap yoluyla düşündür ve bülten hazırlamasına yardım et."
+                "description": "Öğrenci bu kazanıma yönelik \"Evsel atıklarda geri dönüştürülebilen ve dönüştürülemeyen maddeleri sınıflandırabilme\" konusunu bir bilim dergisi kapağı ve röportajı formatında yapay zeka ile araştırıp sunar.",
+                "aiPrompt": "Sen 5. sınıf Fen Bilimleri Maarif Modeli uzmanısın. Öğrenciye \"Evsel atıklarda geri dönüştürülebilen ve dönüştürülemeyen maddeleri sınıflandırabilme\" konusundaki bilimsel kavramları soru-cevap yoluyla düşündür ve bülten hazırlamasına yardım et."
               },
               {
                 "id": "tmpl_fb_5_7_1_2",
-                "title": "Bilim Kurgu Çizgi Romanı: nbsp;Evsel atıklarda geri dönüştürü...",
+                "title": "Bilim Kurgu Çizgi Romanı: Evsel atıklarda geri dönüştürü...",
                 "projectType": "comic",
                 "description": "Kahramanların bu bilimsel kavramı kullanarak bir problemi çözdüğü 4 sahnelik eğitici çizgi hikaye oluştur.",
-                "aiPrompt": "Sen bir fen eğitimcisi ve çizgi roman yazarısın. Öğrencinin \"nbsp;Evsel atıklarda geri dönüştürülebilen ve dönüştürülemeyen maddeleri sınıflandırabilme\" konusunu karakterler arası diyaloglarla eğlenceli ve öğretici şekilde kurgulamasına rehberlik et."
+                "aiPrompt": "Sen bir fen eğitimcisi ve çizgi roman yazarısın. Öğrencinin \"Evsel atıklarda geri dönüştürülebilen ve dönüştürülemeyen maddeleri sınıflandırabilme\" konusunu karakterler arası diyaloglarla eğlenceli ve öğretici şekilde kurgulamasına rehberlik et."
               }
             ]
           },
@@ -5196,66 +5196,66 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "fen_6_7_1",
             "code": "FB.6.7.1",
-            "title": "nbsp; Biyoçeşitliliğin doğal yaşam için önemini sorgulayabilme",
-            "description": "7. Ünite: Sürdürülebilir Yaşam Ve Etkileşim kapsamında nbsp; Biyoçeşitliliğin doğal yaşam için önemini sorgulayabilme becerisini kapsar.",
+            "title": "Biyoçeşitliliğin doğal yaşam için önemini sorgulayabilme",
+            "description": "7. Ünite: Sürdürülebilir Yaşam Ve Etkileşim kapsamında Biyoçeşitliliğin doğal yaşam için önemini sorgulayabilme becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_fb_6_7_1_1",
                 "title": "Sürdürülebilir Yaşam Ve Etkileşim: Araştırma & Deney Bülteni",
                 "projectType": "newspaper",
-                "description": "Öğrenci bu kazanıma yönelik \"nbsp; Biyoçeşitliliğin doğal yaşam için önemini sorgulayabilme\" konusunu bir bilim dergisi kapağı ve röportajı formatında yapay zeka ile araştırıp sunar.",
-                "aiPrompt": "Sen 6. sınıf Fen Bilimleri Maarif Modeli uzmanısın. Öğrenciye \"nbsp; Biyoçeşitliliğin doğal yaşam için önemini sorgulayabilme\" konusundaki bilimsel kavramları soru-cevap yoluyla düşündür ve bülten hazırlamasına yardım et."
+                "description": "Öğrenci bu kazanıma yönelik \"Biyoçeşitliliğin doğal yaşam için önemini sorgulayabilme\" konusunu bir bilim dergisi kapağı ve röportajı formatında yapay zeka ile araştırıp sunar.",
+                "aiPrompt": "Sen 6. sınıf Fen Bilimleri Maarif Modeli uzmanısın. Öğrenciye \"Biyoçeşitliliğin doğal yaşam için önemini sorgulayabilme\" konusundaki bilimsel kavramları soru-cevap yoluyla düşündür ve bülten hazırlamasına yardım et."
               },
               {
                 "id": "tmpl_fb_6_7_1_2",
-                "title": "Bilim Kurgu Çizgi Romanı: nbsp; Biyoçeşitliliğin doğal yaşam ...",
+                "title": "Bilim Kurgu Çizgi Romanı: Biyoçeşitliliğin doğal yaşam ...",
                 "projectType": "comic",
                 "description": "Kahramanların bu bilimsel kavramı kullanarak bir problemi çözdüğü 4 sahnelik eğitici çizgi hikaye oluştur.",
-                "aiPrompt": "Sen bir fen eğitimcisi ve çizgi roman yazarısın. Öğrencinin \"nbsp; Biyoçeşitliliğin doğal yaşam için önemini sorgulayabilme\" konusunu karakterler arası diyaloglarla eğlenceli ve öğretici şekilde kurgulamasına rehberlik et."
+                "aiPrompt": "Sen bir fen eğitimcisi ve çizgi roman yazarısın. Öğrencinin \"Biyoçeşitliliğin doğal yaşam için önemini sorgulayabilme\" konusunu karakterler arası diyaloglarla eğlenceli ve öğretici şekilde kurgulamasına rehberlik et."
               }
             ]
           },
           {
             "id": "fen_6_7_2",
             "code": "FB.6.7.2",
-            "title": "nbsp; Biyoçeşitliliği tehdit eden faktörleri araştırma verilerine dayalı tahmin edebilme",
-            "description": "7. Ünite: Sürdürülebilir Yaşam Ve Etkileşim kapsamında nbsp; Biyoçeşitliliği tehdit eden faktörleri araştırma verilerine dayalı tahmin edebilme becerisini kapsar.",
+            "title": "Biyoçeşitliliği tehdit eden faktörleri araştırma verilerine dayalı tahmin edebilme",
+            "description": "7. Ünite: Sürdürülebilir Yaşam Ve Etkileşim kapsamında Biyoçeşitliliği tehdit eden faktörleri araştırma verilerine dayalı tahmin edebilme becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_fb_6_7_2_1",
                 "title": "Sürdürülebilir Yaşam Ve Etkileşim: Araştırma & Deney Bülteni",
                 "projectType": "newspaper",
-                "description": "Öğrenci bu kazanıma yönelik \"nbsp; Biyoçeşitliliği tehdit eden faktörleri araştırma verilerine dayalı tahmin edebilme\" konusunu bir bilim dergisi kapağı ve röportajı formatında yapay zeka ile araştırıp sunar.",
-                "aiPrompt": "Sen 6. sınıf Fen Bilimleri Maarif Modeli uzmanısın. Öğrenciye \"nbsp; Biyoçeşitliliği tehdit eden faktörleri araştırma verilerine dayalı tahmin edebilme\" konusundaki bilimsel kavramları soru-cevap yoluyla düşündür ve bülten hazırlamasına yardım et."
+                "description": "Öğrenci bu kazanıma yönelik \"Biyoçeşitliliği tehdit eden faktörleri araştırma verilerine dayalı tahmin edebilme\" konusunu bir bilim dergisi kapağı ve röportajı formatında yapay zeka ile araştırıp sunar.",
+                "aiPrompt": "Sen 6. sınıf Fen Bilimleri Maarif Modeli uzmanısın. Öğrenciye \"Biyoçeşitliliği tehdit eden faktörleri araştırma verilerine dayalı tahmin edebilme\" konusundaki bilimsel kavramları soru-cevap yoluyla düşündür ve bülten hazırlamasına yardım et."
               },
               {
                 "id": "tmpl_fb_6_7_2_2",
-                "title": "Bilim Kurgu Çizgi Romanı: nbsp; Biyoçeşitliliği tehdit eden f...",
+                "title": "Bilim Kurgu Çizgi Romanı: Biyoçeşitliliği tehdit eden f...",
                 "projectType": "comic",
                 "description": "Kahramanların bu bilimsel kavramı kullanarak bir problemi çözdüğü 4 sahnelik eğitici çizgi hikaye oluştur.",
-                "aiPrompt": "Sen bir fen eğitimcisi ve çizgi roman yazarısın. Öğrencinin \"nbsp; Biyoçeşitliliği tehdit eden faktörleri araştırma verilerine dayalı tahmin edebilme\" konusunu karakterler arası diyaloglarla eğlenceli ve öğretici şekilde kurgulamasına rehberlik et."
+                "aiPrompt": "Sen bir fen eğitimcisi ve çizgi roman yazarısın. Öğrencinin \"Biyoçeşitliliği tehdit eden faktörleri araştırma verilerine dayalı tahmin edebilme\" konusunu karakterler arası diyaloglarla eğlenceli ve öğretici şekilde kurgulamasına rehberlik et."
               }
             ]
           },
           {
             "id": "fen_6_7_3",
             "code": "FB.6.7.3",
-            "title": "nbsp; Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkilerini tartışabilme",
-            "description": "7. Ünite: Sürdürülebilir Yaşam Ve Etkileşim kapsamında nbsp; Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkilerini tartışabilme becerisini kapsar.",
+            "title": "Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkilerini tartışabilme",
+            "description": "7. Ünite: Sürdürülebilir Yaşam Ve Etkileşim kapsamında Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkilerini tartışabilme becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_fb_6_7_3_1",
                 "title": "Sürdürülebilir Yaşam Ve Etkileşim: Araştırma & Deney Bülteni",
                 "projectType": "newspaper",
-                "description": "Öğrenci bu kazanıma yönelik \"nbsp; Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkilerini tartışabilme\" konusunu bir bilim dergisi kapağı ve röportajı formatında yapay zeka ile araştırıp sunar.",
-                "aiPrompt": "Sen 6. sınıf Fen Bilimleri Maarif Modeli uzmanısın. Öğrenciye \"nbsp; Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkilerini tartışabilme\" konusundaki bilimsel kavramları soru-cevap yoluyla düşündür ve bülten hazırlamasına yardım et."
+                "description": "Öğrenci bu kazanıma yönelik \"Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkilerini tartışabilme\" konusunu bir bilim dergisi kapağı ve röportajı formatında yapay zeka ile araştırıp sunar.",
+                "aiPrompt": "Sen 6. sınıf Fen Bilimleri Maarif Modeli uzmanısın. Öğrenciye \"Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkilerini tartışabilme\" konusundaki bilimsel kavramları soru-cevap yoluyla düşündür ve bülten hazırlamasına yardım et."
               },
               {
                 "id": "tmpl_fb_6_7_3_2",
-                "title": "Bilim Kurgu Çizgi Romanı: nbsp; Isınma amaçlı yakıt kullanımı...",
+                "title": "Bilim Kurgu Çizgi Romanı: Isınma amaçlı yakıt kullanımı...",
                 "projectType": "comic",
                 "description": "Kahramanların bu bilimsel kavramı kullanarak bir problemi çözdüğü 4 sahnelik eğitici çizgi hikaye oluştur.",
-                "aiPrompt": "Sen bir fen eğitimcisi ve çizgi roman yazarısın. Öğrencinin \"nbsp; Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkilerini tartışabilme\" konusunu karakterler arası diyaloglarla eğlenceli ve öğretici şekilde kurgulamasına rehberlik et."
+                "aiPrompt": "Sen bir fen eğitimcisi ve çizgi roman yazarısın. Öğrencinin \"Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkilerini tartışabilme\" konusunu karakterler arası diyaloglarla eğlenceli ve öğretici şekilde kurgulamasına rehberlik et."
               }
             ]
           },
@@ -6350,22 +6350,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "sosyal_5_1_3",
             "code": "SB.5.1.3",
-            "title": "Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerine&nbsp;katkı sağlayabilme",
-            "description": "1. Öğrenme Alanı: Birlikte Yaşamak kapsamında Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerine&nbsp;katkı sağlayabilme becerisini kapsar.",
+            "title": "Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerine katkı sağlayabilme",
+            "description": "1. Öğrenme Alanı: Birlikte Yaşamak kapsamında Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerine katkı sağlayabilme becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_5_1_3_1",
                 "title": "Tarih & Kültür Gazetesi: Birlikte Yaşamak",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 5. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerine&nbsp;katkı sağlayabilme\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 5. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerine katkı sağlayabilme\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_5_1_3_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerine&nbsp;katkı sağlayabilme\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerine katkı sağlayabilme\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           }
@@ -6732,22 +6732,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "sosyal_5_6_2",
             "code": "SB.5.6.2",
-            "title": "Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin oluşturduğu ürünü paylaşabilme&nbsp;",
-            "description": "6. Öğrenme Alanı: Teknoloji Ve Sosyal Bilimler kapsamında Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin oluşturduğu ürünü paylaşabilme&nbsp; becerisini kapsar.",
+            "title": "Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin oluşturduğu ürünü paylaşabilme ",
+            "description": "6. Öğrenme Alanı: Teknoloji Ve Sosyal Bilimler kapsamında Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin oluşturduğu ürünü paylaşabilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_5_6_2_1",
                 "title": "Tarih & Kültür Gazetesi: Teknoloji Ve Sosyal Bilimler",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 5. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin oluşturduğu ürünü paylaşabilme&nbsp;\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 5. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin oluşturduğu ürünü paylaşabilme \" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_5_6_2_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin oluşturduğu ürünü paylaşabilme&nbsp;\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin oluşturduğu ürünü paylaşabilme \" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           }
@@ -6784,22 +6784,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "sosyal_6_2_2",
             "code": "SB.6.2.2",
-            "title": "Ülkemizin doğal ve beşerî çevre özellikleri arasındaki ilişkiyi çözümleyebilme &nbsp;a) Ülkemizdeki doğal ve beşerî çevre özelliklerini belirler. &nbsp;b) Ülkemizdeki doğal ve beşerî çevre özellikleri arasındaki ilişkiyi belirler. &nbsp;",
-            "description": "2. Öğrenme Alanı: Evimiz Dünya kapsamında Ülkemizin doğal ve beşerî çevre özellikleri arasındaki ilişkiyi çözümleyebilme &nbsp;a) Ülkemizdeki doğal ve beşerî çevre özelliklerini belirler. &nbsp;b) Ülkemizdeki doğal ve beşerî çevre özellikleri arasındaki ilişkiyi belirler. &nbsp; becerisini kapsar.",
+            "title": "Ülkemizin doğal ve beşerî çevre özellikleri arasındaki ilişkiyi çözümleyebilme  a) Ülkemizdeki doğal ve beşerî çevre özelliklerini belirler.  b) Ülkemizdeki doğal ve beşerî çevre özellikleri arasındaki ilişkiyi belirler.  ",
+            "description": "2. Öğrenme Alanı: Evimiz Dünya kapsamında Ülkemizin doğal ve beşerî çevre özellikleri arasındaki ilişkiyi çözümleyebilme  a) Ülkemizdeki doğal ve beşerî çevre özelliklerini belirler.  b) Ülkemizdeki doğal ve beşerî çevre özellikleri arasındaki ilişkiyi belirler.   becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_6_2_2_1",
                 "title": "Tarih & Kültür Gazetesi: Evimiz Dünya",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 6. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Ülkemizin doğal ve beşerî çevre özellikleri arasındaki ilişkiyi çözümleyebilme &nbsp;a) Ülkemizdeki doğal ve beşerî çevre özelliklerini belirler. &nbsp;b) Ülkemizdeki doğal ve beşerî çevre özellikleri arasındaki ilişkiyi belirler. &nbsp;\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 6. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Ülkemizin doğal ve beşerî çevre özellikleri arasındaki ilişkiyi çözümleyebilme  a) Ülkemizdeki doğal ve beşerî çevre özelliklerini belirler.  b) Ülkemizdeki doğal ve beşerî çevre özellikleri arasındaki ilişkiyi belirler.  \" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_6_2_2_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Ülkemizin doğal ve beşerî çevre özellikleri arasındaki ilişkiyi çözümleyebilme &nbsp;a) Ülkemizdeki doğal ve beşerî çevre özelliklerini belirler. &nbsp;b) Ülkemizdeki doğal ve beşerî çevre özellikleri arasındaki ilişkiyi belirler. &nbsp;\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Ülkemizin doğal ve beşerî çevre özellikleri arasındaki ilişkiyi çözümleyebilme  a) Ülkemizdeki doğal ve beşerî çevre özelliklerini belirler.  b) Ülkemizdeki doğal ve beşerî çevre özellikleri arasındaki ilişkiyi belirler.  \" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           },
@@ -7072,22 +7072,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "sosyal_6_6_1",
             "code": "SB.6.6.1",
-            "title": "Ulaşım ve iletişim teknolojilerindeki gelişmelerin kültürel etkileşimdeki rolünü&nbsp;yapılandırabilme",
-            "description": "6. Öğrenme Alanı: Teknoloji Ve Sosyal Bilimler kapsamında Ulaşım ve iletişim teknolojilerindeki gelişmelerin kültürel etkileşimdeki rolünü&nbsp;yapılandırabilme becerisini kapsar.",
+            "title": "Ulaşım ve iletişim teknolojilerindeki gelişmelerin kültürel etkileşimdeki rolünü yapılandırabilme",
+            "description": "6. Öğrenme Alanı: Teknoloji Ve Sosyal Bilimler kapsamında Ulaşım ve iletişim teknolojilerindeki gelişmelerin kültürel etkileşimdeki rolünü yapılandırabilme becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_6_6_1_1",
                 "title": "Tarih & Kültür Gazetesi: Teknoloji Ve Sosyal Bilimler",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 6. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Ulaşım ve iletişim teknolojilerindeki gelişmelerin kültürel etkileşimdeki rolünü&nbsp;yapılandırabilme\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 6. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Ulaşım ve iletişim teknolojilerindeki gelişmelerin kültürel etkileşimdeki rolünü yapılandırabilme\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_6_6_1_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Ulaşım ve iletişim teknolojilerindeki gelişmelerin kültürel etkileşimdeki rolünü&nbsp;yapılandırabilme\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Ulaşım ve iletişim teknolojilerindeki gelişmelerin kültürel etkileşimdeki rolünü yapılandırabilme\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           },
@@ -7146,44 +7146,44 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "sosyal_7_1_2",
             "code": "SB.7.1.2",
-            "title": "Özel gereksinimli bireyler için fırsat eşitliğini sürdürmeye yönelik fikir üretebilme &nbsp;",
-            "description": "1. Öğrenme Alanı: Birlikte Yaşamak kapsamında Özel gereksinimli bireyler için fırsat eşitliğini sürdürmeye yönelik fikir üretebilme &nbsp; becerisini kapsar.",
+            "title": "Özel gereksinimli bireyler için fırsat eşitliğini sürdürmeye yönelik fikir üretebilme  ",
+            "description": "1. Öğrenme Alanı: Birlikte Yaşamak kapsamında Özel gereksinimli bireyler için fırsat eşitliğini sürdürmeye yönelik fikir üretebilme   becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_7_1_2_1",
                 "title": "Tarih & Kültür Gazetesi: Birlikte Yaşamak",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Özel gereksinimli bireyler için fırsat eşitliğini sürdürmeye yönelik fikir üretebilme &nbsp;\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Özel gereksinimli bireyler için fırsat eşitliğini sürdürmeye yönelik fikir üretebilme  \" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_7_1_2_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Özel gereksinimli bireyler için fırsat eşitliğini sürdürmeye yönelik fikir üretebilme &nbsp;\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Özel gereksinimli bireyler için fırsat eşitliğini sürdürmeye yönelik fikir üretebilme  \" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           },
           {
             "id": "sosyal_7_1_3",
             "code": "SB.7.1.3",
-            "title": "Türk toplumunun millî meseleler karşısında &nbsp;gösterdiği tutum ve davranışlara&nbsp; ilişkin çıkarım yapabilme &nbsp;",
-            "description": "1. Öğrenme Alanı: Birlikte Yaşamak kapsamında Türk toplumunun millî meseleler karşısında &nbsp;gösterdiği tutum ve davranışlara&nbsp; ilişkin çıkarım yapabilme &nbsp; becerisini kapsar.",
+            "title": "Türk toplumunun millî meseleler karşısında  gösterdiği tutum ve davranışlara  ilişkin çıkarım yapabilme  ",
+            "description": "1. Öğrenme Alanı: Birlikte Yaşamak kapsamında Türk toplumunun millî meseleler karşısında  gösterdiği tutum ve davranışlara  ilişkin çıkarım yapabilme   becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_7_1_3_1",
                 "title": "Tarih & Kültür Gazetesi: Birlikte Yaşamak",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Türk toplumunun millî meseleler karşısında &nbsp;gösterdiği tutum ve davranışlara&nbsp; ilişkin çıkarım yapabilme &nbsp;\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Türk toplumunun millî meseleler karşısında  gösterdiği tutum ve davranışlara  ilişkin çıkarım yapabilme  \" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_7_1_3_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Türk toplumunun millî meseleler karşısında &nbsp;gösterdiği tutum ve davranışlara&nbsp; ilişkin çıkarım yapabilme &nbsp;\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Türk toplumunun millî meseleler karşısında  gösterdiği tutum ve davranışlara  ilişkin çıkarım yapabilme  \" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           }
@@ -7224,66 +7224,66 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "sosyal_7_3_1",
             "code": "SB.7.3.1",
-            "title": "nbsp;Osmanlı Devleti’nin cihan devleti hâline gelmesini sağlayan politikaları sorgulayabilme&nbsp;",
-            "description": "3. Öğrenme Alanı: Ortak Mirasımız kapsamında nbsp;Osmanlı Devleti’nin cihan devleti hâline gelmesini sağlayan politikaları sorgulayabilme&nbsp; becerisini kapsar.",
+            "title": "Osmanlı Devleti’nin cihan devleti hâline gelmesini sağlayan politikaları sorgulayabilme ",
+            "description": "3. Öğrenme Alanı: Ortak Mirasımız kapsamında Osmanlı Devleti’nin cihan devleti hâline gelmesini sağlayan politikaları sorgulayabilme  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_7_3_1_1",
                 "title": "Tarih & Kültür Gazetesi: Ortak Mirasımız",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"nbsp;Osmanlı Devleti’nin cihan devleti hâline gelmesini sağlayan politikaları sorgulayabilme&nbsp;\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Osmanlı Devleti’nin cihan devleti hâline gelmesini sağlayan politikaları sorgulayabilme \" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_7_3_1_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"nbsp;Osmanlı Devleti’nin cihan devleti hâline gelmesini sağlayan politikaları sorgulayabilme&nbsp;\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Osmanlı Devleti’nin cihan devleti hâline gelmesini sağlayan politikaları sorgulayabilme \" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           },
           {
             "id": "sosyal_7_3_2",
             "code": "SB.7.3.2",
-            "title": "Değişen dünya dengeleri karşısında Osmanlı Devleti’nin uyguladığı yenilikleri&nbsp; neden ve sonuçlarıyla yorumlayabilme &nbsp;",
-            "description": "3. Öğrenme Alanı: Ortak Mirasımız kapsamında Değişen dünya dengeleri karşısında Osmanlı Devleti’nin uyguladığı yenilikleri&nbsp; neden ve sonuçlarıyla yorumlayabilme &nbsp; becerisini kapsar.",
+            "title": "Değişen dünya dengeleri karşısında Osmanlı Devleti’nin uyguladığı yenilikleri  neden ve sonuçlarıyla yorumlayabilme  ",
+            "description": "3. Öğrenme Alanı: Ortak Mirasımız kapsamında Değişen dünya dengeleri karşısında Osmanlı Devleti’nin uyguladığı yenilikleri  neden ve sonuçlarıyla yorumlayabilme   becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_7_3_2_1",
                 "title": "Tarih & Kültür Gazetesi: Ortak Mirasımız",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Değişen dünya dengeleri karşısında Osmanlı Devleti’nin uyguladığı yenilikleri&nbsp; neden ve sonuçlarıyla yorumlayabilme &nbsp;\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Değişen dünya dengeleri karşısında Osmanlı Devleti’nin uyguladığı yenilikleri  neden ve sonuçlarıyla yorumlayabilme  \" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_7_3_2_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Değişen dünya dengeleri karşısında Osmanlı Devleti’nin uyguladığı yenilikleri&nbsp; neden ve sonuçlarıyla yorumlayabilme &nbsp;\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Değişen dünya dengeleri karşısında Osmanlı Devleti’nin uyguladığı yenilikleri  neden ve sonuçlarıyla yorumlayabilme  \" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           },
           {
             "id": "sosyal_7_3_3",
             "code": "SB.7.3.3",
-            "title": "Osmanlı kültür ve medeniyet unsurlarına ilişkin oluşturduğu ürünü paylaşabilme &nbsp;",
-            "description": "3. Öğrenme Alanı: Ortak Mirasımız kapsamında Osmanlı kültür ve medeniyet unsurlarına ilişkin oluşturduğu ürünü paylaşabilme &nbsp; becerisini kapsar.",
+            "title": "Osmanlı kültür ve medeniyet unsurlarına ilişkin oluşturduğu ürünü paylaşabilme  ",
+            "description": "3. Öğrenme Alanı: Ortak Mirasımız kapsamında Osmanlı kültür ve medeniyet unsurlarına ilişkin oluşturduğu ürünü paylaşabilme   becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_7_3_3_1",
                 "title": "Tarih & Kültür Gazetesi: Ortak Mirasımız",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Osmanlı kültür ve medeniyet unsurlarına ilişkin oluşturduğu ürünü paylaşabilme &nbsp;\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Osmanlı kültür ve medeniyet unsurlarına ilişkin oluşturduğu ürünü paylaşabilme  \" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_7_3_3_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Osmanlı kültür ve medeniyet unsurlarına ilişkin oluşturduğu ürünü paylaşabilme &nbsp;\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Osmanlı kültür ve medeniyet unsurlarına ilişkin oluşturduğu ürünü paylaşabilme  \" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           }
@@ -7412,22 +7412,22 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "sosyal_7_5_2",
             "code": "SB.7.5.2",
-            "title": "Ekonomik gelişmişlik ile üretim, dağıtım ve tüketim döngüsü arasındaki ilişkiyi&nbsp;çözümleyebilme",
-            "description": "5. Öğrenme Alanı: Hayatımızdaki Ekonomi kapsamında Ekonomik gelişmişlik ile üretim, dağıtım ve tüketim döngüsü arasındaki ilişkiyi&nbsp;çözümleyebilme becerisini kapsar.",
+            "title": "Ekonomik gelişmişlik ile üretim, dağıtım ve tüketim döngüsü arasındaki ilişkiyi çözümleyebilme",
+            "description": "5. Öğrenme Alanı: Hayatımızdaki Ekonomi kapsamında Ekonomik gelişmişlik ile üretim, dağıtım ve tüketim döngüsü arasındaki ilişkiyi çözümleyebilme becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_7_5_2_1",
                 "title": "Tarih & Kültür Gazetesi: Hayatımızdaki Ekonomi",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Ekonomik gelişmişlik ile üretim, dağıtım ve tüketim döngüsü arasındaki ilişkiyi&nbsp;çözümleyebilme\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Ekonomik gelişmişlik ile üretim, dağıtım ve tüketim döngüsü arasındaki ilişkiyi çözümleyebilme\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_7_5_2_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Ekonomik gelişmişlik ile üretim, dağıtım ve tüketim döngüsü arasındaki ilişkiyi&nbsp;çözümleyebilme\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Ekonomik gelişmişlik ile üretim, dağıtım ve tüketim döngüsü arasındaki ilişkiyi çözümleyebilme\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           }
@@ -7440,66 +7440,66 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "sosyal_7_6_1",
             "code": "SB.7.6.1",
-            "title": "Bilimsel ve teknolojik gelişmelerin gelecekteki toplum hayatına etkilerine ilişkin&nbsp; öngörüde bulunabilme",
-            "description": "6. Öğrenme Alanı: Teknoloji Ve Sosyal Bilimler kapsamında Bilimsel ve teknolojik gelişmelerin gelecekteki toplum hayatına etkilerine ilişkin&nbsp; öngörüde bulunabilme becerisini kapsar.",
+            "title": "Bilimsel ve teknolojik gelişmelerin gelecekteki toplum hayatına etkilerine ilişkin  öngörüde bulunabilme",
+            "description": "6. Öğrenme Alanı: Teknoloji Ve Sosyal Bilimler kapsamında Bilimsel ve teknolojik gelişmelerin gelecekteki toplum hayatına etkilerine ilişkin  öngörüde bulunabilme becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_7_6_1_1",
                 "title": "Tarih & Kültür Gazetesi: Teknoloji Ve Sosyal Bilimler",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Bilimsel ve teknolojik gelişmelerin gelecekteki toplum hayatına etkilerine ilişkin&nbsp; öngörüde bulunabilme\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Bilimsel ve teknolojik gelişmelerin gelecekteki toplum hayatına etkilerine ilişkin  öngörüde bulunabilme\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_7_6_1_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Bilimsel ve teknolojik gelişmelerin gelecekteki toplum hayatına etkilerine ilişkin&nbsp; öngörüde bulunabilme\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Bilimsel ve teknolojik gelişmelerin gelecekteki toplum hayatına etkilerine ilişkin  öngörüde bulunabilme\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           },
           {
             "id": "sosyal_7_6_2",
             "code": "SB.7.6.2",
-            "title": "Örnek metinler üzerinden sosyal bilimlerin çalışma alanlarına dair genelleme&nbsp; yapabilme &nbsp;",
-            "description": "6. Öğrenme Alanı: Teknoloji Ve Sosyal Bilimler kapsamında Örnek metinler üzerinden sosyal bilimlerin çalışma alanlarına dair genelleme&nbsp; yapabilme &nbsp; becerisini kapsar.",
+            "title": "Örnek metinler üzerinden sosyal bilimlerin çalışma alanlarına dair genelleme  yapabilme  ",
+            "description": "6. Öğrenme Alanı: Teknoloji Ve Sosyal Bilimler kapsamında Örnek metinler üzerinden sosyal bilimlerin çalışma alanlarına dair genelleme  yapabilme   becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_7_6_2_1",
                 "title": "Tarih & Kültür Gazetesi: Teknoloji Ve Sosyal Bilimler",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Örnek metinler üzerinden sosyal bilimlerin çalışma alanlarına dair genelleme&nbsp; yapabilme &nbsp;\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Örnek metinler üzerinden sosyal bilimlerin çalışma alanlarına dair genelleme  yapabilme  \" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_7_6_2_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Örnek metinler üzerinden sosyal bilimlerin çalışma alanlarına dair genelleme&nbsp; yapabilme &nbsp;\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Örnek metinler üzerinden sosyal bilimlerin çalışma alanlarına dair genelleme  yapabilme  \" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           },
           {
             "id": "sosyal_7_6_3",
             "code": "SB.7.6.3",
-            "title": "Toplumsal hayatta karşılaşabileceği bir probleme yönelik bilimsel sorgulama&nbsp; yapabilme",
-            "description": "6. Öğrenme Alanı: Teknoloji Ve Sosyal Bilimler kapsamında Toplumsal hayatta karşılaşabileceği bir probleme yönelik bilimsel sorgulama&nbsp; yapabilme becerisini kapsar.",
+            "title": "Toplumsal hayatta karşılaşabileceği bir probleme yönelik bilimsel sorgulama  yapabilme",
+            "description": "6. Öğrenme Alanı: Teknoloji Ve Sosyal Bilimler kapsamında Toplumsal hayatta karşılaşabileceği bir probleme yönelik bilimsel sorgulama  yapabilme becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_sb_7_6_3_1",
                 "title": "Tarih & Kültür Gazetesi: Teknoloji Ve Sosyal Bilimler",
                 "projectType": "newspaper",
                 "description": "Dönemin olaylarını, toplumsal değerlerini ve vatandaşlık bilincini ele alan manşet haberi ve röportaj hazırla.",
-                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Toplumsal hayatta karşılaşabileceği bir probleme yönelik bilimsel sorgulama&nbsp; yapabilme\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
+                "aiPrompt": "Sen 7. sınıf Sosyal Bilgiler Maarif Modeli uzmanısın. Öğrenciye \"Toplumsal hayatta karşılaşabileceği bir probleme yönelik bilimsel sorgulama  yapabilme\" çıktısıyla ilgili tarihsel empati ve eleştirel düşünme soruları sor."
               },
               {
                 "id": "tmpl_sb_7_6_3_2",
                 "title": "Kâşifin Dijital Gezi & Miras Rehberi",
                 "projectType": "travel_guide",
                 "description": "Coğrafi, kültürel veya demokratik mirasımızı anlatan seyyah gezi rehberi ve tanıtım broşürü tasarla.",
-                "aiPrompt": "Öğrencinin \"Toplumsal hayatta karşılaşabileceği bir probleme yönelik bilimsel sorgulama&nbsp; yapabilme\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
+                "aiPrompt": "Öğrencinin \"Toplumsal hayatta karşılaşabileceği bir probleme yönelik bilimsel sorgulama  yapabilme\" konusundaki kültürel ve mekânsal özellikleri keşfederek zengin bir gezi rehberi oluşturmasını sağla."
               }
             ]
           }
@@ -8530,15 +8530,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "ingilizce_6_3_4",
             "code": "ENG.6.7.S1",
-            "title": "Students can get ready for speaking-expression process about the current content on “life in nature and global problems with activities in nature; environmental problems in the world and solutions”.&nbsp;",
-            "description": "Life İn Nature &amp; Global Problems kapsamında Students can get ready for speaking-expression process about the current content on “life in nature and global problems with activities in nature; environmental problems in the world and solutions”.&nbsp; becerisini kapsar.",
+            "title": "Students can get ready for speaking-expression process about the current content on “life in nature and global problems with activities in nature; environmental problems in the world and solutions”. ",
+            "description": "Life İn Nature &amp; Global Problems kapsamında Students can get ready for speaking-expression process about the current content on “life in nature and global problems with activities in nature; environmental problems in the world and solutions”.  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_eng_6_7_s1_1",
                 "title": "English Teen Explorer Magazine: Life İn Nature & Global Problems",
                 "projectType": "newspaper",
                 "description": "Create an illustrated English newsletter with articles, dialogues, and fun facts related to \"Students can get ready for speaking-expressio...\".",
-                "aiPrompt": "You are an encouraging English coach for 6th grade students following the Maarif Model. Help the student practice target vocabulary and expressions for \"Students can get ready for speaking-expression process about the current content on “life in nature and global problems with activities in nature; environmental problems in the world and solutions”.&nbsp;\" through friendly interactive questions."
+                "aiPrompt": "You are an encouraging English coach for 6th grade students following the Maarif Model. Help the student practice target vocabulary and expressions for \"Students can get ready for speaking-expression process about the current content on “life in nature and global problems with activities in nature; environmental problems in the world and solutions”. \" through friendly interactive questions."
               },
               {
                 "id": "tmpl_eng_6_7_s1_2",
@@ -9030,15 +9030,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "ingilizce_7_1_1",
             "code": "ENG.7.1.L1",
-            "title": "Students can prepare and get ready for listening (to)/watching about the current content&nbsp;on “school life and education with extra-curricular activities at school; competitions and&nbsp;celebrations at school; national days and celebrations”.",
-            "description": "Theme 1: School Lıfe &amp; Educatıon kapsamında Students can prepare and get ready for listening (to)/watching about the current content&nbsp;on “school life and education with extra-curricular activities at school; competitions and&nbsp;celebrations at school; national days and celebrations”. becerisini kapsar.",
+            "title": "Students can prepare and get ready for listening (to)/watching about the current content on “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations”.",
+            "description": "Theme 1: School Lıfe &amp; Educatıon kapsamında Students can prepare and get ready for listening (to)/watching about the current content on “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations”. becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_eng_7_1_l1_1",
                 "title": "English Teen Explorer Magazine: Theme 1: School Lıfe & Educatıon",
                 "projectType": "newspaper",
                 "description": "Create an illustrated English newsletter with articles, dialogues, and fun facts related to \"Students can prepare and get ready for listen...\".",
-                "aiPrompt": "You are an encouraging English coach for 7th grade students following the Maarif Model. Help the student practice target vocabulary and expressions for \"Students can prepare and get ready for listening (to)/watching about the current content&nbsp;on “school life and education with extra-curricular activities at school; competitions and&nbsp;celebrations at school; national days and celebrations”.\" through friendly interactive questions."
+                "aiPrompt": "You are an encouraging English coach for 7th grade students following the Maarif Model. Help the student practice target vocabulary and expressions for \"Students can prepare and get ready for listening (to)/watching about the current content on “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations”.\" through friendly interactive questions."
               },
               {
                 "id": "tmpl_eng_7_1_l1_2",
@@ -9052,15 +9052,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "ingilizce_7_1_2",
             "code": "ENG.7.1.R1",
-            "title": "Students can prepare for reading the content on “school life and education with extra-curricular&nbsp;activities at school; competitions and celebrations at school; national days and celebrations”&nbsp;efficiently and effectively.",
-            "description": "Theme 1: School Lıfe &amp; Educatıon kapsamında Students can prepare for reading the content on “school life and education with extra-curricular&nbsp;activities at school; competitions and celebrations at school; national days and celebrations”&nbsp;efficiently and effectively. becerisini kapsar.",
+            "title": "Students can prepare for reading the content on “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations” efficiently and effectively.",
+            "description": "Theme 1: School Lıfe &amp; Educatıon kapsamında Students can prepare for reading the content on “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations” efficiently and effectively. becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_eng_7_1_r1_1",
                 "title": "English Teen Explorer Magazine: Theme 1: School Lıfe & Educatıon",
                 "projectType": "newspaper",
                 "description": "Create an illustrated English newsletter with articles, dialogues, and fun facts related to \"Students can prepare for reading the content ...\".",
-                "aiPrompt": "You are an encouraging English coach for 7th grade students following the Maarif Model. Help the student practice target vocabulary and expressions for \"Students can prepare for reading the content on “school life and education with extra-curricular&nbsp;activities at school; competitions and celebrations at school; national days and celebrations”&nbsp;efficiently and effectively.\" through friendly interactive questions."
+                "aiPrompt": "You are an encouraging English coach for 7th grade students following the Maarif Model. Help the student practice target vocabulary and expressions for \"Students can prepare for reading the content on “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations” efficiently and effectively.\" through friendly interactive questions."
               },
               {
                 "id": "tmpl_eng_7_1_r1_2",
@@ -9074,15 +9074,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "ingilizce_7_1_3",
             "code": "ENG.7.1.W1",
-            "title": "Students can prepare for writing efficiently and accurately based on the current content about “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations”.&nbsp;",
-            "description": "Theme 1: School Lıfe &amp; Educatıon kapsamında Students can prepare for writing efficiently and accurately based on the current content about “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations”.&nbsp; becerisini kapsar.",
+            "title": "Students can prepare for writing efficiently and accurately based on the current content about “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations”. ",
+            "description": "Theme 1: School Lıfe &amp; Educatıon kapsamında Students can prepare for writing efficiently and accurately based on the current content about “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations”.  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_eng_7_1_w1_1",
                 "title": "English Teen Explorer Magazine: Theme 1: School Lıfe & Educatıon",
                 "projectType": "newspaper",
                 "description": "Create an illustrated English newsletter with articles, dialogues, and fun facts related to \"Students can prepare for writing efficiently ...\".",
-                "aiPrompt": "You are an encouraging English coach for 7th grade students following the Maarif Model. Help the student practice target vocabulary and expressions for \"Students can prepare for writing efficiently and accurately based on the current content about “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations”.&nbsp;\" through friendly interactive questions."
+                "aiPrompt": "You are an encouraging English coach for 7th grade students following the Maarif Model. Help the student practice target vocabulary and expressions for \"Students can prepare for writing efficiently and accurately based on the current content about “school life and education with extra-curricular activities at school; competitions and celebrations at school; national days and celebrations”. \" through friendly interactive questions."
               },
               {
                 "id": "tmpl_eng_7_1_w1_2",
@@ -9754,15 +9754,15 @@ export const BRANCH_CURRICULUM = {
           {
             "id": "ingilizce_7_8_4",
             "code": "ENG.7.8.S1",
-            "title": "Students can prepare themselves to speak meaningfully, fluently, and efficiently about the current content on “life in the universe and future with space technology; life in the future with robots”.&nbsp;",
-            "description": "Theme 8: Lıfe In The Unıverse &amp; Future kapsamında Students can prepare themselves to speak meaningfully, fluently, and efficiently about the current content on “life in the universe and future with space technology; life in the future with robots”.&nbsp; becerisini kapsar.",
+            "title": "Students can prepare themselves to speak meaningfully, fluently, and efficiently about the current content on “life in the universe and future with space technology; life in the future with robots”. ",
+            "description": "Theme 8: Lıfe In The Unıverse &amp; Future kapsamında Students can prepare themselves to speak meaningfully, fluently, and efficiently about the current content on “life in the universe and future with space technology; life in the future with robots”.  becerisini kapsar.",
             "templates": [
               {
                 "id": "tmpl_eng_7_8_s1_1",
                 "title": "English Teen Explorer Magazine: Theme 8: Lıfe In The Unıverse & Future",
                 "projectType": "newspaper",
                 "description": "Create an illustrated English newsletter with articles, dialogues, and fun facts related to \"Students can prepare themselves to speak mean...\".",
-                "aiPrompt": "You are an encouraging English coach for 7th grade students following the Maarif Model. Help the student practice target vocabulary and expressions for \"Students can prepare themselves to speak meaningfully, fluently, and efficiently about the current content on “life in the universe and future with space technology; life in the future with robots”.&nbsp;\" through friendly interactive questions."
+                "aiPrompt": "You are an encouraging English coach for 7th grade students following the Maarif Model. Help the student practice target vocabulary and expressions for \"Students can prepare themselves to speak meaningfully, fluently, and efficiently about the current content on “life in the universe and future with space technology; life in the future with robots”. \" through friendly interactive questions."
               },
               {
                 "id": "tmpl_eng_7_8_s1_2",

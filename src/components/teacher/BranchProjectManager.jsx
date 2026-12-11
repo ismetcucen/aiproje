@@ -148,12 +148,9 @@ export default function BranchProjectManager() {
     const schoolCode = profile?.schoolCode || 'OHEP'
     setLoading(true)
     try {
-      const targetTeacherId = isAdmin ? null : profile?.uid
-      let data = await getBranchProjectsForTeacher(targetTeacherId, schoolCode)
-      // Branş öğretmeni ise sadece kendi branşının atamalarını görsün
-      if (!isAdmin) {
-        data = data.filter(a => a.branch === initialBranch)
-      }
+      const myIds = [profile?.uid, profile?.id, user?.uid].filter(Boolean)
+      const targetTeacherId = isAdmin ? null : Array.from(new Set(myIds))
+      const data = await getBranchProjectsForTeacher(targetTeacherId, schoolCode)
       setAssignments(data)
     } catch (err) {
       console.error(err)
@@ -176,6 +173,10 @@ export default function BranchProjectManager() {
       setLoading(false)
     }
   }
+
+  useEffect(() => {
+    loadAssignments()
+  }, [profile?.uid, profile?.role])
 
   useEffect(() => {
     if (activeTab === 'assignments') loadAssignments()
@@ -826,6 +827,9 @@ Bu projeye uygun ortaokul düzeyinde:
                       {assign.targetStudentIds?.length > 0 && ` (${assign.targetStudentIds.length} Öğrenci)`}
                     </span>
                     <span className="text-slate-400 text-xs font-mono">{assign.outcomeCode}</span>
+                    {isAdmin && assign.teacherName && (
+                      <span className="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-md">👤 {assign.teacherName}</span>
+                    )}
                   </div>
                   <h3 className="font-bold text-slate-800 text-lg">{assign.title}</h3>
                   <p className="text-slate-500 text-xs max-w-2xl">{assign.description}</p>

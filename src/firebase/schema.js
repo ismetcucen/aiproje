@@ -1042,18 +1042,21 @@ export async function assignBranchProject(projectData) {
 }
 
 export async function getBranchProjectsForTeacher(teacherId, schoolCode) {
-  if (!schoolCode) return [];
+  // teacherId: string | string[] | null (null => yönetici: tüm atamalar)
   try {
-    const q = query(
-      collection(db, 'branch_project_assignments'),
-      where('schoolCode', '==', schoolCode)
-    );
-    const snap = await getDocs(q);
-    let list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (teacherId) {
-      list = list.filter(item => item.assignedBy === teacherId);
+    const col = collection(db, 'branch_project_assignments');
+    const byId = new Map();
+    const add = (snap) => snap.docs.forEach(d => byId.set(d.id, { id: d.id, ...d.data() }));
+    const ids = (Array.isArray(teacherId) ? teacherId : [teacherId]).filter(Boolean);
+    if (ids.length === 0) {
+      // Yönetici: okuldaki tüm atamalar (okul kodu eşleşmese bile hepsi görünsün)
+      add(await getDocs(col));
+    } else {
+      for (const id of ids) {
+        add(await getDocs(query(col, where('assignedBy', '==', id))));
+      }
     }
-    return list.sort((a, b) => {
+    return Array.from(byId.values()).sort((a, b) => {
       const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
       const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
       return tB - tA;
